@@ -1,0 +1,41 @@
+---
+name: verify
+description: Boots a headless Minecraft 26.2 dedicated server with the Patina & Chime mod loaded and runs its server GameTests, checking that all required tests pass.
+---
+
+# Verify the mod in a running server
+
+1. Needs a JDK 25 or newer on `PATH` (`java -version`). There is no install
+   step: the wrapper fetches Gradle, Minecraft and Fabric on first run (a few
+   minutes and network access; later runs take about two minutes).
+
+   `gradlew` is committed without the executable bit, so call it through `sh`
+   as the Makefile does.
+
+2. Start the test server, run every GameTest and let it shut down:
+
+   ```bash
+   sh ./gradlew runGameTest 2>&1 | grep -E "required tests|BUILD"
+   ```
+
+3. Expected:
+
+   ```
+   ... (Minecraft) All 171 required tests passed :)
+   BUILD SUCCESSFUL in ...
+   ```
+
+   The count rises when you add a GameTest under `src/gametest/`. A failure
+   prints the test name and block position above `BUILD FAILED`; rerun
+   without the `grep` to read it.
+
+Nothing to stop: the server exits when the tests finish. Never run
+`./gradlew --stop` (it kills other sessions' daemons).
+
+## What this does not cover
+
+Client GameTests (`sh ./gradlew runClientGameTest`) open a game window and need
+a display and a sound device; on a headless box use
+`ALSOFT_DRIVERS=null xvfb-run --auto-servernum sh ./gradlew runClientGameTest`
+as CI does. Anything visual (textures, tooltips) needs that run and its
+screenshots in `build/run/clientGameTest/screenshots/`.
