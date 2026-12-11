@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -51,8 +52,7 @@ public final class RelayFeature {
 
 	private static final Map<ServerLevel, TickMemory> MEMORY = new WeakHashMap<>();
 	private static int relaying;
-	private static long eventsRelayed;
-	private static long soundsRelayed;
+	private static final List<Watcher> WATCHERS = new CopyOnWriteArrayList<>();
 
 	private RelayFeature() {
 	}
@@ -78,14 +78,18 @@ public final class RelayFeature {
 		}
 	}
 
-	/** How many vibrations have been replayed at a mouth since the game started; for tests and debugging. */
-	public static long eventsRelayed() {
-		return eventsRelayed;
+	/** Told of every vibration or sound replayed at a mouth; for tests and debugging. */
+	@FunctionalInterface
+	public interface Watcher {
+		void relayed(ServerLevel level, BlockPos mouth, boolean sound);
 	}
 
-	/** How many sounds have been replayed at a mouth since the game started; for tests and debugging. */
-	public static long soundsRelayed() {
-		return soundsRelayed;
+	public static void watch(Watcher watcher) {
+		WATCHERS.add(watcher);
+	}
+
+	public static void unwatch(Watcher watcher) {
+		WATCHERS.remove(watcher);
 	}
 
 	public static void onGameEvent(ServerLevel level, Holder<GameEvent> event, Vec3 position, GameEvent.Context context) {
@@ -114,7 +118,7 @@ public final class RelayFeature {
 		relaying++;
 		try {
 			for (BlockPos mouth : destinations) {
-				eventsRelayed++;
+				WATCHERS.forEach(w -> w.relayed(level, mouth, false));
 				level.gameEvent(event, Vec3.atCenterOf(mouth), relayed);
 			}
 		} finally {
@@ -144,7 +148,7 @@ public final class RelayFeature {
 		try {
 			for (BlockPos mouth : destinations) {
 				Vec3 at = Vec3.atCenterOf(mouth);
-				soundsRelayed++;
+				WATCHERS.forEach(w -> w.relayed(level, mouth, true));
 				level.playSeededSound(null, at.x, at.y, at.z, sound, source, volume * RELAYED_VOLUME, pitch, seed);
 			}
 		} finally {

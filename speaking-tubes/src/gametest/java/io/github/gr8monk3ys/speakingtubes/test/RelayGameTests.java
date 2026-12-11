@@ -115,14 +115,14 @@ public class RelayGameTests {
 	@GameTest(structure = LONG)
 	public void mouthsThatBothHearItDoNotRelayToEachOther(GameTestHelper helper) {
 		line(helper, waxed(WeatherState.UNAFFECTED), 3);
-		long before = RelayFeature.eventsRelayed();
+		Relays relays = Relays.watch(helper);
 		// Above the middle tube: within 2 blocks of both mouths, so both hear it first-hand.
 		vibrate(helper, GameEvent.STEP, new BlockPos(2, Y + 1, Z));
-		helper.assertValueEqual(RelayFeature.eventsRelayed() - before, 0L, "relays when both mouths heard it");
+		helper.assertValueEqual(relays.events(), 0, "relays when both mouths heard it");
 		// Next tick, before the first mouth only: replayed exactly once, at the other mouth, and never back again.
 		helper.runAfterDelay(1, () -> {
 			vibrateAtStart(helper, GameEvent.STEP);
-			helper.assertValueEqual(RelayFeature.eventsRelayed() - before, 1L, "relays for one vibration at one mouth");
+			helper.assertValueEqual(relays.events(), 1, "relays for one vibration at one mouth");
 			helper.succeed();
 		});
 	}
@@ -130,10 +130,10 @@ public class RelayGameTests {
 	@GameTest(structure = LONG)
 	public void eachMouthRelaysOneVibrationATick(GameTestHelper helper) {
 		line(helper, waxed(WeatherState.UNAFFECTED), 10);
-		long before = RelayFeature.eventsRelayed();
+		Relays relays = Relays.watch(helper);
 		vibrateAtStart(helper, GameEvent.STEP);
 		vibrateAtStart(helper, GameEvent.STEP);
-		helper.assertValueEqual(RelayFeature.eventsRelayed() - before, 1L, "relays from one mouth in one tick");
+		helper.assertValueEqual(relays.events(), 1, "relays from one mouth in one tick");
 		helper.succeed();
 	}
 
@@ -161,22 +161,22 @@ public class RelayGameTests {
 	public void theRelayRuleTurnsItOff(GameTestHelper helper) {
 		BlockPos mouth = line(helper, waxed(WeatherState.UNAFFECTED), 20);
 		List<GameEvent.Context> heard = listenAt(helper, mouth.east());
-		long sounds = RelayFeature.soundsRelayed();
+		Relays relays = Relays.watch(helper);
 		withRule(helper, RelayFeature.RELAY, false, () -> {
 			vibrateAtStart(helper, GameEvent.STEP);
 			playSoundAtStart(helper);
 		});
 		helper.assertValueEqual(heard.size(), 0, "vibrations heard with relaying off");
-		helper.assertValueEqual(RelayFeature.soundsRelayed() - sounds, 0L, "sounds relayed with relaying off");
+		helper.assertValueEqual(relays.sounds(), 0, "sounds relayed with relaying off");
 		helper.succeed();
 	}
 
 	@GameTest(structure = LONG)
 	public void aSoundAtOneMouthIsPlayedAtTheOther(GameTestHelper helper) {
 		line(helper, waxed(WeatherState.UNAFFECTED), 20);
-		long before = RelayFeature.soundsRelayed();
+		Relays relays = Relays.watch(helper);
 		playSoundAtStart(helper);
-		helper.assertValueEqual(RelayFeature.soundsRelayed() - before, 1L, "sounds relayed");
+		helper.assertValueEqual(relays.sounds(), 1, "sounds relayed");
 		helper.succeed();
 	}
 
@@ -185,12 +185,12 @@ public class RelayGameTests {
 		line(helper, waxed(WeatherState.OXIDIZED), 12);
 		ServerLevel level = helper.getLevel();
 		Vec3 at = helper.absoluteVec(Vec3.atCenterOf(new BlockPos(0, Y, Z)));
-		long before = RelayFeature.soundsRelayed();
+		Relays relays = Relays.watch(helper);
 		level.playSound(null, at.x, at.y, at.z, SoundEvents.WOODEN_DOOR_OPEN, SoundSource.BLOCKS, 1.0F, 1.0F);
-		helper.assertValueEqual(RelayFeature.soundsRelayed() - before, 0L, "door sounds relayed by oxidized tubes");
+		helper.assertValueEqual(relays.sounds(), 0, "door sounds relayed by oxidized tubes");
 		helper.runAfterDelay(1, () -> {
 			level.playSound(null, at.x, at.y, at.z, SoundEvents.NOTE_BLOCK_HARP.value(), SoundSource.RECORDS, 1.0F, 1.0F);
-			helper.assertValueEqual(RelayFeature.soundsRelayed() - before, 1L, "note block sounds relayed by oxidized tubes");
+			helper.assertValueEqual(relays.sounds(), 1, "note block sounds relayed by oxidized tubes");
 			helper.succeed();
 		});
 	}
