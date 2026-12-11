@@ -6,8 +6,13 @@ set -u
 dest=build/agent-sources
 mkdir -p "$dest"
 find ~/.gradle .gradle -name '*.jar' -path '*minecraft*' -name '*sources*' 2>/dev/null > "$dest/minecraft-source-jars.txt"
-mc=$(grep -m1 -E 'merged|common|minecraft' "$dest/minecraft-source-jars.txt" || true)
+mc=$(grep -m1 -E 'common|merged' "$dest/minecraft-source-jars.txt" || true)
+client=$(grep -m1 -E 'clientOnly' "$dest/minecraft-source-jars.txt" || true)
+if [ -n "$client" ]; then
+	(cd "$dest" && unzip -q -o "$OLDPWD/$client" 'net/minecraft/client/gui/screens/inventory/tooltip/*' || true)
+fi
 if [ -n "$mc" ]; then
+	mc="$PWD/$mc"
 	(cd "$dest" && unzip -q -o "$mc" \
 		'net/minecraft/world/level/block/entity/CampfireBlockEntity.java' \
 		'net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity.java' \
@@ -27,8 +32,15 @@ if [ -n "$mc" ]; then
 		'net/minecraft/world/Containers.java' \
 		'net/minecraft/gametest/framework/GameTestHelper.java' \
 		'net/minecraft/network/codec/ByteBufCodecs.java' \
-		'net/minecraft/world/level/Level.java' || true)
+		'net/minecraft/world/level/Level.java' \
+		'net/minecraft/world/level/block/entity/BlockEntityType.java' \
+		'net/minecraft/world/item/crafting/SingleItemRecipe.java' \
+		'net/minecraft/world/item/crafting/RecipeHolder.java' \
+		'net/minecraft/world/item/ItemStackTemplate.java' \
+		'net/minecraft/world/level/gamerules/*' \
+		'net/minecraft/core/registries/BuiltInRegistries.java' \
+		'net/minecraft/core/registries/Registries.java' || true)
 fi
 find ~/.gradle .gradle -name 'fabric-*-sources.jar' 2>/dev/null | grep -E 'data-attachment|item-api|gametest|gamerule|resource-conditions' > "$dest/fabric-source-jars.txt" || true
-while read -r jar; do (cd "$dest" && unzip -q -o "$jar" 'net/fabricmc/*' -x '*/impl/*' || true); done < "$dest/fabric-source-jars.txt"
+while read -r jar; do case "$jar" in /*) ;; *) jar="$PWD/$jar" ;; esac; (cd "$dest" && unzip -q -o "$jar" 'net/fabricmc/*' -x '*/impl/*' || true); done < "$dest/fabric-source-jars.txt"
 cp genSources.log "$dest/" || true
