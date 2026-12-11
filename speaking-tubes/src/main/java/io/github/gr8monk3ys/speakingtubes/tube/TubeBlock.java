@@ -1,10 +1,12 @@
 package io.github.gr8monk3ys.speakingtubes.tube;
 
 import io.github.gr8monk3ys.speakingtubes.network.TubeAge;
+import io.github.gr8monk3ys.speakingtubes.relay.RouteCache;
 import java.util.Map;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -121,10 +123,16 @@ public class TubeBlock extends Block implements EntityBlock {
 	/** Tubes placed by commands, structures or other mods arrive unconnected, so they connect themselves here. */
 	@Override
 	protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+		RouteCache.invalidate();
 		BlockState connected = withConnections(state, level, pos);
 		if (connected != state && !level.isClientSide()) {
 			level.setBlock(pos, connected, Block.UPDATE_CLIENTS);
 		}
+	}
+
+	@Override
+	protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+		RouteCache.invalidate();
 	}
 
 	@Override

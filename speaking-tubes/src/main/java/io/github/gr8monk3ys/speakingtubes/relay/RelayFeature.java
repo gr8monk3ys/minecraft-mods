@@ -2,7 +2,6 @@ package io.github.gr8monk3ys.speakingtubes.relay;
 
 import io.github.gr8monk3ys.speakingtubes.SpeakingTubes;
 import io.github.gr8monk3ys.speakingtubes.network.Loudness;
-import io.github.gr8monk3ys.speakingtubes.network.TubeSearch;
 import io.github.gr8monk3ys.speakingtubes.tube.TubeBlock;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
@@ -173,12 +172,11 @@ public final class RelayFeature {
 
 	/** Every mouth the hearing mouths reach, minus the hearing mouths themselves, which heard it already. */
 	private static Set<BlockPos> destinations(ServerLevel level, List<BlockPos> hearing, Loudness loudness, LongSet relayedThisTick) {
-		LevelTubeView view = new LevelTubeView(level);
 		int maxSize = level.getGameRules().get(MAX_NETWORK_SIZE);
 		Set<BlockPos> destinations = new LinkedHashSet<>();
 		for (BlockPos mouth : hearing) {
 			if (relayedThisTick.add(mouth.asLong())) {
-				destinations.addAll(TubeSearch.mouthsReachable(view, mouth, loudness, maxSize).mouths().keySet());
+				destinations.addAll(RouteCache.mouthsReachable(level, mouth, loudness, maxSize));
 			}
 		}
 

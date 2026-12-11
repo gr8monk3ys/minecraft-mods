@@ -37,12 +37,14 @@ public final class TubeIndex {
 	}
 
 	static void add(ServerLevel level, BlockPos pos) {
+		RouteCache.invalidate();
 		TUBES.computeIfAbsent(level, l -> new Long2ObjectOpenHashMap<>())
 			.computeIfAbsent(chunkKey(SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ())), c -> new LongOpenHashSet())
 			.add(pos.asLong());
 	}
 
 	static void remove(ServerLevel level, BlockPos pos) {
+		RouteCache.invalidate();
 		Long2ObjectOpenHashMap<LongSet> chunks = TUBES.get(level);
 		if (chunks == null) {
 			return;

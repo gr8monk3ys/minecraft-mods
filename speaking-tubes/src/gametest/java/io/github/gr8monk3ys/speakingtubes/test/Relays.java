@@ -4,6 +4,7 @@ import io.github.gr8monk3ys.speakingtubes.relay.RelayFeature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 /** Counts relays inside one test's area, so tests running side by side don't see each other's. */
 final class Relays implements RelayFeature.Watcher {
@@ -25,7 +26,7 @@ final class Relays implements RelayFeature.Watcher {
 	@Override
 	public void relayed(net.minecraft.server.level.ServerLevel level, BlockPos mouth, boolean sound) {
 		AABB bounds = this.helper.getBounds();
-		if (level == this.helper.getLevel() && bounds.contains(mouth.getCenter())) {
+		if (level == this.helper.getLevel() && bounds.contains(Vec3.atCenterOf(mouth))) {
 			if (sound) {
 				this.sounds++;
 			} else {
