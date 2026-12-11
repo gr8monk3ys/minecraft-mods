@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
@@ -93,8 +94,18 @@ public class CampfireGameTests {
 		helper.succeed();
 	}
 
+	// Test areas land in whatever biome is there, and it doesn't rain in a desert, so rain tests make their area plains.
+	static void plains(GameTestHelper helper) {
+		BlockPos from = helper.absolutePos(CAMPFIRE).offset(-2, -1, -2);
+		BlockPos to = helper.absolutePos(CAMPFIRE).offset(2, 6, 2);
+		MinecraftServer server = helper.getLevel().getServer();
+		server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "fillbiome %d %d %d %d %d %d minecraft:plains".formatted(
+			from.getX(), from.getY(), from.getZ(), to.getX(), to.getY(), to.getZ()));
+	}
+
 	@GameTest(environment = "seasoned-test:rain", skyAccess = true, maxTicks = 130)
 	public void rainStripsAnOpenCampfire(GameTestHelper helper) {
+		plains(helper);
 		CampfireBlockEntity campfire = campfire(helper);
 		SeasoningFeature.setScores(campfire, new SeasoningScores(100, 0, 0, 0));
 		BlockPos above = helper.absolutePos(CAMPFIRE).above();
@@ -108,6 +119,7 @@ public class CampfireGameTests {
 
 	@GameTest(environment = "seasoned-test:rain", skyAccess = true, maxTicks = 120)
 	public void aRoofKeepsTheRainOff(GameTestHelper helper) {
+		plains(helper);
 		CampfireBlockEntity campfire = campfire(helper);
 		helper.setBlock(CAMPFIRE.above(3), Blocks.STONE);
 		SeasoningFeature.setScores(campfire, new SeasoningScores(100, 0, 0, 0));
