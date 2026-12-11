@@ -5,8 +5,16 @@ plugins {
 version = "${project.version}+${project.minecraft_version}"
 
 // Popular mods to run alongside this one, as Modrinth maven coordinates for this Minecraft version. Load them into a
-// run with -Pcompat=appleskin or -Pcompat=lithium,jade. Fill in the version ids for 26.4 before the first compat run.
+// run with -Pcompat=appleskin or -Pcompat=lithium,jade. Until ids are pinned here, CI writes the newest builds to
+// compat.versions with ../ci/compat-versions.py, and those are used instead.
 def compatMods = [:]
+def compatFile = file("compat.versions")
+if (compatFile.exists()) {
+	compatFile.readLines().findAll { it.contains("=") }.each { line ->
+		def (name, coords) = line.split("=", 2)
+		compatMods[name.trim()] = coords.split(",")*.trim()
+	}
+}
 
 repositories {
 	exclusiveContent {

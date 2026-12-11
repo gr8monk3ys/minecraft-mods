@@ -22,6 +22,8 @@ jobs:
           # does, on Mesa's software Vulkan driver.
           - mod: seasoned
             display: headless
+            # Popular mods to run the game and client tests alongside, as name=modrinth-slug.
+            compat: appleskin=appleskin lithium=lithium jade=jade
     defaults:
       run:
         working-directory: ${{ matrix.mod }}
@@ -59,6 +61,30 @@ jobs:
           mkdir -p build/run/clientGameTest
           printf '%s\n' 'version:999999' 'preferredGraphicsBackend:"vulkan"' > build/run/clientGameTest/options.txt
           ./gradlew runClientGameTest 2>&1 | tee clientgametest.log; exit ${PIPESTATUS[0]}
+      - name: keep the client screenshots
+        if: always()
+        run: rm -rf build/screenshots && cp -r build/run/clientGameTest/screenshots build/screenshots 2>/dev/null || true
+      - name: compat game and client tests
+        if: matrix.compat != ''
+        timeout-minutes: 30
+        env:
+          ALSOFT_DRIVERS: 'null'
+        run: |
+          mc=$(sed -n 's/^minecraft_version=//p' gradle.properties)
+          python3 ../ci/compat-versions.py "$mc" ${{ matrix.compat }} > compat.versions 2> compat.log
+          cat compat.log
+          names=$(cut -d= -f1 compat.versions | paste -sd, -)
+          if [ -z "$names" ]; then echo "no compat mods have a build for $mc" | tee -a compat.log; exit 0; fi
+          ./gradlew runGameTest -Pcompat="$names" 2>&1 | tee compat-gametest.log; status=${PIPESTATUS[0]}
+          rm -rf build/run/clientGameTest/screenshots
+          if [ "${{ matrix.display }}" = xvfb ]; then
+            xvfb-run --auto-servernum ./gradlew runClientGameTest -Pcompat="$names" 2>&1 | tee compat-clientgametest.log
+          else
+            ./gradlew runClientGameTest -Pcompat="$names" 2>&1 | tee compat-clientgametest.log
+          fi
+          client=${PIPESTATUS[0]}
+          rm -rf build/compat-screenshots && cp -r build/run/clientGameTest/screenshots build/compat-screenshots 2>/dev/null || true
+          exit $(( status || client ))
       - name: dump game sources for agents
         if: always() && contains(github.event.head_commit.message, format('[dump-sources:{0}]', matrix.mod))
         run: ../ci/dump-sources.sh
