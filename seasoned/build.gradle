@@ -17,6 +17,11 @@ if (compatFile.exists()) {
 }
 
 repositories {
+	// Google's mirror of Maven Central, tried before Central itself, which often rate-limits CI runners.
+	maven {
+		name = 'MavenCentralMirror'
+		url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+	}
 	exclusiveContent {
 		forRepository {
 			maven {
