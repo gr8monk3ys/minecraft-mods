@@ -1,5 +1,6 @@
 package io.github.gr8monk3ys.seasoned;
 
+import io.github.gr8monk3ys.seasoned.cooking.SeasoningFeature;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -11,6 +12,7 @@ public class Seasoned implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		SeasoningFeature.init();
 	}
 
 	public static Identifier id(String path) {

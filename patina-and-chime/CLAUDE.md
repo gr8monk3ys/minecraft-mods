@@ -49,7 +49,7 @@ Before a release, run the same suites against the jar a player installs, on a re
 
 ### Issue tracker
 
-GitHub Issues on `gr8monk3ys/patina-and-chime`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+GitHub Issues on `gr8monk3ys/minecraft-mods`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

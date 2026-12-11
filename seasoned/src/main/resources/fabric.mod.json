@@ -8,14 +8,17 @@
 		"gr8monk3ys"
 	],
 	"contact": {
-		"sources": "https://github.com/gr8monk3ys/patina-and-chime/tree/main/seasoned",
-		"issues": "https://github.com/gr8monk3ys/patina-and-chime/issues"
+		"sources": "https://github.com/gr8monk3ys/minecraft-mods/tree/main/seasoned",
+		"issues": "https://github.com/gr8monk3ys/minecraft-mods/issues"
 	},
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
 			"io.github.gr8monk3ys.seasoned.Seasoned"
+		],
+		"client": [
+			"io.github.gr8monk3ys.seasoned.client.SeasonedClient"
 		]
 	},
 	"depends": {
@@ -23,5 +26,8 @@
 		"minecraft": "~26.4",
 		"java": ">=25",
 		"fabric-api": ">=0.169.3"
-	}
+	},
+	"mixins": [
+		"seasoned.cooking.mixins.json"
+	]
 }

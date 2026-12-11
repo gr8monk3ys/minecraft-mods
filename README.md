@@ -4,7 +4,7 @@ Vanilla+ Fabric mods by gr8monk3ys. Each mod is its own Gradle build in its own 
 
 | Mod | Minecraft | Status |
 |---|---|---|
-| [Patina & Chime](patina-and-chime/README.md) | 26.2 | 0.2.1 released on GitHub; CurseForge and Modrinth submissions in review |
+| [Patina & Chime](patina-and-chime/README.md) | 26.2 | 0.2.1 on GitHub releases; CurseForge and Modrinth submissions in review |
 | [Seasoned](seasoned/README.md) | 26.4 | In development |
 
 ## Building

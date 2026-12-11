@@ -6,7 +6,9 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-gametest": [
-			"io.github.gr8monk3ys.seasoned.test.SmokeGameTests"
+			"io.github.gr8monk3ys.seasoned.test.SmokeGameTests",
+			"io.github.gr8monk3ys.seasoned.test.CampfireGameTests",
+			"io.github.gr8monk3ys.seasoned.test.SmokerGameTests"
 		],
 		"fabric-client-gametest": [
 			"io.github.gr8monk3ys.seasoned.test.VisualClientGameTest"
