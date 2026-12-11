@@ -19,7 +19,8 @@ Numbers marked *tune* wait on the owner's playtest.
    note blocks, bells, explosions and jukeboxes. Oxidized paths carry only music: note blocks and jukeboxes.
    (The plan listed weathered as "loud" without jukeboxes; jukeboxes are added so each older age carries a subset of
    the younger one's.) Game events are classified by the tags `speakingtubes:loud` and `speakingtubes:music`; a
-   `minecraft:block_change` counts as loud when it happens at a bell. Sounds are classified by their id.
+   `minecraft:block_change` counts as loud when it happens at a bell. Sounds are classified by their id. Sculk sensor clicks and shrieks (tag `speakingtubes:ignored`) are never relayed,
+   so two sensors on one tube can't set each other off forever.
 6. **Wax and axes.** Honeycomb waxes a tube and an axe scrapes it back a stage, as vanilla copper. Wax stops aging.
 7. **Plugs.** Anything that isn't a tube breaks the line. Wool needs no special rule: vanilla wool already blocks
    vibrations reaching a sensor through it, and a wool block in the line is simply not a tube.
@@ -38,8 +39,14 @@ Numbers marked *tune* wait on the owner's playtest.
 
 - Patina & Chime integration (music at a mouth feeds crystal growth): Patina & Chime targets 26.2, Speaking Tubes 26.4.
 - Jukebox audio: discs play on the client, so only the jukebox's game event is relayed, not the song itself.
-- A cached network per level. 0.1 searches on each relay, capped by the game rule; the performance GameTest decides
-  whether the cache is needed.
+- Allays flying to a note block heard through a tube: an allay only keeps a liked note block if one stands where it
+  heard it, and the relayed vibration arrives at the far mouth, not at the note block.
+
+## Performance
+
+A search over a dense 10x10x10 block of tubes (1,002 tubes) took 1.3 to 2.5 ms on CI runners (logged by the
+performance GameTest, Dec 11). Each mouth's routes are cached per loudness until any tube is placed, removed, ages, or
+loads or unloads, so a doorbell or alarm that fires often costs one lookup per relay.
 
 ## Tests
 
@@ -52,4 +59,5 @@ Numbers marked *tune* wait on the owner's playtest.
   the relay rule turns it off; a sound at mouth A is replayed at mouth B; the recipe makes 6 tubes; a 1,000-tube
   network relaying every tick stays under a tick budget, logged.
 - Client test: screenshots of all ages, a corner and mouths; every model, texture and string resolves.
-- Compat: Lithium, Jade, C2ME and FerriteCore loaded for the game and client tests.
+- Compat: Lithium, Jade, C2ME and FerriteCore loaded for the game and client tests (FerriteCore had no 26.4 build on
+  Dec 11 and is skipped until it does).
