@@ -1,0 +1,2 @@
+.gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-common-11758013b2/26.4/minecraft-common-11758013b2-26.4-sources.jar
+.gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-clientOnly-11758013b2/26.4/minecraft-clientOnly-11758013b2-26.4-sources.jar
