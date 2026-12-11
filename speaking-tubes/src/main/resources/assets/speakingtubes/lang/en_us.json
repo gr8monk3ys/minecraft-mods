@@ -1,0 +1,13 @@
+{
+	"block.speakingtubes.copper_tube": "Copper Tube",
+	"block.speakingtubes.waxed_copper_tube": "Waxed Copper Tube",
+	"block.speakingtubes.exposed_copper_tube": "Exposed Copper Tube",
+	"block.speakingtubes.waxed_exposed_copper_tube": "Waxed Exposed Copper Tube",
+	"block.speakingtubes.weathered_copper_tube": "Weathered Copper Tube",
+	"block.speakingtubes.waxed_weathered_copper_tube": "Waxed Weathered Copper Tube",
+	"block.speakingtubes.oxidized_copper_tube": "Oxidized Copper Tube",
+	"block.speakingtubes.waxed_oxidized_copper_tube": "Waxed Oxidized Copper Tube",
+	"gamerule.speakingtubes.relay": "Copper tubes relay vibrations and sound",
+	"gamerule.speakingtubes.relay_wakes_wardens": "Relayed vibrations can anger wardens and set off shriekers",
+	"gamerule.speakingtubes.max_network_size": "Most copper tubes one relay searches"
+}

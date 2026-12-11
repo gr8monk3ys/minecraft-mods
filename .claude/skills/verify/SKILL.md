@@ -5,7 +5,7 @@ description: Boots a headless Minecraft dedicated server with one of this repo's
 
 # Verify a mod in a running server
 
-Each mod is its own Gradle build in its own folder (`patina-and-chime/`, `seasoned/`). Run every command below from that folder.
+Each mod is its own Gradle build in its own folder (`patina-and-chime/`, `seasoned/`, `speaking-tubes/`). Run every command below from that folder.
 
 1. Needs a JDK 25 or newer on `PATH` (`java -version`). There is no install
    step: the wrapper fetches Gradle, Minecraft and Fabric on first run (a few

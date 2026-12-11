@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "speakingtubes",
+	"version": "${version}",
+	"name": "Speaking Tubes",
+	"description": "Copper tubes carry vibrations and sound from one end to the other. Patina shortens the range; wax holds it.",
+	"authors": [
+		"gr8monk3ys"
+	],
+	"contact": {
+		"sources": "https://github.com/gr8monk3ys/minecraft-mods/tree/main/speaking-tubes",
+		"issues": "https://github.com/gr8monk3ys/minecraft-mods/issues"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.gr8monk3ys.speakingtubes.SpeakingTubes"
+		],
+		"client": [
+			"io.github.gr8monk3ys.speakingtubes.client.SpeakingTubesClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": ">=0.169.3"
+	},
+	"mixins": [
+		"speakingtubes.relay.mixins.json"
+	]
+}
