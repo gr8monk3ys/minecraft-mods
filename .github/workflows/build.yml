@@ -107,6 +107,20 @@ jobs:
           name: jars-${{ matrix.mod }}
           path: ${{ matrix.mod }}/build/libs/
 
+  # Branch protection on main requires a check called "build", which the single job made before this repo held
+  # several mods. The matrix jobs are named "build (mod, ...)", so this job carries that name and passes only when
+  # every mod built and passed its tests.
+  all-mods:
+    name: build
+    needs: build
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: every mod passed
+        run: |
+          echo "matrix result: ${{ needs.build.result }}"
+          test "${{ needs.build.result }}" = success
+
   publish-results:
     needs: build
     if: always() && github.event_name != 'pull_request'
