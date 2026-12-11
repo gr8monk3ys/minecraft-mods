@@ -32,7 +32,7 @@ Campfires, soul campfires and smokers get better the more they cook, like a cast
 
 5. **No stalled smokers.** If a smoker's output slot already holds that food at another tier, the new item takes the tier already in the slot, so the stack keeps growing instead of blocking the smoker. The new tier shows from the next empty output.
 
-6. **Rain.** A lit campfire with rain falling on it loses 5% of every score each 5 seconds (100 ticks) (*tune*). Soul campfires the same. Smokers are blocks with a roof and aren't affected.
+6. **Rain.** A lit campfire with rain falling on it loses 5% of every score each 5 seconds (100 ticks) (*tune*). Soul campfires the same. Smokers are blocks with a roof and aren't affected. Lithium puts idle lit campfires to sleep, which would stop the rain check, so Seasoned turns off Lithium's `sleeping.campfire.lit` option through `lithium:options` in its fabric.mod.json (found by the compat run, Dec 11).
 
 7. **Breaking resets.** Seasoning lives on the block entity, so breaking the block loses it, silk touch included. That's what makes a good smoker worth protecting.
 
