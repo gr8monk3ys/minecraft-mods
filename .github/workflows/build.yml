@@ -1,14 +1,23 @@
-# Automatically build the project and run any configured tests for every push
-# and submitted pull request. This can help catch issues that only occur on
-# certain platforms or Java versions, and provides a first line of defence
-# against bad commits.
+# Builds every mod in this repo and runs all of its tests on each push and pull request. Each mod is its own Gradle
+# build in its own folder. Results (logs, test reports, client screenshots) are also pushed to the ci-output branch,
+# so an agent that can't download Actions artifacts can still read them with git.
 
 name: build
-on: [pull_request, push]
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        mod: [patina-and-chime, seasoned]
+    defaults:
+      run:
+        working-directory: ${{ matrix.mod }}
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
@@ -22,25 +31,70 @@ jobs:
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: lint texture scripts
+        if: hashFiles(format('{0}/tools/*.py', matrix.mod)) != ''
         run: pipx run ruff check tools
       - name: build
-        run: ./gradlew build
+        run: ./gradlew build 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
       - name: game tests
-        run: ./gradlew runGameTest
+        run: ./gradlew runGameTest 2>&1 | tee gametest.log; exit ${PIPESTATUS[0]}
       - name: client game tests
         # The runner has no sound device, and without one the game turns sound off and the tests hear nothing.
         env:
           ALSOFT_DRIVERS: 'null'
-        run: xvfb-run --auto-servernum ./gradlew runClientGameTest
-      - name: capture client screenshots
+        run: xvfb-run --auto-servernum ./gradlew runClientGameTest 2>&1 | tee clientgametest.log; exit ${PIPESTATUS[0]}
+      - name: dump game sources for agents
+        if: always() && contains(github.event.head_commit.message, format('[dump-sources:{0}]', matrix.mod))
+        run: ../ci/dump-sources.sh
+      - name: collect results
+        if: always()
+        run: ../ci/collect-results.sh "${{ runner.temp }}/results/${{ matrix.mod }}"
+      - name: capture results
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: Client screenshots
-          path: build/run/clientGameTest/screenshots/
+          name: results-${{ matrix.mod }}
+          path: ${{ runner.temp }}/results/${{ matrix.mod }}
       - name: capture build artifacts
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: Artifacts
-          path: build/libs/
+          name: jars-${{ matrix.mod }}
+          path: ${{ matrix.mod }}/build/libs/
+
+  publish-results:
+    needs: build
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: download results
+        uses: actions/download-artifact@v8
+        with:
+          pattern: results-*
+          path: results
+      - name: push to the ci-output branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          out=$(mktemp -d)
+          cd "$out"
+          git init -q
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 "$remote" ci-output 2>/dev/null; then
+            git checkout -q FETCH_HEAD -- .
+            git reset -q --soft FETCH_HEAD
+          fi
+          mkdir -p "runs/${GITHUB_RUN_ID}"
+          for dir in "$GITHUB_WORKSPACE"/results/results-*; do
+            mod=${dir##*/results-}
+            cp -r "$dir" "runs/${GITHUB_RUN_ID}/$mod"
+            if [ -d "$dir/sources" ]; then rm -rf "sources/$mod"; mkdir -p sources; cp -r "$dir/sources" "sources/$mod"; fi
+          done
+          printf '%s\n' "commit=${GITHUB_SHA}" "ref=${GITHUB_REF_NAME}" "run=${GITHUB_RUN_ID}" > "runs/${GITHUB_RUN_ID}/info.txt"
+          git add -A
+          git commit -q -m "CI results for ${GITHUB_SHA} (run ${GITHUB_RUN_ID})" || exit 0
+          git push -q "$remote" HEAD:refs/heads/ci-output

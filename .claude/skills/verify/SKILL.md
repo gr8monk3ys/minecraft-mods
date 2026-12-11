@@ -1,9 +1,11 @@
 ---
 name: verify
-description: Boots a headless Minecraft 26.2 dedicated server with the Patina & Chime mod loaded and runs its server GameTests, checking that all required tests pass.
+description: Boots a headless Minecraft dedicated server with one of this repo's mods loaded and runs its server GameTests, checking that all required tests pass.
 ---
 
-# Verify the mod in a running server
+# Verify a mod in a running server
+
+Each mod is its own Gradle build in its own folder (`patina-and-chime/`, `seasoned/`). Run every command below from that folder.
 
 1. Needs a JDK 25 or newer on `PATH` (`java -version`). There is no install
    step: the wrapper fetches Gradle, Minecraft and Fabric on first run (a few
@@ -21,11 +23,11 @@ description: Boots a headless Minecraft 26.2 dedicated server with the Patina & 
 3. Expected:
 
    ```
-   ... (Minecraft) All 171 required tests passed :)
+   ... (Minecraft) All N required tests passed :)
    BUILD SUCCESSFUL in ...
    ```
 
-   The count rises when you add a GameTest under `src/gametest/`. A failure
+   N is the mod's GameTest count (171 for Patina & Chime). It rises when you add a GameTest under `src/gametest/`. A failure
    prints the test name and block position above `BUILD FAILED`; rerun
    without the `grep` to read it.
 
