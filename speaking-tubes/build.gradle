@@ -1,0 +1,160 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = "${project.version}+${project.minecraft_version}"
+
+// Popular mods to run alongside this one, as Modrinth maven coordinates for this Minecraft version. Load them into a
+// run with -Pcompat=appleskin or -Pcompat=lithium,jade. Until ids are pinned here, CI writes the newest builds to
+// compat.versions with ../ci/compat-versions.py, and those are used instead.
+def compatMods = [:]
+def compatFile = file("compat.versions")
+if (compatFile.exists()) {
+	compatFile.readLines().findAll { it.contains("=") }.each { line ->
+		def (name, coords) = line.split("=", 2)
+		compatMods[name.trim()] = coords.split(",")*.trim()
+	}
+}
+
+repositories {
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Modrinth'
+				url = 'https://api.modrinth.com/maven'
+			}
+		}
+		filter {
+			includeGroup 'maven.modrinth'
+		}
+	}
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"speakingtubes" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+
+	runs {
+		configureEach {
+			vmArg "-Xmx1500M"
+		}
+	}
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "speakingtubes-test"
+		enableGameTests = true
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+// Unit tests for the logic that does not need a running game. Game behaviour is covered by the GameTests.
+sourceSets {
+	test {
+		java.setSrcDirs(["tests/java"])
+	}
+}
+
+configurations {
+	productionTestMods {
+		transitive = false
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	testImplementation platform("org.junit:junit-bom:5.13.4")
+	testImplementation "org.junit.jupiter:junit-jupiter"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+
+	if (project.hasProperty("compat")) {
+		project.property("compat").split(",").each { name ->
+			if (!compatMods.containsKey(name)) {
+				throw new GradleException("no compat mod called ${name}, choose from ${compatMods.keySet()}")
+			}
+
+			compatMods[name].each { runtimeOnly it }
+		}
+	}
+
+	// The released Fabric API jar leaves out the test modules, so the production runs add them.
+	productionTestMods "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	productionTestMods fabricApi.module("fabric-gametest-api-v1", project.fabric_api_version)
+	productionTestMods fabricApi.module("fabric-client-gametest-api-v1", project.fabric_api_version)
+}
+
+// The same tests as runGameTest and runClientGameTest, against the jar a player installs instead of the dev classes.
+def gametestJar = tasks.register("gametestJar", Jar) {
+	from sourceSets.gametest.output
+	archiveClassifier = "gametest"
+	destinationDirectory = layout.buildDirectory.dir("production-test")
+}
+
+tasks.register("productionGameTest", net.fabricmc.loom.task.prod.ServerProductionRunTask) {
+	mods.from(tasks.named("jar"), gametestJar, configurations.productionTestMods)
+	installerVersion = "1.1.1"
+	jvmArgs.addAll("-Xmx1500M", "-Dfabric-api.gametest")
+	runDir = layout.buildDirectory.dir("run/productionGameTest")
+	doFirst {
+		def eula = runDir.file("eula.txt").get().asFile
+		eula.parentFile.mkdirs()
+		eula.text = "eula=true\n"
+	}
+}
+
+tasks.register("productionClientGameTest", net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+	mods.from(tasks.named("jar"), gametestJar, configurations.productionTestMods)
+	jvmArgs.addAll("-Xmx1500M", "-Dfabric.client.gametest")
+	runDir = layout.buildDirectory.dir("run/productionClientGameTest")
+	// ServerPlayClientGameTest starts a dedicated server in this directory.
+	doFirst {
+		def eula = runDir.file("eula.txt").get().asFile
+		eula.parentFile.mkdirs()
+		eula.text = "eula=true\n"
+	}
+}
+
+tasks.named("test") {
+	useJUnitPlatform()
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName"}
+	}
+}

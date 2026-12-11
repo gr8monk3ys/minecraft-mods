@@ -24,6 +24,9 @@ jobs:
             display: headless
             # Popular mods to run the game and client tests alongside, as name=modrinth-slug.
             compat: appleskin=appleskin lithium=lithium jade=jade
+          - mod: speaking-tubes
+            display: headless
+            compat: lithium=lithium jade=jade c2me=c2me-fabric ferritecore=ferrite-core
     defaults:
       run:
         working-directory: ${{ matrix.mod }}
