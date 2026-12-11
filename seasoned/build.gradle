@@ -35,6 +35,13 @@ repositories {
 	}
 }
 
+// Loom adds Maven Central ahead of the repositories declared above; move it to the end so the mirror is tried first.
+def mavenCentralRepos = repositories.withType(MavenArtifactRepository).findAll { it.url.toString().contains("repo.maven.apache.org") }
+mavenCentralRepos.each {
+	repositories.remove(it)
+	repositories.add(it)
+}
+
 loom {
 	splitEnvironmentSourceSets()
 
