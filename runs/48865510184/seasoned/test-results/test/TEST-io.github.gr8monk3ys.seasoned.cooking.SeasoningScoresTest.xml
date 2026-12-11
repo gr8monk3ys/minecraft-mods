@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gr8monk3ys.seasoned.cooking.SeasoningScoresTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-11T20:08:57.303Z" hostname="ip-10-0-136-247" time="0.021">
+  <properties/>
+  <testcase name="badSavedValuesAreCleaned()" classname="io.github.gr8monk3ys.seasoned.cooking.SeasoningScoresTest" time="0.001"/>
+  <testcase name="aMasterSmokerLosesTheTierAfterEnoughOtherCooking()" classname="io.github.gr8monk3ys.seasoned.cooking.SeasoningScoresTest" time="0.005"/>
+  <testcase name="eachCookAddsOneToItsGroup()" classname="io.github.gr8monk3ys.seasoned.cooking.SeasoningScoresTest" time="0.001"/>
+  <testcase name="rainTakesFivePercent()" classname="io.github.gr8monk3ys.seasoned.cooking.SeasoningScoresTest" time="0.001"/>
+  <testcase name="tiersArriveAtTheirThresholds()" classname="io.github.gr8monk3ys.seasoned.cooking.SeasoningScoresTest" time="0.005"/>
+  <testcase name="cookingAnotherGroupWearsTheOthersDown()" classname="io.github.gr8monk3ys.seasoned.cooking.SeasoningScoresTest" time="0.001"/>
+  <testcase name="bestTierIsTheHighestGroup()" classname="io.github.gr8monk3ys.seasoned.cooking.SeasoningScoresTest" time="0.001"/>
+  <testcase name="scoresStopAtTheCap()" classname="io.github.gr8monk3ys.seasoned.cooking.SeasoningScoresTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
