@@ -1,0 +1,166 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
+..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%..............100%
+
+Welcome to Gradle 9.8.2!
+
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
+
+For more details see https://docs.gradle.org/9.8.2/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: build
+
+> Configure project :
+Fabric Loom: 1.19.7
+
+> Task :processClientResources NO-SOURCE
+> Task :processIncludeJars
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :processGametestResources
+> Task :processTestResources NO-SOURCE
+> Task :validateAccessWidener NO-SOURCE
+> Task :sourcesJar
+> Task :processResources
+
+> Task :compileJava
+Note: /home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/src/main/java/io/github/gr8monk3ys/speakingtubes/relay/RelayFeature.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :classes
+> Task :compileClientJava
+> Task :clientClasses
+> Task :jar
+> Task :assemble
+> Task :compileGametestJava
+> Task :gametestClasses
+> Task :compileTestJava
+> Task :testClasses
+
+> Task :runGameTest
+[20:20:39] [main/WARN] (FabricLoader/Knot) Class path entries reference missing files: /home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/build/resources/client - the game may not load properly!
+[20:20:39] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 26.4 with Fabric Loader 0.20.1
+[20:20:39] [main/INFO] (FabricLoader/Mappings) Mappings not present!
+[20:20:39] [main/INFO] (FabricLoader) Loading 46 mods:
+	- fabric-advancement-api-v1 1.0.11+766e951b72
+	- fabric-api 0.169.3+26.4
+	- fabric-api-base 2.1.2+59cb0b3b72
+	- fabric-api-lookup-api-v1 2.0.31+24b2efa972
+	- fabric-biome-api-v1 20.2.8+2519ef3672
+	- fabric-block-api-v1 3.2.0+766e951b72
+	- fabric-block-getter-api-v2 2.0.15+42ae23a172
+	- fabric-command-api-v2 4.0.4+0d7d78ed72
+	- fabric-content-registries-v0 16.0.1+10acde1b72
+	- fabric-convention-tags-v2 4.12.4+f30078ad72
+	- fabric-crash-report-info-v1 1.0.11+24b2efa972
+	- fabric-creative-tab-api-v1 5.0.32+766e951b72
+	- fabric-data-attachment-api-v1 2.2.52+69b0445972
+	- fabric-data-generation-api-v1 28.0.14+a287670172
+	- fabric-debug-api-v1 1.0.12+dc58e40672
+	- fabric-dimensions-v1 5.1.29+766e951b72
+	- fabric-entity-events-v1 6.0.11+766e951b72
+	- fabric-events-interaction-v0 5.3.22+766e951b72
+	- fabric-game-rule-api-v1 5.0.4+a287670172
+	- fabric-gametest-api-v1 4.0.53+24b2efa972
+	- fabric-item-api-v1 15.0.6+766e951b72
+	- fabric-lifecycle-events-v1 4.1.15+766e951b72
+	- fabric-loot-api-v3 4.0.19+766e951b72
+	- fabric-menu-api-v1 2.0.47+a287670172
+	- fabric-message-api-v1 7.1.4+766e951b72
+	- fabric-mod-protocol-api-v1 1.0.5+7459749272
+	- fabric-networking-api-v1 6.4.9+baf6b6fc72
+	- fabric-object-builder-api-v1 25.0.17+766e951b72
+	- fabric-particles-v1 5.0.41+766e951b72
+	- fabric-permission-api-v1 2.0.6+25a25de172
+	- fabric-recipe-api-v1 10.0.24+766e951b72
+	- fabric-registry-sync-v0 8.1.13+e21f894972
+	- fabric-rendering-fluids-v1 7.0.2+9745379772
+	- fabric-resource-conditions-api-v1 7.0.3+a287670172
+	- fabric-resource-loader-v0 3.3.36+4fc5413f72
+	- fabric-resource-loader-v1 3.1.8+3a27814372
+	- fabric-serialization-api-v1 2.0.13+c31dc04672
+	- fabric-tag-api-v1 2.1.20+24b2efa972
+	- fabric-transfer-api-v1 8.0.40+e9f5732772
+	- fabric-transitive-access-wideners-v1 9.0.8+fae1020b72
+	- fabricloader 0.20.1
+	- java 25
+	- minecraft 26.4
+	- mixinextras 0.5.5
+	- speakingtubes 0.1.0+26.4
+	- speakingtubes-test 1.0.0
+[20:20:39] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[20:20:40] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+
+> Task :test
+
+> Task :runGameTest
+[20:20:49] [main/ERROR] (Minecraft) Failed to load properties from file: server.properties
+
+java.nio.file.NoSuchFileException: server.properties
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newFileChannel(UnixFileSystemProvider.java:213)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:244)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:357)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:399)
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:371)
+	at java.base/java.nio.file.Files.newInputStream(Files.java:154)
+	at knot//net.minecraft.server.dedicated.Settings.loadFromFile(Settings.java:62)
+	at knot//net.minecraft.server.dedicated.DedicatedServerProperties.fromFile(DedicatedServerProperties.java:161)
+	at knot//net.minecraft.server.dedicated.DedicatedServerSettings.<init>(DedicatedServerSettings.java:12)
+	at knot//net.minecraft.server.Main.main(Main.java:118)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotServer.main(KnotServer.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[20:20:49] [main/WARN] (Minecraft) Failed to load eula.txt
+[20:20:49] [main/INFO] (Minecraft) Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[20:20:49] [main/INFO] (FabricGameTestRunner) Starting test server
+[20:20:51] [Worker-Main-2/INFO] (Minecraft) Loaded 1919 advancements
+[20:20:52] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 68 new biomes in 1.632 ms
+[20:20:52] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[20:20:52] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[20:20:52] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[20:20:52] [Server thread/INFO] (Minecraft) Time elapsed: 752 ms
+[20:20:53] [Server thread/INFO] (Minecraft) Started game test server
+[20:20:53] [Server thread/INFO] (Minecraft) 24 tests are now running at position -6531933, 4, 11743638!
+[20:20:56] [Server thread/INFO] (Minecraft) Running test environment 'minecraft:default' batch 0 (24 tests)...
+[20:20:56] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 3870ms or 77 ticks behind
+[20:20:57] [Server thread/INFO] (speakingtubes-test) Speaking Tubes performance: one search over a 1002-tube network took 1959.4 microseconds on average (200 runs)
+[20:20:57] [Server thread/INFO] (Minecraft) [++++++++++__+++__+++++++]
+[20:20:57] [Server thread/INFO] (Minecraft) [++++++++++__+++__+++++++]
+[20:20:58] [Server thread/INFO] (Minecraft) [++++++++++++++++++++++++]
+[20:20:58] [Server thread/INFO] (Minecraft) ========= 24 GAME TESTS COMPLETE IN 5.039 s ======================
+[20:20:58] [Server thread/INFO] (Minecraft) All 24 required tests passed :)
+[20:20:58] [Server thread/INFO] (Minecraft) ====================================================
+[20:20:58] [Server thread/INFO] (Minecraft) Stopping server
+[20:20:58] [Server thread/INFO] (Minecraft) Saving players
+[20:20:58] [Server thread/INFO] (Minecraft) Saving worlds
+[20:20:58] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[20:21:00] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[20:21:00] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[20:21:00] [Server thread/INFO] (Minecraft) Game test server shutting down
+
+> Task :check
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797020396605.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 12s
+15 actionable tasks: 14 executed, 1 up-to-date
+Configuration cache entry stored.
