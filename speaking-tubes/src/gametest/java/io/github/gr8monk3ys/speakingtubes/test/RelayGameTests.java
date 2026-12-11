@@ -14,8 +14,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.gameevent.BlockPositionSource;
@@ -89,7 +90,7 @@ public class RelayGameTests {
 	@GameTest(structure = LONG, maxTicks = 100)
 	public void aWoolBlockPlugsTheLine(GameTestHelper helper) {
 		BlockPos sensor = sensorAfter(helper, line(helper, waxed(WeatherState.UNAFFECTED), 20));
-		helper.setBlock(new BlockPos(10, Y, Z), Blocks.WHITE_WOOL);
+		helper.setBlock(new BlockPos(10, Y, Z), Blocks.WOOL.pick(DyeColor.WHITE));
 		vibrateAtStart(helper, GameEvent.STEP);
 		succeedIfQuiet(helper, sensor, 40);
 	}
@@ -141,7 +142,7 @@ public class RelayGameTests {
 		BlockPos mouth = line(helper, waxed(WeatherState.UNAFFECTED), 20);
 		List<GameEvent.Context> heard = listenAt(helper, mouth.east());
 		// Far from both mouths, so the pig's own vibrations don't reach the tube.
-		Mob pig = helper.spawn(EntityType.PIG, new BlockPos(50, Y, 20));
+		Mob pig = helper.spawn(EntityTypes.PIG, new BlockPos(50, Y, 20));
 		pig.setNoAi(true);
 		helper.runAfterDelay(1, () -> {
 			emitFrom(helper, pig);
