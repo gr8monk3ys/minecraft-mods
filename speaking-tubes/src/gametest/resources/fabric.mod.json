@@ -6,7 +6,12 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-gametest": [
-			"io.github.gr8monk3ys.speakingtubes.test.SmokeGameTests"
+			"io.github.gr8monk3ys.speakingtubes.test.SmokeGameTests",
+			"io.github.gr8monk3ys.speakingtubes.test.TubeGameTests",
+			"io.github.gr8monk3ys.speakingtubes.test.RelayGameTests"
+		],
+		"fabric-client-gametest": [
+			"io.github.gr8monk3ys.speakingtubes.test.VisualClientGameTest"
 		]
 	},
 	"depends": {
