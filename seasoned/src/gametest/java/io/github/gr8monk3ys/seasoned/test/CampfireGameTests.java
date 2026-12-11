@@ -97,7 +97,13 @@ public class CampfireGameTests {
 	public void rainStripsAnOpenCampfire(GameTestHelper helper) {
 		CampfireBlockEntity campfire = campfire(helper);
 		SeasoningFeature.setScores(campfire, new SeasoningScores(100, 0, 0, 0));
-		helper.succeedWhen(() -> helper.assertTrue(SeasoningFeature.scores(campfire).meat() < 100, "rain should have taken some meat seasoning"));
+		BlockPos above = helper.absolutePos(CAMPFIRE).above();
+		helper.succeedWhen(() -> helper.assertTrue(SeasoningFeature.scores(campfire).meat() < 100,
+			"rain should have taken some meat seasoning (raining %s, sky %s, rain here %s, biome %s)".formatted(
+				helper.getLevel().isRaining(),
+				helper.getLevel().canSeeSky(above),
+				helper.getLevel().isRainingAt(above),
+				helper.getLevel().getBiome(above).unwrapKey().map(key -> key.identifier().toString()).orElse("?"))));
 	}
 
 	@GameTest(environment = "seasoned-test:rain", skyAccess = true, maxTicks = 120)
