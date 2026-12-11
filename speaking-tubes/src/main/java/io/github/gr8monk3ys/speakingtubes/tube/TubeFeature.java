@@ -16,10 +16,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.block.WeatheringCopperCollection;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public final class TubeFeature {
@@ -37,8 +37,6 @@ public final class TubeFeature {
 	}
 
 	public static void init() {
-		Registry.register(BuiltInRegistries.BLOCK_TYPE, SpeakingTubes.id("copper_tube"), TubeBlock.CODEC);
-		Registry.register(BuiltInRegistries.BLOCK_TYPE, SpeakingTubes.id("weathering_copper_tube"), WeatheringTubeBlock.CODEC);
 		OxidizableBlocksRegistry.registerWeatheringCopperBlocks(BLOCKS);
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS)
 			.register(output -> output.insertAfter(Items.SCULK_SENSOR, ITEMS.asList().toArray(ItemLike[]::new)));
@@ -49,7 +47,7 @@ public final class TubeFeature {
 			.mapColor(state -> Blocks.COPPER_BLOCK.weathering().pick(weatherState).defaultMapColor())
 			.requiresCorrectToolForDrops()
 			.strength(3.0F, 6.0F)
-			.sound(SoundType.COPPER)
+			.sound(BlockSoundSets.COPPER)
 			.noOcclusion();
 	}
 

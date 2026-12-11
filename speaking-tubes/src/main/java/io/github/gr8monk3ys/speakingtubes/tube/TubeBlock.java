@@ -1,7 +1,5 @@
 package io.github.gr8monk3ys.speakingtubes.tube;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.gr8monk3ys.speakingtubes.network.TubeAge;
 import java.util.Map;
 import java.util.function.Function;
@@ -31,10 +29,6 @@ import org.jspecify.annotations.Nullable;
  * is a mouth. Waxed tubes are this class; tubes that still age are {@link WeatheringTubeBlock}.
  */
 public class TubeBlock extends Block implements EntityBlock {
-	public static final MapCodec<TubeBlock> CODEC = RecordCodecBuilder.mapCodec(
-		instance -> instance.group(WeatherState.CODEC.fieldOf("weathering_state").forGetter(TubeBlock::weatherState), propertiesCodec())
-			.apply(instance, TubeBlock::new)
-	);
 	private static final Map<Direction, BooleanProperty> CONNECTIONS = PipeBlock.PROPERTY_BY_DIRECTION;
 	private static final double WIDTH = 6.0;
 
@@ -62,11 +56,6 @@ public class TubeBlock extends Block implements EntityBlock {
 
 			return shape;
 		});
-	}
-
-	@Override
-	protected MapCodec<? extends TubeBlock> codec() {
-		return CODEC;
 	}
 
 	public WeatherState weatherState() {
