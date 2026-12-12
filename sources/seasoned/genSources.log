@@ -1,4 +1,3 @@
-Starting a Gradle Daemon, 1 busy Daemon could not be reused, use --status for details
 
 > Configure project :
 Fabric Loom: 1.19.7
@@ -15,6 +14,15 @@ Decompile cache stats: 0 hits, 2377 misses
 
 > Task :genClientOnlySources
 > Task :genSources
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_9-1797052302369.json
 
-BUILD SUCCESSFUL in 1m 24s
+[Incubating] Problems report is available at: file:///home/runner/work/minecraft-mods/minecraft-mods/seasoned/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 23s
 2 actionable tasks: 2 executed
