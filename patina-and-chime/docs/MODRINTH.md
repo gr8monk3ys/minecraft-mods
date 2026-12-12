@@ -7,3 +7,5 @@ Modrinth's [Content Rules](https://modrinth.com/legal/rules) don't allow a publi
 Slug: `patina-and-chime`. Type: mod. Loader: Fabric. Game version: 26.2. Client and server: both required. Licence: MIT. Dependency: Fabric API (required). Source: <https://github.com/gr8monk3ys/patina-and-chime>. Issues: <https://github.com/gr8monk3ys/patina-and-chime/issues>. Categories: game-mechanics, technology, utility.
 
 The page text and summary are the ones in [CURSEFORGE.md](CURSEFORGE.md).
+
+The repo has since become gr8monk3ys/minecraft-mods, with this mod in its `patina-and-chime/` folder. GitHub redirects the old links, so the source and issue links above still work; point them at <https://github.com/gr8monk3ys/minecraft-mods/tree/main/patina-and-chime> and <https://github.com/gr8monk3ys/minecraft-mods/issues> the next time the page is edited.

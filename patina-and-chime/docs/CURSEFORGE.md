@@ -71,3 +71,5 @@ A Block of Amethyst crafts into 4 shards, the reverse of vanilla's recipe.
 ### How it was made
 
 I set the direction for this mod, including the theme, slower copper hoppers and a different job for each age. Claude, an AI coding tool, wrote the code, the scripts that draw the art and this page.
+
+The repo has since become gr8monk3ys/minecraft-mods, with this mod in its `patina-and-chime/` folder. GitHub redirects the old links, so the source and issue links above still work; point them at <https://github.com/gr8monk3ys/minecraft-mods/tree/main/patina-and-chime> and <https://github.com/gr8monk3ys/minecraft-mods/issues> the next time the page is edited.

@@ -4,32 +4,24 @@ plugins {
 
 version = "${project.version}+${project.minecraft_version}"
 
-// Popular mods players run alongside this one. Load them into a run with -Pcompat=lithium or -Pcompat=sodium,jade.
-def compatMods = [
-	lithium: ["maven.modrinth:lithium:f7vZ0VWU"],
-	easymagic: [
-		"maven.modrinth:easy-magic:5CL4B48Y",
-		"maven.modrinth:puzzles-lib:TXPuVSH3",
-		"maven.modrinth:forge-config-api-port:rSd3GiG8",
-	],
-	sodium: ["maven.modrinth:sodium:xJZxADzI"],
-	iris: ["maven.modrinth:sodium:xJZxADzI", "maven.modrinth:iris:gxZWWnKH"],
-	continuity: ["maven.modrinth:continuity:mgUN5Xz2"],
-	modmenu: ["maven.modrinth:modmenu:iRo7AZXf", "maven.modrinth:placeholder-api:NDqH16LT"],
-	jei: ["maven.modrinth:jei:j62WSkzi", "maven.modrinth:mezzconfig:YhSCy5W4"],
-	rei: ["maven.modrinth:rei:4o0NSIMj", "maven.modrinth:architectury-api:ohb3PBGZ", "maven.modrinth:cloth-config:Nv3xnWXd"],
-	jade: ["maven.modrinth:jade:ue8CO97w"],
-	wthit: ["maven.modrinth:wthit:7hordoNl", "maven.modrinth:badpackets:SgNrUT3E"],
-	appleskin: ["maven.modrinth:appleskin:uo5bAN1Y"],
-	copperhopper: ["maven.modrinth:copper-hopper:ifTn94FS"],
-	copperierage: ["maven.modrinth:the-copperier-age:bdbcvdJj", "maven.modrinth:frozenlib:DFsk0uXB"],
-	c2me: ["maven.modrinth:c2me-fabric:4wjXxrDQ"],
-	carpet: ["maven.modrinth:carpet:bGrLxJ8v"],
-	ferritecore: ["maven.modrinth:ferrite-core:d5ddUdiB"],
-	krypton: ["maven.modrinth:krypton:5WeL0Nkz"],
-]
+// Popular mods to run alongside this one, as Modrinth maven coordinates for this Minecraft version. Load them into a
+// run with -Pcompat=appleskin or -Pcompat=lithium,jade. Until ids are pinned here, CI writes the newest builds to
+// compat.versions with ../ci/compat-versions.py, and those are used instead.
+def compatMods = [:]
+def compatFile = file("compat.versions")
+if (compatFile.exists()) {
+	compatFile.readLines().findAll { it.contains("=") }.each { line ->
+		def (name, coords) = line.split("=", 2)
+		compatMods[name.trim()] = coords.split(",")*.trim()
+	}
+}
 
 repositories {
+	// Google's mirror of Maven Central, tried before Central itself, which often rate-limits CI runners.
+	maven {
+		name = 'MavenCentralMirror'
+		url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+	}
 	exclusiveContent {
 		forRepository {
 			maven {
@@ -43,11 +35,18 @@ repositories {
 	}
 }
 
+// Loom adds Maven Central ahead of the repositories declared above; move it to the end so the mirror is tried first.
+def mavenCentralRepos = repositories.withType(MavenArtifactRepository).findAll { it.url.toString().contains("repo.maven.apache.org") }
+mavenCentralRepos.each {
+	repositories.remove(it)
+	repositories.add(it)
+}
+
 loom {
 	splitEnvironmentSourceSets()
 
 	mods {
-		"patinachime" {
+		"seasoned" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}
@@ -63,7 +62,7 @@ loom {
 fabricApi {
 	configureTests {
 		createSourceSet = true
-		modId = "patinachime-test"
+		modId = "seasoned-test"
 		enableGameTests = true
 		enableClientGameTests = true
 		eula = true

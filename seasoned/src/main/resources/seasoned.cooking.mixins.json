@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "io.github.gr8monk3ys.seasoned.cooking.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"AbstractFurnaceBlockEntityMixin",
+		"CampfireBlockEntityMixin",
+		"CampfireBlockMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
