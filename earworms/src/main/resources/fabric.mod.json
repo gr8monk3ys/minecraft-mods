@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "earworms",
+	"version": "${version}",
+	"name": "Earworms",
+	"description": "Play a tune near villagers often enough and they learn it, hum it, and carry it to other villages.",
+	"authors": [
+		"gr8monk3ys"
+	],
+	"contact": {
+		"sources": "https://github.com/gr8monk3ys/minecraft-mods/tree/main/earworms",
+		"issues": "https://github.com/gr8monk3ys/minecraft-mods/issues"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.gr8monk3ys.earworms.Earworms"
+		],
+		"client": [
+			"io.github.gr8monk3ys.earworms.client.EarwormsClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": ">=0.169.3"
+	},
+	"mixins": [
+		"earworms.song.mixins.json"
+	]
+}

@@ -1,0 +1,21 @@
+# Minecraft source files ci/dump-sources.sh copies for agents: "client <glob>" or "common <glob>".
+common net/minecraft/world/level/block/NoteBlock.java
+common net/minecraft/world/level/block/state/properties/NoteBlockInstrument.java
+common net/minecraft/world/entity/npc/villager/*
+common net/minecraft/world/entity/npc/wanderingtrader/*
+common net/minecraft/world/entity/npc/*.java
+common net/minecraft/world/entity/ai/gossip/*
+common net/minecraft/world/entity/ai/behavior/GoToClosestVillage.java
+common net/minecraft/world/entity/ai/behavior/TradeWithVillager.java
+common net/minecraft/world/entity/ai/behavior/SocializeAtBell.java
+common net/minecraft/world/entity/monster/zombie/ZombieVillager.java
+common net/minecraft/world/entity/monster/ZombieVillager.java
+common net/minecraft/world/entity/Mob.java
+common net/minecraft/world/entity/ConversionParams.java
+common net/minecraft/world/entity/ConversionType.java
+common net/minecraft/world/item/trading/*
+common net/minecraft/sounds/SoundEvents.java
+common net/minecraft/core/particles/ParticleTypes.java
+common net/minecraft/server/level/ServerLevel.java
+common net/minecraft/gametest/framework/GameTestHelper.java
+common net/minecraft/world/level/gameevent/GameEvent.java

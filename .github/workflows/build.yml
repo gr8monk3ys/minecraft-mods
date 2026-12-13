@@ -33,6 +33,9 @@ jobs:
           - mod: wood-wide-web
             display: headless
             compat: lithium=lithium c2me=c2me-fabric jade=jade
+          - mod: earworms
+            display: headless
+            compat: lithium=lithium jade=jade
     defaults:
       run:
         working-directory: ${{ matrix.mod }}

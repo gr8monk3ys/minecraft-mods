@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "io.github.gr8monk3ys.earworms.song.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"NoteBlockMixin",
+		"VillagerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
