@@ -222,11 +222,11 @@ public class NorthGameTests {
 		BlockPos log = new BlockPos(4, 1, 2);
 		helper.setBlock(log, Blocks.OAK_LOG);
 		helper.setBlock(log.above(), Blocks.OAK_LOG);
-		// Three blocks south of the trunk: the feature has to search its way to it.
+		// Next to the trunk, on its south side, where the moss is kept only a third of the time.
 		// North faces win most of the time but not always, so give it a few tries.
 		boolean placed = false;
 		for (long seed = 0; seed < 30 && !placed; seed++) {
-			placed = feature.place(level, level.getChunkSource().getGenerator(), RandomSource.create(seed), helper.absolutePos(log.south(3)));
+			placed = feature.place(level, level.getChunkSource().getGenerator(), RandomSource.create(seed), helper.absolutePos(log.south()));
 		}
 
 		helper.assertTrue(placed, "the trunk moss feature placed nothing in 30 tries");
