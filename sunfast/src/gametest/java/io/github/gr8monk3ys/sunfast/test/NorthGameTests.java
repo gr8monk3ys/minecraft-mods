@@ -161,7 +161,7 @@ public class NorthGameTests {
 		helper.setBlock(snow, Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 3));
 	}
 
-	@GameTest(environment = "sunfast-test:sunny", skyAccess = true)
+	@GameTest(environment = "sunfast-test:sunny", skyAccess = true, maxTicks = Sky.MAX_WAIT + 50)
 	public void sunThinsSouthFacingSnowAndSparesNorthFacingSnow(GameTestHelper helper) {
 		helper.setTime(6000); // test environments set weather and rules; the clock is set here
 		snowyPlains(helper);
@@ -169,7 +169,7 @@ public class NorthGameTests {
 		BlockPos northFacing = new BlockPos(5, 1, 2);
 		snowAgainstWall(helper, southFacing, Direction.NORTH);
 		snowAgainstWall(helper, northFacing, Direction.SOUTH);
-		helper.runAfterDelay(10, () -> {
+		Sky.after(helper, 10, Sky.CLEAR_DAY, "a clear day", () -> {
 			helper.assertTrue(SunnySnow.facesSouth(helper.getLevel(), helper.absolutePos(southFacing)), "the first snow should face south");
 			helper.assertFalse(SunnySnow.facesSouth(helper.getLevel(), helper.absolutePos(northFacing)), "the second snow should face north");
 			for (int i = 0; i < 300; i++) {
