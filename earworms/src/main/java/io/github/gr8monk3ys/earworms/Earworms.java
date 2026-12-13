@@ -19,7 +19,7 @@ public class Earworms implements ModInitializer {
 	public void onInitialize() {
 		EarwormsRules.init();
 		Ears.init();
-		ServerTickEvents.END_WORLD_TICK.register(level -> {
+		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			Listening.tick(level);
 			Humming.tick(level);
 		});
