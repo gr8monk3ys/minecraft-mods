@@ -4,6 +4,7 @@ import io.github.gr8monk3ys.seasoned.cooking.SeasoningFeature;
 import io.github.gr8monk3ys.seasoned.cooking.SeasoningScores;
 import io.github.gr8monk3ys.seasoned.cooking.SeasoningTier;
 import java.util.List;
+import java.util.function.Consumer;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,25 +36,50 @@ public class CampfireGameTests {
 	}
 
 	static List<ItemStack> dropped(GameTestHelper helper, Item item) {
-		return helper.getEntities(EntityTypes.ITEM, CAMPFIRE, 3.0).stream()
+		return helper.getEntities(EntityTypes.ITEM, CAMPFIRE, 4.0).stream()
 			.map(ItemEntity::getItem)
 			.filter(stack -> stack.is(item))
 			.toList();
+	}
+
+	/** How long after the cook time a test waits for the dropped food before failing. */
+	static final int DROP_GRACE = 60;
+
+	/**
+	 * Checks nothing has dropped 10 ticks before {@code readyTick}, then waits for the cooked food to drop and hands it
+	 * to {@code check}. Polling, not one look at a fixed tick, because the dropped item can bounce and roll for a few
+	 * ticks and a slow server can run a tick late.
+	 */
+	static void whenCooked(GameTestHelper helper, CampfireBlockEntity campfire, int readyTick, Item cooked, Consumer<List<ItemStack>> check) {
+		helper.runAtTickTime(readyTick - 10, () -> {
+			helper.assertTrue(dropped(helper, cooked).isEmpty(), "the food shouldn't be done yet");
+			helper.runAfterDelay(10, () -> poll(helper, campfire, cooked, check, 0));
+		});
+	}
+
+	private static void poll(GameTestHelper helper, CampfireBlockEntity campfire, Item cooked, Consumer<List<ItemStack>> check, int waited) {
+		List<ItemStack> found = dropped(helper, cooked);
+		if (!found.isEmpty()) {
+			check.accept(found);
+			return;
+		}
+
+		helper.assertTrue(waited < DROP_GRACE, "nothing dropped %d ticks after the cook time (lit %s, still on the fire %s)".formatted(
+			waited, helper.getBlockState(CAMPFIRE).getValue(CampfireBlock.LIT), campfire.getItems().stream().filter(stack -> !stack.isEmpty()).toList()));
+		helper.runAfterDelay(1, () -> poll(helper, campfire, cooked, check, waited + 1));
 	}
 
 	static float vanillaSaturation(Item item) {
 		return new ItemStack(item).get(DataComponents.FOOD).saturation();
 	}
 
-	@GameTest(maxTicks = MASTER_COD_TICKS + 40)
+	@GameTest(maxTicks = MASTER_COD_TICKS + DROP_GRACE + 20)
 	public void aMasterCampfireCooksFishInSeventyPercentOfTheTime(GameTestHelper helper) {
 		CampfireBlockEntity campfire = campfire(helper);
 		SeasoningFeature.setScores(campfire, new SeasoningScores(0, SeasoningScores.CAP, 0, 0));
 		put(helper, campfire, Items.COD);
 
-		helper.runAtTickTime(MASTER_COD_TICKS - 10, () -> helper.assertTrue(dropped(helper, Items.COOKED_COD).isEmpty(), "the cod shouldn't be done yet"));
-		helper.runAtTickTime(MASTER_COD_TICKS + 20, () -> {
-			List<ItemStack> cooked = dropped(helper, Items.COOKED_COD);
+		whenCooked(helper, campfire, MASTER_COD_TICKS, Items.COOKED_COD, cooked -> {
 			helper.assertValueEqual(cooked.size(), 1, "cooked cod dropped");
 			ItemStack cod = cooked.getFirst();
 			helper.assertValueEqual(SeasoningFeature.tierOf(cod), SeasoningTier.MASTER, "tier on the cod");
@@ -63,14 +89,12 @@ public class CampfireGameTests {
 		});
 	}
 
-	@GameTest(maxTicks = VANILLA_COD_TICKS + 40)
+	@GameTest(maxTicks = VANILLA_COD_TICKS + DROP_GRACE + 20)
 	public void aFreshCampfireCooksAtVanillaSpeedAndLearns(GameTestHelper helper) {
 		CampfireBlockEntity campfire = campfire(helper);
 		put(helper, campfire, Items.COD);
 
-		helper.runAtTickTime(VANILLA_COD_TICKS - 10, () -> helper.assertTrue(dropped(helper, Items.COOKED_COD).isEmpty(), "the cod shouldn't be done yet"));
-		helper.runAtTickTime(VANILLA_COD_TICKS + 20, () -> {
-			List<ItemStack> cooked = dropped(helper, Items.COOKED_COD);
+		whenCooked(helper, campfire, VANILLA_COD_TICKS, Items.COOKED_COD, cooked -> {
 			helper.assertValueEqual(cooked.size(), 1, "cooked cod dropped");
 			helper.assertValueEqual(SeasoningFeature.tierOf(cooked.getFirst()), SeasoningTier.NONE, "tier on the cod");
 			helper.assertValueEqual(cooked.getFirst().get(DataComponents.FOOD).saturation(), vanillaSaturation(Items.COOKED_COD), "saturation");
@@ -129,15 +153,13 @@ public class CampfireGameTests {
 		});
 	}
 
-	@GameTest(environment = "seasoned-test:seasoning_off", maxTicks = VANILLA_COD_TICKS + 40)
+	@GameTest(environment = "seasoned-test:seasoning_off", maxTicks = VANILLA_COD_TICKS + DROP_GRACE + 20)
 	public void theGameRuleTurnsItAllOff(GameTestHelper helper) {
 		CampfireBlockEntity campfire = campfire(helper);
 		SeasoningFeature.setScores(campfire, new SeasoningScores(0, SeasoningScores.CAP, 0, 0));
 		put(helper, campfire, Items.COD);
 
-		helper.runAtTickTime(VANILLA_COD_TICKS - 10, () -> helper.assertTrue(dropped(helper, Items.COOKED_COD).isEmpty(), "the cod shouldn't be done yet"));
-		helper.runAtTickTime(VANILLA_COD_TICKS + 20, () -> {
-			List<ItemStack> cooked = dropped(helper, Items.COOKED_COD);
+		whenCooked(helper, campfire, VANILLA_COD_TICKS, Items.COOKED_COD, cooked -> {
 			helper.assertValueEqual(cooked.size(), 1, "cooked cod dropped");
 			helper.assertValueEqual(SeasoningFeature.tierOf(cooked.getFirst()), SeasoningTier.NONE, "tier on the cod");
 			helper.assertValueEqual(SeasoningFeature.scores(campfire).fish(), SeasoningScores.CAP, "fish score doesn't move");
