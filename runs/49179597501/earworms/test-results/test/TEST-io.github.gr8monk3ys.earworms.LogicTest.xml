@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gr8monk3ys.earworms.LogicTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-13T23:35:45.032Z" hostname="runnervmdxvd2" time="0.169">
+  <properties/>
+  <testcase name="aNoteAfterTheGapStartsTheNextTune()" classname="io.github.gr8monk3ys.earworms.LogicTest" time="0.067"/>
+  <testcase name="aGapEndsATune()" classname="io.github.gr8monk3ys.earworms.LogicTest" time="0.013"/>
+  <testcase name="twoNotesAreNotATuneAndSixteenIsTheMost()" classname="io.github.gr8monk3ys.earworms.LogicTest" time="0.006"/>
+  <testcase name="aVillagerLearnsOnTheThirdHearing()" classname="io.github.gr8monk3ys.earworms.LogicTest" time="0.016"/>
+  <testcase name="notePitchesMatchVanilla()" classname="io.github.gr8monk3ys.earworms.LogicTest" time="0.001"/>
+  <testcase name="aSavedMemoryComesBackTheSame()" classname="io.github.gr8monk3ys.earworms.LogicTest" time="0.005"/>
+  <testcase name="aVillagerKnowsFourTunesAtMost()" classname="io.github.gr8monk3ys.earworms.LogicTest" time="0.001"/>
+  <testcase name="theWriterOfTheThirdHearingIsRemembered()" classname="io.github.gr8monk3ys.earworms.LogicTest" time="0.006"/>
+  <testcase name="theDiscountIsCappedAndNeverFree()" classname="io.github.gr8monk3ys.earworms.LogicTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
