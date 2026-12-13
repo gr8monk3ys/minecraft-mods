@@ -2,6 +2,7 @@ package io.github.gr8monk3ys.sunfast.test;
 
 import java.util.function.Predicate;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 
 /**
@@ -15,6 +16,16 @@ final class Sky {
 	static final Predicate<ServerLevel> RAIN = ServerLevel::isRaining;
 
 	private Sky() {
+	}
+
+	/**
+	 * Sets the weather with the /weather command, as a player would. A test environment's weather alone was not enough:
+	 * once on CI the rain environment never turned the rain on after a sunny batch, so tests that need rain or a clear
+	 * sky ask for it themselves as well.
+	 */
+	static void weather(GameTestHelper helper, String weather) {
+		MinecraftServer server = helper.getLevel().getServer();
+		server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "weather " + weather);
 	}
 
 	/** Runs {@code body} once at least {@code delay} ticks have passed and the sky is as {@code wanted} says. */
