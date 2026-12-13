@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waxed=false": {
+      "model": "sunfast:block/pale_cyan_carpet"
+    },
+    "waxed=true": {
+      "model": "sunfast:block/pale_cyan_carpet"
+    }
+  }
+}

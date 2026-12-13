@@ -40,3 +40,10 @@ common net/minecraft/data/worldgen/biome/OverworldBiomes.java
 common net/minecraft/data/worldgen/BiomeDefaultFeatures.java
 client net/minecraft/client/color/block/*
 client net/minecraft/client/renderer/block/*
+common net/minecraft/core/registries/Registries.java
+common net/minecraft/world/level/levelgen/placement/*
+common net/minecraft/world/level/levelgen/GenerationStep.java
+common net/minecraft/data/worldgen/placement/PlacementUtils.java
+common net/minecraft/data/worldgen/features/FeatureUtils.java
+common net/minecraft/tags/BiomeTags.java
+common net/minecraft/world/level/biome/BiomeGenerationSettings.java

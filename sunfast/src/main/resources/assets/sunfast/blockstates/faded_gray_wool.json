@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waxed=false": {
+      "model": "sunfast:block/faded_gray_wool"
+    },
+    "waxed=true": {
+      "model": "sunfast:block/faded_gray_wool"
+    }
+  }
+}

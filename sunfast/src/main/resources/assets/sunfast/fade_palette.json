@@ -1,0 +1,98 @@
+{
+  "white": [
+    "F9FFFE",
+    "FCFAF1",
+    "FBF7E7",
+    "FAF4DC"
+  ],
+  "orange": [
+    "F9801D",
+    "FE9E61",
+    "FFB78B",
+    "FFCDAE"
+  ],
+  "magenta": [
+    "C74EBD",
+    "D97CCF",
+    "E69FDD",
+    "F1BFEA"
+  ],
+  "light_blue": [
+    "3AB3DA",
+    "72C5E3",
+    "98D3EA",
+    "B8E0F0"
+  ],
+  "yellow": [
+    "FED83D",
+    "FADD74",
+    "F6E297",
+    "F3E5B3"
+  ],
+  "lime": [
+    "80C71F",
+    "9CD464",
+    "B3DE8E",
+    "C9E7B0"
+  ],
+  "pink": [
+    "F38BAA",
+    "F8A5BC",
+    "F9BACB",
+    "FACED9"
+  ],
+  "gray": [
+    "474F52",
+    "737A7C",
+    "9BA0A2",
+    "C0C4C6"
+  ],
+  "light_gray": [
+    "9D9D97",
+    "B3B3AE",
+    "C5C5C2",
+    "D7D7D4"
+  ],
+  "cyan": [
+    "169C9C",
+    "62B4B4",
+    "8EC9C8",
+    "B4DBDA"
+  ],
+  "purple": [
+    "8932B8",
+    "A86AD0",
+    "C295E2",
+    "DABBF1"
+  ],
+  "blue": [
+    "3C44AA",
+    "6775C7",
+    "909DDC",
+    "B8C3F0"
+  ],
+  "brown": [
+    "835432",
+    "A57D63",
+    "C0A18D",
+    "D9C4B5"
+  ],
+  "green": [
+    "5E7C16",
+    "839D57",
+    "A5B985",
+    "C4D3AF"
+  ],
+  "red": [
+    "B02E26",
+    "CD675B",
+    "E19287",
+    "F2B9B1"
+  ],
+  "black": [
+    "1D1D21",
+    "525356",
+    "858588",
+    "B6B6B8"
+  ]
+}

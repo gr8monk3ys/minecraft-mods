@@ -6,7 +6,12 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-gametest": [
-			"io.github.gr8monk3ys.sunfast.test.SmokeGameTests"
+			"io.github.gr8monk3ys.sunfast.test.SmokeGameTests",
+			"io.github.gr8monk3ys.sunfast.test.FadeGameTests",
+			"io.github.gr8monk3ys.sunfast.test.NorthGameTests"
+		],
+		"fabric-client-gametest": [
+			"io.github.gr8monk3ys.sunfast.test.VisualClientGameTest"
 		]
 	},
 	"depends": {
