@@ -12,6 +12,7 @@
 		"issues": "https://github.com/gr8monk3ys/minecraft-mods/issues"
 	},
 	"license": "MIT",
+	"icon": "assets/speakingtubes/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
