@@ -151,7 +151,9 @@ public class SongGameTests {
 	@GameTest
 	public void aVillagerWhoKnowsYourTuneGivesYouADiscount(GameTestHelper helper) {
 		Villager villager = Band.villager(helper, LISTENER);
-		villager.setOffers(new MerchantOffers(List.of(new MerchantOffer(new ItemCost(Items.EMERALD, 20), new ItemStack(Items.BREAD), 12, 1, 0.05F))));
+		MerchantOffers offers = new MerchantOffers();
+		offers.add(new MerchantOffer(new ItemCost(Items.EMERALD, 20), new ItemStack(Items.BREAD), 12, 1, 0.05F));
+		villager.setOffers(offers);
 		ServerPlayer writer = helper.makeMockServerPlayerInLevel();
 		ServerPlayer stranger = helper.makeMockServerPlayerInLevel();
 		Memory memory = new Memory();
