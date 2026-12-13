@@ -6,7 +6,11 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-gametest": [
-			"io.github.gr8monk3ys.earworms.test.SmokeGameTests"
+			"io.github.gr8monk3ys.earworms.test.SmokeGameTests",
+			"io.github.gr8monk3ys.earworms.test.SongGameTests"
+		],
+		"fabric-client-gametest": [
+			"io.github.gr8monk3ys.earworms.test.VisualClientGameTest"
 		]
 	},
 	"depends": {

@@ -1,1 +1,8 @@
-{}
+{
+	"gamerule.earworms.learning": "Villagers learn tunes",
+	"gamerule.earworms.learning.description": "Villagers listen to note blocks and to each other's humming. Tunes they already know are kept either way.",
+	"gamerule.earworms.discount_percent": "Discount for a villager's favourite tune",
+	"gamerule.earworms.discount_percent.description": "How much cheaper a villager's trades are for the player who wrote a tune it knows, in percent (at most 25).",
+	"gamerule.earworms.hum_cooldown": "Ticks between hums",
+	"gamerule.earworms.hum_cooldown.description": "The shortest time between one villager's hums. A random half of it again is added each time."
+}

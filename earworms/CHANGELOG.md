@@ -2,4 +2,5 @@
 
 ## 0.1.0 (unreleased)
 
-- First version: villagers learn, hum and spread tunes played on note blocks.
+- First version: villagers learn tunes played on note blocks, hum them, spread them by humming, wandering traders carry
+  them, and the tune's writer gets a discount.
