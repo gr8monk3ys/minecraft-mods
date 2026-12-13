@@ -55,6 +55,7 @@ public class FadeGameTests {
 		helper.assertTrue(Blocks.WOOL.pick(DyeColor.RED).defaultBlockState().isRandomlyTicking(), "vanilla red wool should tick randomly");
 		helper.assertFalse(Blocks.STONE.defaultBlockState().isRandomlyTicking(), "stone should not tick randomly");
 		helper.setBlock(BLOCK, wool(0));
+		Sky.weather(helper, "clear");
 		Sky.after(helper, SETTLE, Sky.CLEAR_DAY, "a clear day", () -> {
 			for (int stage = 1; stage <= FadeBlocks.LAST_STAGE; stage++) {
 				BlockState after = tickUntilChanged(helper, BLOCK);
@@ -71,6 +72,7 @@ public class FadeGameTests {
 	public void carpetFadesToo(GameTestHelper helper) {
 		helper.setTime(6000); // test environments set weather and rules; the clock is set here
 		helper.setBlock(BLOCK, Blocks.CARPET.pick(DyeColor.BLUE));
+		Sky.weather(helper, "clear");
 		Sky.after(helper, SETTLE, Sky.CLEAR_DAY, "a clear day", () -> {
 			BlockState after = tickUntilChanged(helper, BLOCK);
 			helper.assertTrue(after.is(FadeBlocks.stage(DyeColor.BLUE, true, 1)), "blue carpet became " + after);
@@ -85,6 +87,7 @@ public class FadeGameTests {
 		helper.setBlock(BLOCK.above(3), Blocks.OAK_SLAB);
 		BlockPos above = helper.absolutePos(BLOCK).above();
 		// Some performance mods update sky light lazily, so wait until the roof's shade has reached the wool.
+		Sky.weather(helper, "clear");
 		Sky.after(helper, SETTLE, Sky.CLEAR_DAY.and(level -> !level.canSeeSky(above)), "a clear day under the roof", () -> {
 			assertStaysAfterTicks(helper, BLOCK, "wool under a slab");
 			helper.succeed();
@@ -105,6 +108,7 @@ public class FadeGameTests {
 	public void nothingFadesInTheRain(GameTestHelper helper) {
 		helper.setTime(6000); // test environments set weather and rules; the clock is set here
 		helper.setBlock(BLOCK, wool(0));
+		Sky.weather(helper, "rain");
 		Sky.after(helper, SETTLE, Sky.RAIN, "rainy", () -> {
 			assertStaysAfterTicks(helper, BLOCK, "wool in the rain");
 			helper.succeed();
@@ -143,6 +147,7 @@ public class FadeGameTests {
 			helper.assertTrue(state.is(wool(stage)) && state.getValue(FadedWoolBlock.WAXED), "stage " + stage + " after wax is " + state);
 		}
 
+		Sky.weather(helper, "clear");
 		Sky.after(helper, SETTLE, Sky.CLEAR_DAY, "a clear day", () -> {
 			for (int stage = 0; stage < FadeBlocks.LAST_STAGE; stage++) {
 				helper.assertFalse(helper.getBlockState(BLOCK.east(stage * 2)).isRandomlyTicking(), "waxed stage " + stage + " should not tick");

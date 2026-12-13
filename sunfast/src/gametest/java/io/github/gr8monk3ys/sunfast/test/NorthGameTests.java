@@ -169,6 +169,7 @@ public class NorthGameTests {
 		BlockPos northFacing = new BlockPos(5, 1, 2);
 		snowAgainstWall(helper, southFacing, Direction.NORTH);
 		snowAgainstWall(helper, northFacing, Direction.SOUTH);
+		Sky.weather(helper, "clear");
 		Sky.after(helper, 10, Sky.CLEAR_DAY, "a clear day", () -> {
 			helper.assertTrue(SunnySnow.facesSouth(helper.getLevel(), helper.absolutePos(southFacing)), "the first snow should face south");
 			helper.assertFalse(SunnySnow.facesSouth(helper.getLevel(), helper.absolutePos(northFacing)), "the second snow should face north");
