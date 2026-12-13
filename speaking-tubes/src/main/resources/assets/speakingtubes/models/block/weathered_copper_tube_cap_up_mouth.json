@@ -1,0 +1,7 @@
+{
+  "parent": "speakingtubes:block/tube_cap_up_mouth",
+  "textures": {
+    "wall": "speakingtubes:block/weathered_copper_tube",
+    "mouth": "speakingtubes:block/weathered_copper_tube_mouth"
+  }
+}

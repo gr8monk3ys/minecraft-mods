@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "I": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "III"
+  ],
+  "result": {
+    "id": "speakingtubes:copper_tube",
+    "count": 6
+  }
+}

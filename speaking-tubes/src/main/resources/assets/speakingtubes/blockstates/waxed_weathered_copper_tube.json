@@ -1,0 +1,304 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_arm_north"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "south": "true",
+        "west": "false",
+        "east": "false",
+        "down": "false",
+        "up": "false"
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_cap_north_mouth"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "false",
+            "south": "false"
+          },
+          {
+            "north": "false",
+            "west": "true"
+          },
+          {
+            "north": "false",
+            "east": "true"
+          },
+          {
+            "north": "false",
+            "down": "true"
+          },
+          {
+            "north": "false",
+            "up": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_cap_north_wall"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_arm_south"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "down": "false",
+        "up": "false"
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_cap_south_mouth"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "south": "false",
+            "north": "false"
+          },
+          {
+            "south": "false",
+            "west": "true"
+          },
+          {
+            "south": "false",
+            "east": "true"
+          },
+          {
+            "south": "false",
+            "down": "true"
+          },
+          {
+            "south": "false",
+            "up": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_cap_south_wall"
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_arm_west"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "true",
+        "down": "false",
+        "up": "false"
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_cap_west_mouth"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "false",
+            "east": "false"
+          },
+          {
+            "west": "false",
+            "north": "true"
+          },
+          {
+            "west": "false",
+            "south": "true"
+          },
+          {
+            "west": "false",
+            "down": "true"
+          },
+          {
+            "west": "false",
+            "up": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_cap_west_wall"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_arm_east"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "south": "false",
+        "west": "true",
+        "east": "false",
+        "down": "false",
+        "up": "false"
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_cap_east_mouth"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "false",
+            "west": "false"
+          },
+          {
+            "east": "false",
+            "north": "true"
+          },
+          {
+            "east": "false",
+            "south": "true"
+          },
+          {
+            "east": "false",
+            "down": "true"
+          },
+          {
+            "east": "false",
+            "up": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_cap_east_wall"
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_arm_down"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "down": "false",
+        "up": "true"
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_cap_down_mouth"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "false",
+            "up": "false"
+          },
+          {
+            "down": "false",
+            "north": "true"
+          },
+          {
+            "down": "false",
+            "south": "true"
+          },
+          {
+            "down": "false",
+            "west": "true"
+          },
+          {
+            "down": "false",
+            "east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_cap_down_wall"
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_arm_up"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "down": "true",
+        "up": "false"
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_cap_up_mouth"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "up": "false",
+            "down": "false"
+          },
+          {
+            "up": "false",
+            "north": "true"
+          },
+          {
+            "up": "false",
+            "south": "true"
+          },
+          {
+            "up": "false",
+            "west": "true"
+          },
+          {
+            "up": "false",
+            "east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "speakingtubes:block/weathered_copper_tube_cap_up_wall"
+      }
+    }
+  ]
+}

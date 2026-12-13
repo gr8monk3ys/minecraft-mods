@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "waxed_copper_tube",
+  "ingredients": [
+    "speakingtubes:exposed_copper_tube",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "speakingtubes:waxed_exposed_copper_tube"
+  }
+}
