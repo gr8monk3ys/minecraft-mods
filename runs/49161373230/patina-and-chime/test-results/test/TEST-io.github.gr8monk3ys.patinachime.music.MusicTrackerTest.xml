@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gr8monk3ys.patinachime.music.MusicTrackerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-13T20:43:55.639Z" hostname="runnervmdxvd2" time="0.6">
+  <properties/>
+  <testcase name="expiredSourcesAreDroppedWhenSearching()" classname="io.github.gr8monk3ys.patinachime.music.MusicTrackerTest" time="0.034"/>
+  <testcase name="markedSourceIsActiveUntilItsExpiryTick()" classname="io.github.gr8monk3ys.patinachime.music.MusicTrackerTest" time="0.007"/>
+  <testcase name="forgetRemovesASource()" classname="io.github.gr8monk3ys.patinachime.music.MusicTrackerTest" time="0.0"/>
+  <testcase name="musicCountsWithinTheRadiusSphereInclusive()" classname="io.github.gr8monk3ys.patinachime.music.MusicTrackerTest" time="0.0"/>
+  <testcase name="markingSweepsExpiredSourcesOnceTheSweepIntervalHasPassed()" classname="io.github.gr8monk3ys.patinachime.music.MusicTrackerTest" time="0.078"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
