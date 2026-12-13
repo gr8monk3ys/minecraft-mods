@@ -83,7 +83,9 @@ public class FadeGameTests {
 		helper.setTime(6000); // test environments set weather and rules; the clock is set here
 		helper.setBlock(BLOCK, wool(0));
 		helper.setBlock(BLOCK.above(3), Blocks.OAK_SLAB);
-		Sky.after(helper, SETTLE, Sky.CLEAR_DAY, "a clear day", () -> {
+		BlockPos above = helper.absolutePos(BLOCK).above();
+		// Some performance mods update sky light lazily, so wait until the roof's shade has reached the wool.
+		Sky.after(helper, SETTLE, Sky.CLEAR_DAY.and(level -> !level.canSeeSky(above)), "a clear day under the roof", () -> {
 			assertStaysAfterTicks(helper, BLOCK, "wool under a slab");
 			helper.succeed();
 		});
