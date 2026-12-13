@@ -7,6 +7,7 @@ One repo for all of gr8monk3ys's Fabric mods. Each mod lives in its own folder a
 - `speaking-tubes/`: copper tubes that carry vibrations and sound, Minecraft 26.4.
 - `sunfast/`: wool and carpet that fade in the sun, and moss that grows north, Minecraft 26.4.
 - `wood-wide-web/`: trees linked by mushrooms at their roots share growth, Minecraft 26.4.
+- `earworms/`: villagers learn, hum and spread tunes played on note blocks, Minecraft 26.4.
 
 Work inside one mod's folder at a time and read its `CLAUDE.md` first. Run Gradle from that folder, never from the repo root.
 

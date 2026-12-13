@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "earworms-test",
+	"version": "1.0.0",
+	"name": "Earworms tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"io.github.gr8monk3ys.earworms.test.SmokeGameTests"
+		]
+	},
+	"depends": {
+		"earworms": "*"
+	}
+}
