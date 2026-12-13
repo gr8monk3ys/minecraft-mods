@@ -33,6 +33,8 @@ public final class Fading {
 	 * take about 2.5 sunny days (*tune*).
 	 */
 	public static final float CHANCE = 0.045F;
+	/** Vanilla's level event for honeycomb on copper: wax particles and sound. */
+	private static final int WAX_ON = 3003;
 
 	private Fading() {
 	}
@@ -127,7 +129,7 @@ public final class Fading {
 		int event;
 		if (stack.is(Items.HONEYCOMB)) {
 			changed = waxed(state);
-			event = LevelEvent.PARTICLES_AND_SOUND_WAX_ON;
+			event = WAX_ON;
 		} else if (stack.is(ItemTags.AXES)) {
 			changed = scraped(state);
 			event = LevelEvent.PARTICLES_WAX_OFF;
