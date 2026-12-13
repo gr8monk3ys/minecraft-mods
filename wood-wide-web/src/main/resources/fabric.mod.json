@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "woodwideweb",
+	"version": "${version}",
+	"name": "Wood Wide Web",
+	"description": "A mushroom at a tree's roots links it to the trees and saplings around it. Linked saplings grow faster, share bone meal, and draw strength from big old mother trees.",
+	"authors": [
+		"gr8monk3ys"
+	],
+	"contact": {
+		"sources": "https://github.com/gr8monk3ys/minecraft-mods/tree/main/wood-wide-web",
+		"issues": "https://github.com/gr8monk3ys/minecraft-mods/issues"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.gr8monk3ys.woodwideweb.WoodWideWeb"
+		],
+		"client": [
+			"io.github.gr8monk3ys.woodwideweb.client.WoodWideWebClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": ">=0.169.3"
+	}
+}

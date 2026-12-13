@@ -8,6 +8,7 @@ Vanilla+ Fabric mods by gr8monk3ys. Each mod is its own Gradle build in its own 
 | [Seasoned](seasoned/README.md) | 26.4 | In development |
 | [Speaking Tubes](speaking-tubes/README.md) | 26.4 | In development |
 | [Sunfast](sunfast/README.md) | 26.4 | In development |
+| [Wood Wide Web](wood-wide-web/README.md) | 26.4 | In development |
 
 ## Building
 
