@@ -1,5 +1,6 @@
 package io.github.gr8monk3ys.woodwideweb;
 
+import io.github.gr8monk3ys.woodwideweb.web.WebGrowth;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 
@@ -12,5 +13,7 @@ public class WoodWideWeb implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		WoodWideWebRules.init();
+		WebGrowth.init();
 	}
 }
