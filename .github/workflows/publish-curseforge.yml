@@ -1,0 +1,90 @@
+# Uploads one mod's jar to its CurseForge project. Run by hand only (Actions > Publish to CurseForge > Run workflow).
+# Needs the repo secret CURSEFORGE_TOKEN (a CurseForge API token) and the project's id in <mod>/docs/store/curseforge-id.
+# The project itself, with its description, avatar and gallery, is made on curseforge.com first: the upload API only
+# adds files to a project that exists.
+name: Publish to CurseForge
+
+on:
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: Mod folder to publish
+        required: true
+        type: choice
+        options:
+          - seasoned
+          - speaking-tubes
+          - sunfast
+          - wood-wide-web
+          - earworms
+      release_type:
+        description: CurseForge release type
+        required: true
+        default: beta
+        type: choice
+        options:
+          - alpha
+          - beta
+          - release
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ inputs.mod }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: ${{ inputs.mod }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: gradle/actions/wrapper-validation@v6
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - uses: gradle/actions/setup-gradle@v6
+      - name: read the project id, version and changelog
+        id: meta
+        run: |
+          set -eu
+          if [ -z "${CURSEFORGE_TOKEN:-}" ]; then
+            echo "::error::The repo secret CURSEFORGE_TOKEN is not set."
+            exit 1
+          fi
+          if [ ! -s docs/store/curseforge-id ]; then
+            echo "::error::${{ inputs.mod }}/docs/store/curseforge-id is missing: make the CurseForge project first and put its id there."
+            exit 1
+          fi
+          id=$(tr -dc '0-9' < docs/store/curseforge-id)
+          version=$(sed -n 's/^version=//p' gradle.properties)
+          mc=$(sed -n 's/^minecraft_version=//p' gradle.properties)
+          # The changelog is the first section of CHANGELOG.md, without its heading.
+          awk '/^## /{n++} n==1 && !/^## /' CHANGELOG.md > "$RUNNER_TEMP/changelog.md"
+          {
+            echo "id=$id"
+            echo "version=$version"
+            echo "mc=$mc"
+          } >> "$GITHUB_OUTPUT"
+          echo "Publishing ${{ inputs.mod }} $version for Minecraft $mc to CurseForge project $id"
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+      - name: build and test
+        run: ./gradlew build runGameTest
+      - uses: Kira-NT/mc-publish@v3
+        with:
+          files: ${{ inputs.mod }}/build/libs/!(*-@(dev|sources|javadoc)).jar
+          name: ${{ steps.meta.outputs.version }}+${{ steps.meta.outputs.mc }}
+          version: ${{ steps.meta.outputs.version }}+${{ steps.meta.outputs.mc }}
+          version-type: ${{ inputs.release_type }}
+          changelog-file: ${{ runner.temp }}/changelog.md
+          loaders: fabric
+          game-versions: ${{ steps.meta.outputs.mc }}
+          java: 25
+          dependencies: fabric-api(required){curseforge:306612}
+          curseforge-id: ${{ steps.meta.outputs.id }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
