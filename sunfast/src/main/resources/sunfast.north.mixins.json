@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "io.github.gr8monk3ys.sunfast.north.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"MultifaceGrowthFeatureMixin",
+		"SnowLayerBlockMixin",
+		"VinesFeatureMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

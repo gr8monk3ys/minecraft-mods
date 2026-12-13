@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "sunfast:block/bleached_magenta_wool"
+  }
+}

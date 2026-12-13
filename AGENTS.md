@@ -1,11 +1,15 @@
 # Minecraft mods
 
-One repo for all of gr8monk3ys's Fabric mods. Each mod lives in its own folder as a separate Gradle build, with its own `CLAUDE.md`, design specs in `docs/specs/`, changelog and version:
+One repo for all of gr8monk3ys's Fabric mods. Each mod lives in its own folder as a separate Gradle build, with its own `AGENTS.md`, design specs in `docs/specs/`, changelog and version:
 
 - `patina-and-chime/`: copper and amethyst, Minecraft 26.2.
 - `seasoned/`: campfires and smokers that improve with use, Minecraft 26.4.
+- `speaking-tubes/`: copper tubes that carry vibrations and sound, Minecraft 26.4.
+- `sunfast/`: wool and carpet that fade in the sun, and moss that grows north, Minecraft 26.4.
+- `wood-wide-web/`: trees linked by mushrooms at their roots share growth, Minecraft 26.4.
+- `earworms/`: villagers learn, hum and spread tunes played on note blocks, Minecraft 26.4.
 
-Work inside one mod's folder at a time and read its `CLAUDE.md` first. Run Gradle from that folder, never from the repo root.
+Work inside one mod's folder at a time and read its `AGENTS.md` first. Run Gradle from that folder, never from the repo root.
 
 ## CI
 

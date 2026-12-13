@@ -1,0 +1,7 @@
+{
+  "parent": "speakingtubes:block/tube_cap_east_wall",
+  "textures": {
+    "wall": "speakingtubes:block/oxidized_copper_tube",
+    "mouth": "speakingtubes:block/oxidized_copper_tube_mouth"
+  }
+}

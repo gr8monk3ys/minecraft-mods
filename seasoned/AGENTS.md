@@ -24,7 +24,7 @@ ALSOFT_DRIVERS=null xvfb-run --auto-servernum ./gradlew runClientGameTest
 
 ## CI
 
-CI and its results are described in the repo root `CLAUDE.md`. To dump this mod's Minecraft sources, put `[dump-sources:seasoned]` in a commit message.
+CI and its results are described in the repo root `AGENTS.md`. To dump this mod's Minecraft sources, put `[dump-sources:seasoned]` in a commit message.
 
 ## Rules
 

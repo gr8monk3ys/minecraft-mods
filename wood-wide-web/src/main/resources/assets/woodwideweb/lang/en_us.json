@@ -1,0 +1,5 @@
+{
+	"gamerule.woodwideweb.network": "Trees linked by mushrooms share growth",
+	"gamerule.woodwideweb.link_radius": "How far apart linked trees and saplings can be",
+	"gamerule.woodwideweb.mother_tree_bonus": "Extra growth from a mother tree, in percent"
+}

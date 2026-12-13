@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "carpet",
+  "key": {
+    "#": "sunfast:pale_pink_wool"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "sunfast:pale_pink_carpet",
+    "count": 3
+  }
+}

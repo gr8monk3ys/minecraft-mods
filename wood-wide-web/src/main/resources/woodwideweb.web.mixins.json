@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "io.github.gr8monk3ys.woodwideweb.web.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"SaplingBlockMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
