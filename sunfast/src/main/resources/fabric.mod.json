@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "sunfast",
+	"version": "${version}",
+	"name": "Sunfast",
+	"description": "Dyed wool and carpet fade in the sun, and honeycomb locks the colour. Moss and vines favour north faces, so the land shows which way is north.",
+	"authors": [
+		"gr8monk3ys"
+	],
+	"contact": {
+		"sources": "https://github.com/gr8monk3ys/minecraft-mods/tree/main/sunfast",
+		"issues": "https://github.com/gr8monk3ys/minecraft-mods/issues"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.gr8monk3ys.sunfast.Sunfast"
+		],
+		"client": [
+			"io.github.gr8monk3ys.sunfast.client.SunfastClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": ">=0.169.3"
+	}
+}
