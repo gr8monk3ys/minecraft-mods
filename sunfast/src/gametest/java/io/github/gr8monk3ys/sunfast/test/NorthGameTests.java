@@ -118,6 +118,7 @@ public class NorthGameTests {
 
 	@GameTest(environment = "sunfast-test:no_north_moss")
 	public void theGameRuleRestoresVanillaGeneration(GameTestHelper helper) {
+		helper.setTime(6000); // test environments set weather and rules; the clock is set here
 		walls(helper, Blocks.OAK_LOG);
 		Faces vineFaces = generate(helper, vines());
 		helper.assertValueEqual(vineFaces.north(), 0, "vines on north faces with the rule off");
@@ -162,6 +163,7 @@ public class NorthGameTests {
 
 	@GameTest(environment = "sunfast-test:sunny", skyAccess = true)
 	public void sunThinsSouthFacingSnowAndSparesNorthFacingSnow(GameTestHelper helper) {
+		helper.setTime(6000); // test environments set weather and rules; the clock is set here
 		snowyPlains(helper);
 		BlockPos southFacing = new BlockPos(1, 1, 2);
 		BlockPos northFacing = new BlockPos(5, 1, 2);
@@ -184,6 +186,7 @@ public class NorthGameTests {
 
 	@GameTest(environment = "sunfast-test:no_north_moss", skyAccess = true)
 	public void theGameRuleKeepsSouthFacingSnow(GameTestHelper helper) {
+		helper.setTime(6000); // test environments set weather and rules; the clock is set here
 		snowyPlains(helper);
 		BlockPos southFacing = new BlockPos(1, 1, 2);
 		snowAgainstWall(helper, southFacing, Direction.NORTH);

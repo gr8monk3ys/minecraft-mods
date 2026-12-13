@@ -47,3 +47,4 @@ common net/minecraft/data/worldgen/placement/PlacementUtils.java
 common net/minecraft/data/worldgen/features/FeatureUtils.java
 common net/minecraft/tags/BiomeTags.java
 common net/minecraft/world/level/biome/BiomeGenerationSettings.java
+common net/minecraft/gametest/framework/TestEnvironmentDefinition*.java

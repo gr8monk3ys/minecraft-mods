@@ -51,6 +51,7 @@ public class FadeGameTests {
 
 	@GameTest(environment = "sunfast-test:sunny", skyAccess = true)
 	public void woolFadesStageByStageInTheSunAndStopsAtPale(GameTestHelper helper) {
+		helper.setTime(6000); // test environments set weather and rules; the clock is set here
 		helper.assertTrue(Blocks.WOOL.pick(DyeColor.RED).defaultBlockState().isRandomlyTicking(), "vanilla red wool should tick randomly");
 		helper.assertFalse(Blocks.STONE.defaultBlockState().isRandomlyTicking(), "stone should not tick randomly");
 		helper.setBlock(BLOCK, wool(0));
@@ -68,6 +69,7 @@ public class FadeGameTests {
 
 	@GameTest(environment = "sunfast-test:sunny", skyAccess = true)
 	public void carpetFadesToo(GameTestHelper helper) {
+		helper.setTime(6000); // test environments set weather and rules; the clock is set here
 		helper.setBlock(BLOCK, Blocks.CARPET.pick(DyeColor.BLUE));
 		helper.runAfterDelay(SETTLE, () -> {
 			BlockState after = tickUntilChanged(helper, BLOCK);
@@ -78,6 +80,7 @@ public class FadeGameTests {
 
 	@GameTest(environment = "sunfast-test:sunny", skyAccess = true)
 	public void aRoofKeepsTheColour(GameTestHelper helper) {
+		helper.setTime(6000); // test environments set weather and rules; the clock is set here
 		helper.setBlock(BLOCK, wool(0));
 		helper.setBlock(BLOCK.above(3), Blocks.OAK_SLAB);
 		helper.runAfterDelay(SETTLE, () -> {
@@ -88,6 +91,7 @@ public class FadeGameTests {
 
 	@GameTest(environment = "sunfast-test:night", skyAccess = true)
 	public void nothingFadesAtNight(GameTestHelper helper) {
+		helper.setTime(18000); // test environments set weather and rules; the clock is set here
 		helper.setBlock(BLOCK, wool(1));
 		helper.runAfterDelay(SETTLE, () -> {
 			assertStaysAfterTicks(helper, BLOCK, "wool at night");
@@ -97,6 +101,7 @@ public class FadeGameTests {
 
 	@GameTest(environment = "sunfast-test:rain", skyAccess = true)
 	public void nothingFadesInTheRain(GameTestHelper helper) {
+		helper.setTime(6000); // test environments set weather and rules; the clock is set here
 		helper.setBlock(BLOCK, wool(0));
 		helper.runAfterDelay(SETTLE, () -> {
 			assertStaysAfterTicks(helper, BLOCK, "wool in the rain");
@@ -106,6 +111,7 @@ public class FadeGameTests {
 
 	@GameTest(environment = "sunfast-test:no_fading", skyAccess = true)
 	public void theGameRuleTurnsFadingOff(GameTestHelper helper) {
+		helper.setTime(6000); // test environments set weather and rules; the clock is set here
 		helper.setBlock(BLOCK, wool(0));
 		helper.setBlock(BLOCK.east(2), wool(2));
 		helper.runAfterDelay(SETTLE, () -> {
@@ -117,6 +123,7 @@ public class FadeGameTests {
 
 	@GameTest(environment = "sunfast-test:sunny", skyAccess = true)
 	public void honeycombWaxesEveryStageAndWaxedWoolKeepsItsColour(GameTestHelper helper) {
+		helper.setTime(6000); // test environments set weather and rules; the clock is set here
 		for (int stage = 0; stage < FadeBlocks.LAST_STAGE; stage++) {
 			helper.setBlock(BLOCK.east(stage * 2), wool(stage));
 		}
