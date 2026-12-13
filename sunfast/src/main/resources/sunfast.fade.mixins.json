@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "io.github.gr8monk3ys.sunfast.fade.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"BlockBehaviourMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

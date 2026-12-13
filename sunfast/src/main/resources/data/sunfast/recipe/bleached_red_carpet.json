@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "carpet",
+  "key": {
+    "#": "sunfast:bleached_red_wool"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "sunfast:bleached_red_carpet",
+    "count": 3
+  }
+}

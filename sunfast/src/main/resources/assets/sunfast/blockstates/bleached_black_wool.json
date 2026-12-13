@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waxed=false": {
+      "model": "sunfast:block/bleached_black_wool"
+    },
+    "waxed=true": {
+      "model": "sunfast:block/bleached_black_wool"
+    }
+  }
+}

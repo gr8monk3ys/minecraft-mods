@@ -19,6 +19,6 @@ if [ -f agent-sources.txt ]; then
 		[ -n "$jar" ] && (cd "$dest" && unzip -q -o "$jar" "$glob" || true)
 	done
 fi
-find ~/.gradle .gradle -name 'fabric-*-sources.jar' 2>/dev/null | grep -E 'data-attachment|item-api|gametest|gamerule|resource-conditions|registry-sync|object-builder|content-registries|lifecycle-events|networking' > "$dest/fabric-source-jars.txt" || true
+find ~/.gradle .gradle -name 'fabric-*-sources.jar' 2>/dev/null | grep -E 'biome|data-attachment|item-api|gametest|gamerule|resource-conditions|registry-sync|object-builder|content-registries|lifecycle-events|networking' > "$dest/fabric-source-jars.txt" || true
 while read -r jar; do case "$jar" in /*) ;; *) jar="$PWD/$jar" ;; esac; (cd "$dest" && unzip -q -o "$jar" 'net/fabricmc/*' -x '*/impl/*' || true); done < "$dest/fabric-source-jars.txt"
 cp genSources.log "$dest/" || true
