@@ -168,11 +168,11 @@ public class FadeGameTests {
 		helper.setBlock(BLOCK, wool(3));
 		helper.setBlock(BLOCK.east(2), wool(2).defaultBlockState().setValue(FadedWoolBlock.WAXED, true));
 		helper.setBlock(BLOCK.east(4), wool(1));
-		ItemStack red = new ItemStack(Items.RED_DYE, 4);
+		ItemStack red = new ItemStack(Items.DYE.pick(DyeColor.RED), 4);
 		ServerPlayer player = Use.holding(helper, GameType.SURVIVAL, red);
 		Use.rightClick(helper, player, BLOCK);
 		Use.rightClick(helper, player, BLOCK.east(2));
-		ServerPlayer other = Use.holding(helper, GameType.SURVIVAL, new ItemStack(Items.BLUE_DYE, 4));
+		ServerPlayer other = Use.holding(helper, GameType.SURVIVAL, new ItemStack(Items.DYE.pick(DyeColor.BLUE), 4));
 		Use.rightClick(helper, other, BLOCK.east(4));
 
 		helper.assertBlockPresent(wool(0), BLOCK);

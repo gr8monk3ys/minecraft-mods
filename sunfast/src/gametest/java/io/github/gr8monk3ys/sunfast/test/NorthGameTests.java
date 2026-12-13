@@ -6,6 +6,8 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -18,7 +20,11 @@ import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.MultifaceGrowthFeature;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.VinesFeature;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 /** Design spec rules 10 to 12: growths favour north faces, sunny south-facing snow thins, and the rule turns it off. */
 public class NorthGameTests {
@@ -189,5 +195,41 @@ public class NorthGameTests {
 			helper.assertBlockState(southFacing, Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 3));
 			helper.succeed();
 		});
+	}
+
+	@GameTest
+	public void forestsAndTaigasGenerateTrunkMossAndPlainsDoNot(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		PlacedFeature placed = level.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE).getValueOrThrow(NorthMoss.PLACED_TRUNK_MOSS);
+		for (ResourceKey<Biome> biome : java.util.List.of(Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.TAIGA)) {
+			helper.assertTrue(level.registryAccess().lookupOrThrow(Registries.BIOME).getValueOrThrow(biome).getGenerationSettings().hasFeature(placed),
+				biome.identifier() + " should generate trunk moss");
+		}
+
+		helper.assertFalse(level.registryAccess().lookupOrThrow(Registries.BIOME).getValueOrThrow(Biomes.PLAINS).getGenerationSettings().hasFeature(placed),
+			"plains should not generate trunk moss");
+		helper.succeed();
+	}
+
+	@GameTest
+	public void theTrunkMossFeatureFindsANearbyLog(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		Feature feature = level.registryAccess().lookupOrThrow(Registries.FEATURE)
+			.getValueOrThrow(ResourceKey.create(Registries.FEATURE, NorthMoss.PLACED_TRUNK_MOSS.identifier()));
+		BlockPos log = new BlockPos(4, 1, 2);
+		helper.setBlock(log, Blocks.OAK_LOG);
+		helper.setBlock(log.above(), Blocks.OAK_LOG);
+		// Three blocks south of the trunk: the feature has to search its way to it.
+		// North faces win most of the time but not always, so give it a few tries.
+		boolean placed = false;
+		for (long seed = 0; seed < 30 && !placed; seed++) {
+			placed = feature.place(level, level.getChunkSource().getGenerator(), RandomSource.create(seed), helper.absolutePos(log.south(3)));
+		}
+
+		helper.assertTrue(placed, "the trunk moss feature placed nothing in 30 tries");
+		helper.assertTrue(helper.getBlockState(log.south()).is(NorthMoss.TRUNK_MOSS) || helper.getBlockState(log.north()).is(NorthMoss.TRUNK_MOSS)
+			|| helper.getBlockState(log.east()).is(NorthMoss.TRUNK_MOSS) || helper.getBlockState(log.west()).is(NorthMoss.TRUNK_MOSS),
+			"no trunk moss next to the log");
+		helper.succeed();
 	}
 }

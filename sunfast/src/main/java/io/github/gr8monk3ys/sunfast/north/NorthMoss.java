@@ -2,6 +2,8 @@ package io.github.gr8monk3ys.sunfast.north;
 
 import io.github.gr8monk3ys.sunfast.Sunfast;
 import io.github.gr8monk3ys.sunfast.SunfastRules;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.Direction;
@@ -10,6 +12,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -18,6 +21,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.material.MapColor;
 
 /** The north-side moss module (design spec rules 10 to 12). */
@@ -30,12 +35,17 @@ public final class NorthMoss {
 	);
 	private static final ResourceKey<Item> ITEM_KEY = ResourceKey.create(Registries.ITEM, Sunfast.id("trunk_moss"));
 	public static final Item TRUNK_MOSS_ITEM = registerItem();
+	/** Trunk moss in forests and taigas: data/sunfast/worldgen. Only chunks generated after the mod is added get it. */
+	public static final ResourceKey<PlacedFeature> PLACED_TRUNK_MOSS = ResourceKey.create(Registries.PLACED_FEATURE, Sunfast.id("trunk_moss"));
 
 	private NorthMoss() {
 	}
 
 	public static void init() {
 		FlammableBlockRegistry.getDefaultInstance().add(TRUNK_MOSS, 15, 100);
+		BiomeModifications.addFeature(
+			BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.tag(BiomeTags.IS_TAIGA)), GenerationStep.Decoration.VEGETAL_DECORATION, PLACED_TRUNK_MOSS
+		);
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output -> output.insertAfter(Items.GLOW_LICHEN, TRUNK_MOSS_ITEM));
 	}
 
