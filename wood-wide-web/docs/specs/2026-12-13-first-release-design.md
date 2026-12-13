@@ -23,8 +23,8 @@ Modrinth or CurseForge links trees through mushrooms or shares growth between th
    the blocks each time and never stored.
 6. **Shared bone meal.** When bone meal makes a linked sapling grow, every other sapling linked to the same network
    gets a 1 in 4 chance of a growth step too (*tune*).
-7. **Seeing it.** Using a brush on a networked tree's bottom log or its mushroom shows threads: a line of vanilla
-   mycelium particles from that tree to each tree and sapling it links to. Nothing changes in the world.
+7. **Seeing it.** Using a brush on a networked tree's bottom log or its mushroom shows threads: a pale cream line of vanilla
+   dust particles from that tree to each tree and sapling it links to. Nothing changes in the world.
 8. **Game rule** `woodwideweb:network` (on) turns rules 4 to 7 off.
 
 ## Choices made for 0.1

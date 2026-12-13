@@ -8,6 +8,7 @@ import java.util.Set;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -24,6 +25,8 @@ import org.jspecify.annotations.Nullable;
 
 /** Faster saplings, shared bone meal and the brushed threads (design spec rules 4 to 8). */
 public final class WebGrowth {
+	/** Pale, fine threads, like fungal hyphae in soil: vanilla's dust particle in a cream colour. */
+	private static final DustParticleOptions THREAD = new DustParticleOptions(0xEDE3C8, 0.6F);
 	private WebGrowth() {
 	}
 
@@ -99,7 +102,7 @@ public final class WebGrowth {
 		return null;
 	}
 
-	/** Draws a line of mycelium specks from the tree to each tree and sapling it links to; returns how many. */
+	/** Draws a pale thread from the tree to each tree and sapling it links to; returns how many. */
 	public static int showThreads(ServerLevel level, Network.Tree tree) {
 		int radius = Network.radius(level);
 		Set<BlockPos> targets = new LinkedHashSet<>();
@@ -109,13 +112,13 @@ public final class WebGrowth {
 
 		targets.addAll(Network.saplingsNear(level, tree.root(), radius));
 		targets.remove(tree.root());
-		Vec3 from = Vec3.atBottomCenterOf(tree.root()).add(0, 0.1, 0);
+		Vec3 from = Vec3.atBottomCenterOf(tree.root()).add(0, 0.25, 0);
 		for (BlockPos target : targets) {
-			Vec3 to = Vec3.atBottomCenterOf(target).add(0, 0.1, 0);
-			int steps = Math.max(1, (int) Math.ceil(from.distanceTo(to) * 2));
+			Vec3 to = Vec3.atBottomCenterOf(target).add(0, 0.25, 0);
+			int steps = Math.max(1, (int) Math.ceil(from.distanceTo(to) * 4));
 			for (int i = 0; i <= steps; i++) {
 				Vec3 at = from.lerp(to, i / (double) steps);
-				level.sendParticles(ParticleTypes.MYCELIUM, at.x, at.y, at.z, 2, 0.05, 0.02, 0.05, 0.0);
+				level.sendParticles(THREAD, at.x, at.y, at.z, 1, 0.02, 0.01, 0.02, 0.0);
 			}
 		}
 

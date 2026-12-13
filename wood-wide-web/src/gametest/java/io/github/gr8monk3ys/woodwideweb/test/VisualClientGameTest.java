@@ -48,7 +48,7 @@ public class VisualClientGameTest implements FabricClientGameTest {
 
 			server.runCommand("setblock 4 %d -3 minecraft:oak_sapling".formatted(Y));
 			server.runCommand("gamemode creative @a");
-			server.runCommand("tp @a 4.5 %d -8.5 facing 4.5 %d -1".formatted(Y + 2, Y));
+			server.runCommand("tp @a 4.5 %d -6.5 facing 4.5 %d -1".formatted(Y + 3, Y));
 			server.runCommand("item replace entity @a weapon.mainhand with minecraft:brush");
 			context.waitTicks(20);
 			connection.waitForChunksRender();
@@ -69,7 +69,8 @@ public class VisualClientGameTest implements FabricClientGameTest {
 					throw new AssertionError("expected threads to one tree and one sapling, got " + threads);
 				}
 			});
-			context.waitTicks(3);
+			context.waitTicks(2);
+			context.runOnClient(client -> client.gui.hud.toggle());
 			context.takeScreenshot("threads");
 		}
 	}
