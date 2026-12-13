@@ -1,0 +1,79 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: build
+
+> Configure project :
+Fabric Loom: 1.19.7
+
+> Task :processClientResources NO-SOURCE
+> Task :processIncludeJars
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :processGametestResources
+> Task :processTestResources NO-SOURCE
+> Task :validateAccessWidener NO-SOURCE
+> Task :sourcesJar
+> Task :processResources
+> Task :compileJava
+> Task :classes
+> Task :compileClientJava
+> Task :clientClasses
+> Task :jar
+> Task :assemble
+> Task :compileTestJava
+> Task :testClasses
+
+> Task :compileGametestJava FAILED
+/home/runner/work/minecraft-mods/minecraft-mods/sunfast/src/gametest/java/io/github/gr8monk3ys/sunfast/test/FadeGameTests.java:171: error: cannot find symbol
+		ItemStack red = new ItemStack(Items.RED_DYE, 4);
+		                                   ^
+  symbol:   variable RED_DYE
+  location: class Items
+/home/runner/work/minecraft-mods/minecraft-mods/sunfast/src/gametest/java/io/github/gr8monk3ys/sunfast/test/FadeGameTests.java:175: error: cannot find symbol
+		ServerPlayer other = Use.holding(helper, GameType.SURVIVAL, new ItemStack(Items.BLUE_DYE, 4));
+		                                                                               ^
+  symbol:   variable BLUE_DYE
+  location: class Items
+Note: /home/runner/work/minecraft-mods/minecraft-mods/sunfast/src/gametest/java/io/github/gr8monk3ys/sunfast/test/NorthGameTests.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+2 errors
+
+> Task :test
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797150713292.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/minecraft-mods/minecraft-mods/sunfast/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileGametestJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/minecraft-mods/minecraft-mods/sunfast/src/gametest/java/io/github/gr8monk3ys/sunfast/test/FadeGameTests.java:171: error: cannot find symbol
+  		ItemStack red = new ItemStack(Items.RED_DYE, 4);
+  		                                   ^
+    symbol:   variable RED_DYE
+    location: class Items
+  /home/runner/work/minecraft-mods/minecraft-mods/sunfast/src/gametest/java/io/github/gr8monk3ys/sunfast/test/FadeGameTests.java:175: error: cannot find symbol
+  		ServerPlayer other = Use.holding(helper, GameType.SURVIVAL, new ItemStack(Items.BLUE_DYE, 4));
+  		                                                                               ^
+    symbol:   variable BLUE_DYE
+    location: class Items
+  Note: /home/runner/work/minecraft-mods/minecraft-mods/sunfast/src/gametest/java/io/github/gr8monk3ys/sunfast/test/NorthGameTests.java uses or overrides a deprecated API.
+  Note: Recompile with -Xlint:deprecation for details.
+  2 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 27s
+14 actionable tasks: 13 executed, 1 up-to-date
+Configuration cache entry stored.
