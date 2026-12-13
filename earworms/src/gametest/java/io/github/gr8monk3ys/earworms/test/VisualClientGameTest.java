@@ -85,6 +85,8 @@ public class VisualClientGameTest implements FabricClientGameTest {
 				List<String> problems = Files.readAllLines(log).stream()
 					.filter(line -> line.contains("earworms"))
 					.filter(line -> line.contains("WARN") || line.contains("ERROR"))
+					// The dev classpath lists a client resources folder this mod doesn't need; a player's jar has no such entry.
+					.filter(line -> !line.contains("Class path entries reference missing files"))
 					.toList();
 				if (!problems.isEmpty()) {
 					throw new AssertionError("problems in the log:\n" + String.join("\n", problems));
