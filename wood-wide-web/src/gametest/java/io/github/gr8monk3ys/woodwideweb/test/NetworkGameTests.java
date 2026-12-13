@@ -142,20 +142,22 @@ public class NetworkGameTests {
 		BlockPos second = A.east(6);
 		Grove.sapling(helper, first);
 		Grove.sapling(helper, second);
+		// A pane above the first sapling stops it growing into a tree, so every dose lands on the same sapling and
+		// nothing it grows can change the grove halfway through.
+		helper.setBlock(first.above(2), Blocks.GLASS);
 		ServerPlayer player = (ServerPlayer) helper.makeMockServerPlayer(GameType.SURVIVAL);
-		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BONE_MEAL, 64));
 		BlockPos at = abs(helper, first);
-		for (int i = 0; i < 64 && helper.getBlockState(second).is(Blocks.OAK_SAPLING) && helper.getBlockState(second).getValue(SaplingBlock.STAGE) == 0; i++) {
-			if (!helper.getBlockState(first).is(Blocks.OAK_SAPLING)) {
-				Grove.sapling(helper, first);
-			}
-
+		int doses = 0;
+		while (doses < 200 && helper.getBlockState(second).is(Blocks.OAK_SAPLING) && helper.getBlockState(second).getValue(SaplingBlock.STAGE) == 0) {
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BONE_MEAL, 64));
 			player.gameMode.useItemOn(player, helper.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND,
 				new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false));
+			doses++;
 		}
 
 		helper.assertFalse(helper.getBlockState(second).is(Blocks.OAK_SAPLING) && helper.getBlockState(second).getValue(SaplingBlock.STAGE) == 0,
-			"the second sapling never grew from bone meal on the first");
+			"the second sapling never grew from %d doses on the first (first is %s, link %s)".formatted(doses, helper.getBlockState(first),
+				Network.linkFor(helper.getLevel(), at)));
 		helper.succeed();
 	}
 
