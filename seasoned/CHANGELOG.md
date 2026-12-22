@@ -11,4 +11,4 @@
 
 ### Fixed
 
-- A comparator behind a seasoned campfire reads 0 while `seasoned:seasoning` is off.
+- A comparator behind a seasoned campfire reads 0 while `seasoned:seasoning` is off, and follows the rule at once when it changes.

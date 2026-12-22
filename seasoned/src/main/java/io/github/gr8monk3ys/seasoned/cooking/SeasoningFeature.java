@@ -77,12 +77,7 @@ public final class SeasoningFeature {
 	}
 
 	public static void setScores(BlockEntity cooker, SeasoningScores scores) {
-		SeasoningScores before = scores(cooker);
 		cooker.setAttached(SCORES, scores);
-		Level level = cooker.getLevel();
-		if (level != null && cooker instanceof CampfireBlockEntity && before.bestTier() != scores.bestTier()) {
-			level.updateNeighbourForOutputSignal(cooker.getBlockPos(), cooker.getBlockState().getBlock());
-		}
 	}
 
 	/** The tier the next item of this kind cooks at. */
@@ -131,6 +126,20 @@ public final class SeasoningFeature {
 		if (!scores.isEmpty() && level.isRainingAt(pos.above())) {
 			setScores(campfire, scores.afterRain());
 		}
+	}
+
+	/**
+	 * Tells comparators when a campfire's signal is not the one they were last told, whether a cook, the rain or the
+	 * game rule changed it. {@code told} is negative for a campfire that has just loaded: the rule may have changed while
+	 * it was away, so a seasoned one speaks up once. Returns the signal comparators now know.
+	 */
+	public static int tellComparators(Level level, CampfireBlockEntity campfire, int told) {
+		int signal = comparatorSignal(campfire);
+		if (signal != told && (told >= 0 || !scores(campfire).isEmpty())) {
+			level.updateNeighbourForOutputSignal(campfire.getBlockPos(), campfire.getBlockState().getBlock());
+		}
+
+		return signal;
 	}
 
 	/** Spec rule 8: 0 for unseasoned up to 3 for master, from the best group. Always 0 with the mod's rule off (rule 9). */

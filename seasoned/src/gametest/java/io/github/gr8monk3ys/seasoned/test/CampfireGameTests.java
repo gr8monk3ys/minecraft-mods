@@ -10,7 +10,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
@@ -18,7 +20,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.ComparatorBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.CampfireBlockEntity;
+import net.minecraft.world.level.block.entity.ComparatorBlockEntity;
 
 // A campfire cooks cod in 600 ticks; master seasoning takes that to 420 (spec rule 3).
 public class CampfireGameTests {
@@ -182,13 +187,50 @@ public class CampfireGameTests {
 		});
 	}
 
-	@GameTest(environment = "seasoned-test:seasoning_off")
-	public void aComparatorReadsNothingWithTheGameRuleOff(GameTestHelper helper) {
-		CampfireBlockEntity campfire = campfire(helper);
-		SeasoningFeature.setScores(campfire, new SeasoningScores(SeasoningScores.CAP, 0, 0, 0));
-		int signal = helper.getBlockState(CAMPFIRE).getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(CAMPFIRE), Direction.NORTH);
-		helper.assertValueEqual(signal, 0, "comparator signal with seasoned:seasoning off");
-		helper.succeed();
+	/** Real comparators behind a lit and an unlit campfire: nothing but the campfires tells them the rule has changed. */
+	@GameTest(environment = "seasoned-test:rule_toggled", maxTicks = 200)
+	public void comparatorsFollowTheGameRuleOffAndOn(GameTestHelper helper) {
+		BlockPos lit = new BlockPos(1, 1, 1);
+		BlockPos unlit = new BlockPos(1, 1, 5);
+		for (BlockPos fire : List.of(lit, unlit)) {
+			helper.setBlock(fire, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, fire == lit));
+			helper.setBlock(fire.east().below(), Blocks.STONE);
+			helper.setBlock(fire.east(), Blocks.COMPARATOR.defaultBlockState().setValue(ComparatorBlock.FACING, Direction.WEST));
+			SeasoningFeature.setScores(helper.getBlockEntity(fire, CampfireBlockEntity.class), new SeasoningScores(SeasoningScores.CAP, 0, 0, 0));
+		}
+
+		helper.startSequence()
+			.thenWaitUntil(() -> assertSignals(helper, 3, "with seasoning on", lit, unlit))
+			.thenExecute(() -> setSeasoning(helper, false))
+			.thenWaitUntil(() -> assertSignals(helper, 0, "after seasoning went off", lit, unlit))
+			.thenExecute(() -> setSeasoning(helper, true))
+			.thenWaitUntil(() -> assertSignals(helper, 3, "after seasoning came back on", lit, unlit))
+			// The rule changes while the campfire's chunk is away: what loads is a new block entity with the saved scores.
+			.thenExecute(() -> {
+				setSeasoning(helper, false);
+				reload(helper, lit);
+				reload(helper, unlit);
+			})
+			.thenWaitUntil(() -> assertSignals(helper, 0, "after loading with seasoning off", lit, unlit))
+			.thenExecute(() -> setSeasoning(helper, true))
+			.thenSucceed();
+	}
+
+	private static void setSeasoning(GameTestHelper helper, boolean on) {
+		helper.getLevel().getGameRules().set(SeasoningFeature.ENABLED, on, helper.getLevel().getServer());
+	}
+
+	private static void reload(GameTestHelper helper, BlockPos fire) {
+		ServerLevel level = helper.getLevel();
+		BlockPos pos = helper.absolutePos(fire);
+		CompoundTag saved = level.getBlockEntity(pos).saveWithFullMetadata(level.registryAccess());
+		level.setBlockEntity(BlockEntity.loadStatic(pos, level.getBlockState(pos), saved, level.registryAccess()));
+	}
+
+	private static void assertSignals(GameTestHelper helper, int expected, String when, BlockPos... fires) {
+		for (BlockPos fire : fires) {
+			helper.assertValueEqual(helper.getBlockEntity(fire.east(), ComparatorBlockEntity.class).getOutputSignal(), expected, "comparator behind the campfire at " + fire + " " + when);
+		}
 	}
 
 	@GameTest
