@@ -23,7 +23,7 @@ ALSOFT_DRIVERS=null ./gradlew runClientGameTest
 
 ## CI
 
-CI and its results are described in the repo root `AGENTS.md`. To dump this mod's Minecraft sources, put `[dump-sources:seasoned]` in a commit message.
+CI and its results are described in the repo root `AGENTS.md`.
 
 ## Rules
 

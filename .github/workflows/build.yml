@@ -102,9 +102,6 @@ jobs:
           client=${PIPESTATUS[0]}
           rm -rf build/compat-screenshots && cp -r build/run/clientGameTest/screenshots build/compat-screenshots 2>/dev/null || true
           exit $(( status || client ))
-      - name: dump game sources for agents
-        if: always() && contains(github.event.head_commit.message, format('[dump-sources:{0}]', matrix.mod))
-        run: ../ci/dump-sources.sh
       - name: collect results
         if: always()
         run: ../ci/collect-results.sh "${{ runner.temp }}/results/${{ matrix.mod }}"
@@ -170,7 +167,6 @@ jobs:
               mod=${dir##*/results-}
               rm -rf "runs/${GITHUB_RUN_ID}/$mod"
               cp -r "$dir" "runs/${GITHUB_RUN_ID}/$mod"
-              if [ -d "$dir/sources" ]; then rm -rf "sources/$mod"; mkdir -p sources; cp -r "$dir/sources" "sources/$mod"; fi
             done
             printf '%s\n' "commit=${GITHUB_SHA}" "ref=${GITHUB_REF_NAME}" "run=${GITHUB_RUN_ID}" > "runs/${GITHUB_RUN_ID}/info.txt"
             git add -A

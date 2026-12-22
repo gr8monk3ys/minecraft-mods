@@ -21,11 +21,12 @@ Work inside one mod's folder at a time and read its `AGENTS.md` first, where it 
 
 ## CI
 
-`.github/workflows/build.yml` builds and tests every mod in a matrix. Logs, test reports and client screenshots for each push or manual run are pushed to `runs/<run id>/<mod>/` on the `ci-output` branch, so a session that can't download Actions artifacts can read them with `git fetch origin ci-output`. A commit whose message contains `[dump-sources:<mod folder>]` also copies the decompiled Minecraft classes that mod touches to `sources/<mod>/` on that branch.
+`.github/workflows/build.yml` builds and tests every mod in a matrix. Logs, test reports and client screenshots for each push or manual run are pushed to `runs/<run id>/<mod>/` on the `ci-output` branch, so a session that can't download Actions artifacts can read them with `git fetch origin ci-output`.
 
 ## Rules for every mod
 
 - All art is original: never copy or recolour Mojang's pixels.
+- Never commit or publish Minecraft's code, decompiled or not: this repo is public and the code is Mojang's. Read it in your own checkout with `./gradlew genSources`.
 - Mojang's mappings are used directly. Minecraft 26.x is not obfuscated, so there is no remapping.
 - Never run `./gradlew --stop`: it stops every daemon on the machine, including other sessions' builds.
 - Nothing is uploaded to Modrinth or CurseForge, and no GitHub release is published, without the owner's yes.

@@ -14,5 +14,4 @@ fi
 cp -rf build/compat-screenshots "$dest/compat-screenshots" 2>/dev/null || true
 cp -rf build/run/gameTest/logs "$dest/gametest-logs" 2>/dev/null || true
 cp -rf build/run/clientGameTest/logs "$dest/clientgametest-logs" 2>/dev/null || true
-cp -rf build/agent-sources "$dest/sources" 2>/dev/null || true
 exit 0
