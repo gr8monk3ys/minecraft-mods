@@ -20,11 +20,13 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.monster.zombie.ZombieVillager;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -144,6 +146,35 @@ public class SongGameTests {
 
 		helper.runAfterDelay(1 + 3 * gap, () -> {
 			helper.assertValueEqual(Ears.memory(far).timesHeard(tune), 0, "times heard 12 blocks from the hum");
+			helper.succeed();
+		});
+	}
+
+	@GameTest(maxTicks = 200)
+	public void asleepOrTradingAVillagerDoesNotHum(GameTestHelper helper) {
+		Tune tune = Band.tune(6, 11, 15, 22);
+		Memory memory = new Memory();
+		memory.learn(tune);
+		Band.floor(helper);
+		Villager sleeper = Band.villager(helper, new BlockPos(2, 1, 2));
+		Villager trader = Band.villager(helper, new BlockPos(5, 1, 5));
+		for (Villager villager : List.of(sleeper, trader)) {
+			Ears.set(villager, memory);
+			Humming.soon(villager, helper.getLevel().getGameTime());
+		}
+
+		// Without a bed under it, a sleeping villager wakes on its next tick.
+		helper.setBlock(new BlockPos(2, 1, 2), Blocks.BED.pick(DyeColor.RED));
+		sleeper.startSleeping(helper.absolutePos(new BlockPos(2, 1, 2)));
+		trader.setTradingPlayer(helper.makeMockServerPlayerInLevel());
+		// A hum that was due starts within 140 ticks, and startHums looks once a second.
+		helper.onEachTick(() -> {
+			helper.assertTrue(sleeper.isSleeping(), "the sleeper woke up");
+			helper.assertFalse(Humming.isHumming(sleeper), "a sleeping villager hummed");
+			helper.assertFalse(Humming.isHumming(trader), "a villager hummed while trading");
+		});
+		helper.runAfterDelay(170, () -> {
+			trader.setTradingPlayer(null);
 			helper.succeed();
 		});
 	}
