@@ -16,8 +16,12 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.HoneycombItem;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.gameevent.BlockPositionSource;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -224,6 +228,32 @@ public class RelayGameTests {
 		helper.succeed();
 	}
 
+	/** Two sensors on one tube would otherwise set each other off forever. */
+	@GameTest(structure = LONG)
+	public void sculkClicksAndShrieksAreNotRelayed(GameTestHelper helper) {
+		line(helper, waxed(WeatherState.UNAFFECTED), 12);
+		Relays relays = Relays.watch(helper);
+		vibrateAtStart(helper, GameEvent.SCULK_SENSOR_TENDRILS_CLICKING);
+		vibrateAtStart(helper, GameEvent.SHRIEK);
+		helper.assertValueEqual(relays.events(), 0, "sculk clicks and shrieks relayed");
+		helper.succeed();
+	}
+
+	@GameTest(structure = LONG)
+	public void sneakingPastAMouthIsQuiet(GameTestHelper helper) {
+		line(helper, waxed(WeatherState.UNAFFECTED), 12);
+		Relays relays = Relays.watch(helper);
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		Vec3 at = helper.absoluteVec(Vec3.atCenterOf(new BlockPos(0, Y, Z)));
+		player.setShiftKeyDown(true);
+		helper.getLevel().gameEvent(GameEvent.STEP, at, GameEvent.Context.of(player));
+		helper.assertValueEqual(relays.events(), 0, "sneaking steps relayed");
+		player.setShiftKeyDown(false);
+		helper.getLevel().gameEvent(GameEvent.STEP, at, GameEvent.Context.of(player));
+		helper.assertValueEqual(relays.events(), 1, "ordinary steps relayed");
+		helper.succeed();
+	}
+
 	/** Tubes a player has lived with: each one aged, waxed and scraped where it stands, not placed at that age. */
 	@GameTest(structure = LONG)
 	public void tubesStillCarryAfterAgingWaxingAndScrapingInPlace(GameTestHelper helper) {
@@ -232,9 +262,9 @@ public class RelayGameTests {
 		Relays relays = Relays.watch(helper);
 		for (int x = 1; x <= 12; x++) {
 			BlockPos pos = helper.absolutePos(new BlockPos(x, Y, Z));
-			level.setBlockAndUpdate(pos, net.minecraft.world.level.block.WeatheringCopper.getNext(level.getBlockState(pos).getBlock()).orElseThrow()
+			level.setBlockAndUpdate(pos, WeatheringCopper.getNext(level.getBlockState(pos).getBlock()).orElseThrow()
 				.withPropertiesOf(level.getBlockState(pos)));
-			level.setBlock(pos, net.minecraft.world.item.HoneycombItem.getWaxed(level.getBlockState(pos)).orElseThrow(), 11);
+			level.setBlock(pos, HoneycombItem.getWaxed(level.getBlockState(pos)).orElseThrow(), 11);
 		}
 
 		vibrateAtStart(helper, GameEvent.STEP);
