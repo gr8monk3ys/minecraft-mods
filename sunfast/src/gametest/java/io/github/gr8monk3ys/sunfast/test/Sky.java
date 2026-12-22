@@ -1,5 +1,6 @@
 package io.github.gr8monk3ys.sunfast.test;
 
+import java.util.concurrent.locks.LockSupport;
 import java.util.function.Predicate;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.MinecraftServer;
@@ -11,6 +12,7 @@ import net.minecraft.server.level.ServerLevel;
  */
 final class Sky {
 	static final int MAX_WAIT = 250;
+	private static final long WAIT_NANOS = 10_000_000L;
 	static final Predicate<ServerLevel> CLEAR_DAY = level -> level.isBrightOutside() && !level.isRaining() && !level.isThundering();
 	static final Predicate<ServerLevel> NIGHT = level -> !level.isBrightOutside();
 	static final Predicate<ServerLevel> RAIN = ServerLevel::isRaining;
@@ -39,6 +41,9 @@ final class Sky {
 			return;
 		}
 
+		// The test server ticks as fast as it can, while light is worked out on another thread that a busy machine can
+		// starve for hundreds of those ticks. Waiting has to take real time too.
+		LockSupport.parkNanos(WAIT_NANOS);
 		helper.assertTrue(waited < MAX_WAIT, "the sky never became " + what + " (raining " + helper.getLevel().isRaining()
 			+ ", bright " + helper.getLevel().isBrightOutside() + ")");
 		helper.runAfterDelay(1, () -> poll(helper, wanted, what, body, waited + 1));

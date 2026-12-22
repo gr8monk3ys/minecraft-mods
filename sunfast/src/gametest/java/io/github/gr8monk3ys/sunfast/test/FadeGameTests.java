@@ -110,6 +110,17 @@ public class FadeGameTests {
 		});
 	}
 
+	@GameTest(environment = "sunfast-test:no_fade_speed", skyAccess = true, maxTicks = Sky.MAX_WAIT + 50)
+	public void aFadeSpeedOfZeroStopsFading(GameTestHelper helper) {
+		helper.setTime(6000); // test environments set weather and rules; the clock is set here
+		helper.setBlock(BLOCK, wool(0));
+		Sky.weather(helper, "clear");
+		Sky.after(helper, SETTLE, Sky.CLEAR_DAY, "a clear day", () -> {
+			assertStaysAfterTicks(helper, BLOCK, "wool at fade speed 0");
+			helper.succeed();
+		});
+	}
+
 	@GameTest(environment = "sunfast-test:night", skyAccess = true, maxTicks = Sky.MAX_WAIT + 50)
 	public void nothingFadesAtNight(GameTestHelper helper) {
 		helper.setTime(18000); // test environments set weather and rules; the clock is set here
