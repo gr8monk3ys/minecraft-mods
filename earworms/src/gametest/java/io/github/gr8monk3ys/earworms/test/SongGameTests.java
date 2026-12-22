@@ -20,11 +20,13 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.monster.zombie.ZombieVillager;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -51,6 +53,32 @@ public class SongGameTests {
 			helper.assertTrue(memory.knows(tune), "the villager should know the tune after three plays: " + memory.known() + ", heard " + memory.heard());
 			helper.assertTrue(memory.knowsTuneBy(player.getUUID()), "the player standing by the note blocks should be the tune's writer");
 			helper.succeedWhen(() -> helper.assertTrue(Humming.isHumming(villager), "the villager hasn't hummed its new tune yet"));
+		});
+	}
+
+	@GameTest(environment = "earworms-test:alone_by_hand", maxTicks = 300)
+	public void theTuneBelongsToWhoeverHitTheNoteBlocks(GameTestHelper helper) {
+		Tune tune = Band.tune(1, 5, 8);
+		Band.floor(helper);
+		Band.build(helper, tune);
+		Villager villager = Band.villager(helper, LISTENER);
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		ServerPlayer friend = helper.makeMockServerPlayerInLevel();
+		Vec3 back = helper.absoluteVec(new Vec3(3.5, 1.0, 5.0));
+		Vec3 close = helper.absoluteVec(new Vec3(3.5, 1.0, 2.5));
+		player.teleportTo(back.x, back.y, back.z);
+		friend.teleportTo(close.x, close.y, close.z);
+		int end = 0;
+		for (int play = 0; play < 3; play++) {
+			end = Band.playByHand(helper, tune, 2 + play * Band.PLAY_TICKS, player);
+		}
+
+		helper.runAfterDelay(end + 30, () -> {
+			Memory memory = Ears.memory(villager);
+			helper.assertTrue(memory.knows(tune), "the villager should know the tune: " + memory.known() + ", heard " + memory.heard());
+			helper.assertTrue(memory.knowsTuneBy(player.getUUID()), "the player who hit the note blocks should be the tune's writer");
+			helper.assertFalse(memory.knowsTuneBy(friend.getUUID()), "a friend standing closer took the credit");
+			helper.succeed();
 		});
 	}
 
@@ -144,6 +172,35 @@ public class SongGameTests {
 
 		helper.runAfterDelay(1 + 3 * gap, () -> {
 			helper.assertValueEqual(Ears.memory(far).timesHeard(tune), 0, "times heard 12 blocks from the hum");
+			helper.succeed();
+		});
+	}
+
+	@GameTest(maxTicks = 200)
+	public void asleepOrTradingAVillagerDoesNotHum(GameTestHelper helper) {
+		Tune tune = Band.tune(6, 11, 15, 22);
+		Memory memory = new Memory();
+		memory.learn(tune);
+		Band.floor(helper);
+		Villager sleeper = Band.villager(helper, new BlockPos(2, 1, 2));
+		Villager trader = Band.villager(helper, new BlockPos(5, 1, 5));
+		for (Villager villager : List.of(sleeper, trader)) {
+			Ears.set(villager, memory);
+			Humming.soon(villager, helper.getLevel().getGameTime());
+		}
+
+		// Without a bed under it, a sleeping villager wakes on its next tick.
+		helper.setBlock(new BlockPos(2, 1, 2), Blocks.BED.pick(DyeColor.RED));
+		sleeper.startSleeping(helper.absolutePos(new BlockPos(2, 1, 2)));
+		trader.setTradingPlayer(helper.makeMockServerPlayerInLevel());
+		// A hum that was due starts within 140 ticks, and startHums looks once a second.
+		helper.onEachTick(() -> {
+			helper.assertTrue(sleeper.isSleeping(), "the sleeper woke up");
+			helper.assertFalse(Humming.isHumming(sleeper), "a sleeping villager hummed");
+			helper.assertFalse(Humming.isHumming(trader), "a villager hummed while trading");
+		});
+		helper.runAfterDelay(170, () -> {
+			trader.setTradingPlayer(null);
 			helper.succeed();
 		});
 	}

@@ -57,7 +57,7 @@ public final class Humming {
 	}
 
 	/** Brings the next hum forward, for a villager who just learned a tune. */
-	static void soon(Entity villager, long now) {
+	public static void soon(Entity villager, long now) {
 		NEXT.put(villager, now + 40 + villager.getRandom().nextInt(100));
 	}
 
