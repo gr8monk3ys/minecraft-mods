@@ -36,7 +36,7 @@ Campfires, soul campfires and smokers get better the more they cook, like a cast
 
 7. **Breaking resets.** Seasoning lives on the block entity, so breaking the block loses it, silk touch included. That's what makes a good smoker worth protecting.
 
-8. **Comparator.** A comparator reading a campfire outputs 0 to 3 for the best tier among its groups. Smokers keep vanilla's comparator reading (how full they are), so existing smoker farms don't change.
+8. **Comparator.** A comparator reading a campfire outputs 0 to 3 for the best tier among its groups. Smokers keep vanilla's comparator reading (how full they are), so existing smoker farms don't change. The campfire tells its comparators on its next tick when the signal changes, whether from cooking, rain or the game rule, so Seasoned also turns off Lithium's `sleeping.campfire.unlit` option (found by the compat run, Dec 22).
 
 9. **Game rules.** `seasoned:seasoning` (on by default) turns the whole mod off: no scores change and no bonuses apply. `seasoned:rain_strips_campfires` (on by default) turns rule 6 off.
 

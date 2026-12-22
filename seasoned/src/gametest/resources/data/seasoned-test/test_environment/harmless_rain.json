@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:all_of",
+  "definitions": [
+    "seasoned-test:rain",
+    {
+      "type": "minecraft:game_rules",
+      "rules": {
+        "seasoned:rain_strips_campfires": false
+      }
+    }
+  ]
+}
