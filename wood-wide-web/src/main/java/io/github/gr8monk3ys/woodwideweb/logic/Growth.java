@@ -21,4 +21,12 @@ public final class Growth {
 		double extra = mother ? LINKED_EXTRA * (1.0 + motherBonusPercent / 100.0) : LINKED_EXTRA;
 		return Math.min(1.0 - VANILLA, extra);
 	}
+
+	/**
+	 * The chance to roll before vanilla's so the two add up to {@code VANILLA + extra}: vanilla only rolls when this
+	 * roll misses, so one tick never grows a sapling twice.
+	 */
+	public static double firstRoll(double extra) {
+		return extra / (1.0 - VANILLA);
+	}
 }

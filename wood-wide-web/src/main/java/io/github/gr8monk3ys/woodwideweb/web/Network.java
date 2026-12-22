@@ -61,9 +61,9 @@ public final class Network {
 		};
 	}
 
-	/** The networked tree whose bottom log is at {@code root}, if it is one: a log on dirt, a mushroom beside it, and leaves. */
+	/** The networked tree whose bottom log is at {@code root}, if it is one: a log on soil (dirt, podzol, moss, mud and the like), a mushroom beside it, and leaves. */
 	public static @Nullable Tree treeAt(Level level, BlockPos root) {
-		if (!level.getBlockState(root).is(BlockTags.LOGS) || !level.getBlockState(root.below()).is(BlockTags.DIRT)) {
+		if (!level.getBlockState(root).is(BlockTags.LOGS) || !level.getBlockState(root.below()).is(BlockTags.SUBSTRATE_OVERWORLD)) {
 			return null;
 		}
 

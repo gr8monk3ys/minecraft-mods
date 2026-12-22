@@ -161,6 +161,22 @@ public class NetworkGameTests {
 		helper.succeed();
 	}
 
+	/** Design spec rule 6: one dose in four, not every dose. */
+	@GameTest(structure = Grove.STRUCTURE)
+	public void sharedBoneMealHelpsAboutOneTimeInFour(GameTestHelper helper) {
+		Grove.networkedTree(helper, A);
+		BlockPos second = A.east(6);
+		int grew = 0;
+		for (int i = 0; i < 400; i++) {
+			helper.setBlock(second, Blocks.OAK_SAPLING);
+			WebGrowth.onBoneMeal(helper.getLevel(), abs(helper, A.east(3)), helper.getLevel().getRandom());
+			grew += helper.getBlockState(second).getValue(SaplingBlock.STAGE);
+		}
+
+		helper.assertTrue(grew > 60 && grew < 140, "of 400 doses, " + grew + " helped the other sapling, not about 100");
+		helper.succeed();
+	}
+
 	@GameTest(structure = Grove.STRUCTURE)
 	public void boneMealDoesNotReachAnUnlinkedSapling(GameTestHelper helper) {
 		BlockPos first = A;
