@@ -9,7 +9,7 @@ Modrinth or CurseForge links trees through mushrooms or shares growth between th
 1. **A tree.** Starting from a log, the mod follows touching logs (`#minecraft:logs`, including diagonals) up to 256 of
    them. It is a tree if at least 3 logs were found and leaves (`#minecraft:leaves`) touch at least one of them, so a
    player's log pillar without leaves is not a tree.
-2. **A networked tree.** A tree whose bottom log (a log standing on `#minecraft:dirt`) has a brown or red mushroom on
+2. **A networked tree.** A tree whose bottom log (a log standing on natural soil, `#minecraft:substrate_overworld`: dirt, grass, podzol, moss, mud) has a brown or red mushroom on
    the ground beside it, on any of its four sides.
 3. **Links.** Two networked trees link when their bottom logs are within the link radius of each other (game rule
    `woodwideweb:link_radius`, 12): horizontal straight-line distance at most the radius, and at most 6 blocks apart in

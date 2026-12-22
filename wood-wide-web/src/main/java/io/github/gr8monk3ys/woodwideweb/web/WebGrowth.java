@@ -44,18 +44,24 @@ public final class WebGrowth {
 		return Growth.extraChance(link.linked(), link.mother(), level.getGameRules().get(WoodWideWebRules.MOTHER_TREE_BONUS));
 	}
 
-	/** Called at the start of a sapling's random tick: a linked sapling may grow a step on top of vanilla's chance. */
-	public static void onRandomTick(SaplingBlock sapling, BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+	/**
+	 * Called at the start of a sapling's random tick: a linked sapling may grow a step on top of vanilla's chance. Returns
+	 * whether it did, and then vanilla must not roll as well, because the block it was going to grow has changed.
+	 */
+	public static boolean onRandomTick(SaplingBlock sapling, BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
 		if (level.getMaxLocalRawBrightness(pos.above()) < SaplingBlock.BRIGHTNESS_FOR_SAPLING_GROWTH || !Network.active(level)) {
-			return;
+			return false;
 		}
 
 		// Roll first: most ticks miss even the biggest chance, and then the network needn't be searched at all.
 		double roll = random.nextDouble();
-		double most = Growth.extraChance(true, true, level.getGameRules().get(WoodWideWebRules.MOTHER_TREE_BONUS));
-		if (roll < most && roll < extraChance(level, pos)) {
+		double most = Growth.firstRoll(Growth.extraChance(true, true, level.getGameRules().get(WoodWideWebRules.MOTHER_TREE_BONUS)));
+		if (roll < most && roll < Growth.firstRoll(extraChance(level, pos))) {
 			sapling.advanceTree(level, pos, state, random);
+			return true;
 		}
+
+		return false;
 	}
 
 	/** Called after bone meal grew a sapling: the other saplings on the same network may grow too. */
