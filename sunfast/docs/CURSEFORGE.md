@@ -41,6 +41,8 @@ So the land shows you which way is north. These world generation changes only ap
 ### Good to know
 
 - Your client and any server you join both need the mod, along with Fabric API.
+- Adding it to a world you already play in: wool and carpet that stands in the sun starts to fade. Wax what should keep its colour, or turn `sunfast:fading` off.
+- Taking it out again removes faded and waxed wool and carpet, and trunk moss, from the world, so keep a backup.
 - Banners, beds and wool stairs don't fade yet.
 - Tested alongside Sodium, Iris, Lithium, C2ME and Jade.
 - The faded textures and trunk moss are drawn by scripts in the source repo, not copied from Minecraft. Waxed fresh wool uses vanilla's own texture.

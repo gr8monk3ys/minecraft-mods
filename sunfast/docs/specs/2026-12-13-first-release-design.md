@@ -30,7 +30,7 @@ Fabric. Numbers marked *tune* wait on the owner's playtest.
 ## North-side moss (module, game rule `sunfast:north_moss`, on)
 
 10. **Trunk moss.** A thin moss that grows on log sides like glow lichen on stone (a multiface block), placed in
-    forests by world generation on log faces, mostly north ones.
+    forests by world generation on log faces, mostly north ones. None generates while the rule is off.
 11. **Facing bias.** When vines, glow lichen and trunk moss generate, each candidate face is kept with a weight: north 3,
     east and west 1.5, south 1 (*tune*). Lichen and moss end up on north faces about 5 times as often as south ones;
     vines, which vanilla tries in a fixed order, about 2 times. Bone meal spreading is left as vanilla has it.

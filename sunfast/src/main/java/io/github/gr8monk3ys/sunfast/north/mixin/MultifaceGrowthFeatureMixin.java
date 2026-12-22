@@ -37,6 +37,11 @@ public abstract class MultifaceGrowthFeatureMixin {
 			return placed;
 		}
 
+		// Trunk moss is this module's own plant, so with the rule off it doesn't generate at all.
+		if (block instanceof TrunkMossBlock && !NorthMoss.active(level.getLevel())) {
+			return null;
+		}
+
 		return NorthMoss.keep(level.getLevel(), random, direction) ? placed : null;
 	}
 }

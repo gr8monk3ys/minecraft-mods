@@ -129,6 +129,14 @@ public class NorthGameTests {
 		helper.succeed();
 	}
 
+	@GameTest(environment = "sunfast-test:no_north_moss")
+	public void theGameRuleStopsTrunkMossGenerating(GameTestHelper helper) {
+		walls(helper, Blocks.OAK_LOG);
+		Faces faces = generate(helper, lichen(NorthMoss.TRUNK_MOSS));
+		helper.assertValueEqual(faces.north() + faces.south(), 0, "trunk moss generated with sunfast:north_moss off");
+		helper.succeed();
+	}
+
 	@GameTest
 	public void trunkMossOnlyGrowsOnSides(GameTestHelper helper) {
 		BlockState moss = NorthMoss.TRUNK_MOSS.defaultBlockState();

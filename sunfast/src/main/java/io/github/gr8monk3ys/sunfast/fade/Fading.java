@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
@@ -33,7 +34,7 @@ public final class Fading {
 	 * take about 2.5 sunny days (*tune*).
 	 */
 	public static final float CHANCE = 0.045F;
-	/** Vanilla's level event for honeycomb on copper: wax particles and sound. */
+	/** Vanilla's level event for honeycomb on copper: the wax particles. */
 	private static final int WAX_ON = 3003;
 
 	private Fading() {
@@ -127,16 +128,20 @@ public final class Fading {
 		ItemStack stack = player.getItemInHand(hand);
 		BlockState changed;
 		int event;
+		SoundEvent sound;
 		if (stack.is(Items.HONEYCOMB)) {
 			changed = waxed(state);
 			event = WAX_ON;
+			sound = SoundEvents.HONEYCOMB_WAX_ON.value();
 		} else if (stack.is(ItemTags.AXES)) {
 			changed = scraped(state);
 			event = LevelEvent.PARTICLES_WAX_OFF;
+			sound = SoundEvents.AXE_WAX_OFF.value();
 		} else {
 			DyeColor dye = stack.get(DataComponents.DYE);
 			changed = dye == null || !(stack.getItem() instanceof DyeItem) ? null : restored(state, dye);
 			event = -1;
+			sound = SoundEvents.DYE_USE;
 		}
 
 		if (changed == null) {
@@ -146,12 +151,6 @@ public final class Fading {
 		if (!level.isClientSide()) {
 			level.setBlock(pos, changed, Block.UPDATE_ALL_IMMEDIATE);
 			level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, changed));
-			if (event >= 0) {
-				level.levelEvent(player, event, pos, 0);
-			} else {
-				level.playSound(null, pos, SoundEvents.DYE_USE, SoundSource.BLOCKS);
-			}
-
 			if (stack.is(ItemTags.AXES)) {
 				stack.hurtAndBreak(1, player, hand);
 			} else {
@@ -159,6 +158,12 @@ public final class Fading {
 			}
 		}
 
+		// On both sides, as vanilla does: the server tells everyone but this player, whose own client plays them at once.
+		if (event >= 0) {
+			level.levelEvent(player, event, pos, 0);
+		}
+
+		level.playSound(player, pos, sound, SoundSource.BLOCKS);
 		return InteractionResult.SUCCESS;
 	}
 }

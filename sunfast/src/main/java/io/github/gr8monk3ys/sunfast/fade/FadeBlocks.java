@@ -123,12 +123,14 @@ public final class FadeBlocks {
 
 	private static Block register(String id, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties, Kind kind) {
 		ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, Sunfast.id(id));
-		Block block = Registry.register(BuiltInRegistries.BLOCK, blockKey, factory.apply(properties.setId(blockKey)));
+		Block block = factory.apply(properties.setId(blockKey));
+		// Before it is registered: registering is when the game asks, once and for all, whether each state ticks.
+		KINDS.put(block, kind);
+		Registry.register(BuiltInRegistries.BLOCK, blockKey, block);
 		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Sunfast.id(id));
 		BlockItem item = new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix());
 		item.registerBlocks(Item.BY_BLOCK, item);
 		Registry.register(BuiltInRegistries.ITEM, itemKey, item);
-		KINDS.put(block, kind);
 		TAB_ITEMS.add(item);
 		return block;
 	}
