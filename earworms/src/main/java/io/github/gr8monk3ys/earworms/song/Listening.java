@@ -2,6 +2,7 @@ package io.github.gr8monk3ys.earworms.song;
 
 import io.github.gr8monk3ys.earworms.EarwormsRules;
 import io.github.gr8monk3ys.earworms.logic.TuneSplitter;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Optional;
@@ -25,9 +26,29 @@ public final class Listening {
 		Optional<UUID> writer = Optional.empty();
 	}
 
+	/** Whose hand played a note block, kept until the block sounds, which is at most a tick later. */
+	private record Hand(UUID player, long time) {
+	}
+
 	private static final Map<AbstractVillager, Ear> EARS = new WeakHashMap<>();
+	private static final Map<ServerLevel, Map<BlockPos, Hand>> HANDS = new WeakHashMap<>();
 
 	private Listening() {
+	}
+
+	/** {@code player} hit or tuned the note block at {@code pos}, and it is about to sound. */
+	public static void playedByHand(ServerLevel level, BlockPos pos, Player player) {
+		HANDS.computeIfAbsent(level, l -> new HashMap<>()).put(pos.immutable(), new Hand(player.getUUID(), level.getGameTime()));
+	}
+
+	/** Whoever played the note by hand, or else the nearest player, who most likely built the redstone. */
+	private static Optional<UUID> player(ServerLevel level, BlockPos pos) {
+		Hand hand = HANDS.getOrDefault(level, Map.of()).get(pos);
+		if (hand != null) {
+			return Optional.of(hand.player());
+		}
+
+		return Optional.ofNullable(level.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, RANGE, false)).map(Entity::getUUID);
 	}
 
 	/** A tunable note block played {@code note} at {@code pos}. */
@@ -37,8 +58,7 @@ public final class Listening {
 		}
 
 		long now = level.getGameTime();
-		Player nearest = level.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, RANGE, false);
-		Optional<UUID> player = Optional.ofNullable(nearest).map(Entity::getUUID);
+		Optional<UUID> player = player(level, pos);
 		for (AbstractVillager villager : level.getEntitiesOfClass(AbstractVillager.class, new AABB(pos).inflate(RANGE), LivingEntity::isAlive)) {
 			Ear ear = EARS.computeIfAbsent(villager, v -> new Ear());
 			Optional<UUID> writer = ear.writer;
@@ -49,6 +69,11 @@ public final class Listening {
 
 	/** Ends the tunes nobody has added to for a second. */
 	public static void tick(ServerLevel level) {
+		Map<BlockPos, Hand> hands = HANDS.get(level);
+		if (hands != null) {
+			hands.values().removeIf(hand -> level.getGameTime() - hand.time() > 1);
+		}
+
 		if (EARS.isEmpty()) {
 			return;
 		}

@@ -56,6 +56,32 @@ public class SongGameTests {
 		});
 	}
 
+	@GameTest(environment = "earworms-test:alone_by_hand", maxTicks = 300)
+	public void theTuneBelongsToWhoeverHitTheNoteBlocks(GameTestHelper helper) {
+		Tune tune = Band.tune(1, 5, 8);
+		Band.floor(helper);
+		Band.build(helper, tune);
+		Villager villager = Band.villager(helper, LISTENER);
+		ServerPlayer player = helper.makeMockServerPlayerInLevel();
+		ServerPlayer friend = helper.makeMockServerPlayerInLevel();
+		Vec3 back = helper.absoluteVec(new Vec3(3.5, 1.0, 5.0));
+		Vec3 close = helper.absoluteVec(new Vec3(3.5, 1.0, 2.5));
+		player.teleportTo(back.x, back.y, back.z);
+		friend.teleportTo(close.x, close.y, close.z);
+		int end = 0;
+		for (int play = 0; play < 3; play++) {
+			end = Band.playByHand(helper, tune, 2 + play * Band.PLAY_TICKS, player);
+		}
+
+		helper.runAfterDelay(end + 30, () -> {
+			Memory memory = Ears.memory(villager);
+			helper.assertTrue(memory.knows(tune), "the villager should know the tune: " + memory.known() + ", heard " + memory.heard());
+			helper.assertTrue(memory.knowsTuneBy(player.getUUID()), "the player who hit the note blocks should be the tune's writer");
+			helper.assertFalse(memory.knowsTuneBy(friend.getUUID()), "a friend standing closer took the credit");
+			helper.succeed();
+		});
+	}
+
 	@GameTest(environment = "earworms-test:alone_two_plays", maxTicks = 200)
 	public void twoHearingsAreNotEnough(GameTestHelper helper) {
 		Tune tune = Band.tune(2, 6, 9, 14);

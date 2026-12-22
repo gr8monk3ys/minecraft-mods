@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.NoteBlock;
 
@@ -52,6 +53,17 @@ final class Band {
 		}
 
 		return start + (times - 1) * PLAY_TICKS + size * NOTE_TICKS;
+	}
+
+	/** Plays the tune once by hand from {@code start}: {@code player} hits one note block after another. */
+	static int playByHand(GameTestHelper helper, Tune tune, int start, Player player) {
+		int size = tune.pitches().size();
+		for (int i = 0; i < size; i++) {
+			BlockPos pos = helper.absolutePos(block(i));
+			helper.runAfterDelay(start + i * NOTE_TICKS, () -> helper.getLevel().getBlockState(pos).attack(helper.getLevel(), pos, player));
+		}
+
+		return start + size * NOTE_TICKS;
 	}
 
 	/** A villager that stays where it is put. */

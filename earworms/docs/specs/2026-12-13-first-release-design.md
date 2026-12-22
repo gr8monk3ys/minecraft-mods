@@ -12,7 +12,8 @@ Immersive Melodies, Not So Boring Bard, Villager Sound Changer and others).
    second with no note ends it. A tune is 3 to 16 notes; notes past the sixteenth are dropped.
 2. **Learning.** A villager that hears the same tune (the same notes in the same order) three times learns it. Until
    then it remembers up to 8 tunes it is part way to learning. It knows 4 tunes at most and forgets the oldest past
-   that. The tune's writer is the player nearest the note blocks when it was played, if one was within 16 blocks.
+   that. The tune's writer is the player who hit the note blocks, or for redstone the player nearest them, if one was
+   within 16 blocks.
 3. **Humming.** A villager that knows a tune hums one of them now and then: its own voice (the vanilla ambient sound)
    pitched to each note, a quarter second apart, with a note particle per note. Not while asleep or trading. The first
    hum after learning comes within a few seconds so the player notices; after that, every `earworms:hum_cooldown`
