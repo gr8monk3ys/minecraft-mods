@@ -23,7 +23,7 @@ ALSOFT_DRIVERS=null ./gradlew runClientGameTest
 
 ## CI
 
-CI and its results are described in the repo root `AGENTS.md`. To dump this mod's Minecraft sources, put `[dump-sources:speaking-tubes]` in a commit message.
+CI and its results are described in the repo root `AGENTS.md`.
 
 ## Rules
 
@@ -32,4 +32,3 @@ CI and its results are described in the repo root `AGENTS.md`. To dump this mod'
 - Never run `./gradlew --stop`: it stops every daemon on the machine, including other sessions' builds.
 - Textures, models, blockstates, loot tables and recipes come from `tools/gen_tube_assets.py`. Edit the script and
   rerun it rather than editing the generated JSON or PNG files by hand.
-- The Minecraft files this mod's code reads are listed in `agent-sources.txt`, for the source dump.
