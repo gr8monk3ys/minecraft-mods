@@ -2,6 +2,11 @@ package io.github.gr8monk3ys.sunfast.test;
 
 import io.github.gr8monk3ys.sunfast.north.NorthMoss;
 import io.github.gr8monk3ys.sunfast.north.SunnySnow;
+import java.util.EnumMap;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,6 +29,8 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.VinesFeature;
+import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
+import net.minecraft.world.level.levelgen.feature.treedecorators.TrunkVineDecorator;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 /** Design spec rules 10 to 12: growths favour north faces, sunny south-facing snow thins, and the rule turns it off. */
@@ -100,20 +107,102 @@ public class NorthGameTests {
 		helper.succeed();
 	}
 
+	/** How many faces of nine pillars, 7 high, a growth covered on each side. */
+	private record Sides(int north, int south, int east, int west) {
+	}
+
+	/** Runs a feature all over a grove of pillars, over and over and without clearing, as world generation does. */
+	private static Sides grow(GameTestHelper helper, Block pillar, Block growth, Placer placer) {
+		for (int x = 1; x <= 5; x += 2) {
+			for (int z = 1; z <= 5; z += 2) {
+				for (int y = 1; y <= 7; y++) {
+					helper.setBlock(new BlockPos(x, y, z), pillar);
+				}
+			}
+		}
+
+		ServerLevel level = helper.getLevel();
+		RandomSource random = RandomSource.create(20261222L);
+		for (int i = 0; i < 6000; i++) {
+			BlockPos origin = new BlockPos(random.nextInt(7), 1 + random.nextInt(7), random.nextInt(7));
+			placer.place(level, level.getChunkSource().getGenerator(), random, helper.absolutePos(origin));
+		}
+
+		int[] sides = new int[4];
+		for (BlockPos pos : BlockPos.betweenClosed(0, 1, 0, 6, 7, 6)) {
+			BlockState state = helper.getBlockState(pos);
+			if (state.is(growth)) {
+				int side = 0;
+				// Attached southward, it covers the north face of the pillar to its south, and so on round.
+				for (Direction attachment : new Direction[] {Direction.SOUTH, Direction.NORTH, Direction.WEST, Direction.EAST}) {
+					boolean covered = covers(state, attachment);
+					sides[side++] += covered ? 1 : 0;
+					helper.assertTrue(!covered || NorthMoss.keepFace(level, helper.absolutePos(pos), attachment, growth == NorthMoss.TRUNK_MOSS),
+						"a growth reached a face it should have skipped, attached " + attachment + " at " + pos);
+				}
+			}
+		}
+
+		return new Sides(sides[0], sides[1], sides[2], sides[3]);
+	}
+
+	/** Jungle and swamp trees grow their own vines, which is most of the vines in a real world. */
 	@GameTest
-	public void generatedGlowLichenFavoursNorthFaces(GameTestHelper helper) {
-		walls(helper, Blocks.STONE);
-		Faces faces = generate(helper, lichen(Blocks.GLOW_LICHEN));
-		helper.assertTrue(faces.south() > 0 && faces.north() >= 2 * faces.south(), "lichen on north faces vs south faces: " + faces);
+	public void vinesThatComeWithATreeFavourNorthFaces(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		Set<BlockPos> logs = new LinkedHashSet<>();
+		for (BlockPos pos : BlockPos.betweenClosed(1, 1, 1, 5, 7, 5)) {
+			if (pos.getX() % 2 == 1 && pos.getZ() % 2 == 1) {
+				logs.add(helper.absolutePos(pos));
+			}
+		}
+
+		// Only noted down, not placed, so twenty tries offer every side of every log.
+		Map<Direction, Set<BlockPos>> vines = new EnumMap<>(Direction.class);
+		TreeDecorator.Context tree = new TreeDecorator.Context(level, (pos, state) -> Direction.Plane.HORIZONTAL.forEach(attachment -> {
+			if (covers(state, attachment)) {
+				vines.computeIfAbsent(attachment, a -> new HashSet<>()).add(pos.immutable());
+			}
+		}), RandomSource.create(20261222L), logs, Set.of(), Set.of());
+		for (int i = 0; i < 20; i++) {
+			TrunkVineDecorator.INSTANCE.place(tree);
+		}
+
+		int all = 0;
+		for (Map.Entry<Direction, Set<BlockPos>> side : vines.entrySet()) {
+			all += side.getValue().size();
+			for (BlockPos pos : side.getValue()) {
+				helper.assertTrue(NorthMoss.keepVine(level, pos, side.getKey()), "a tree's vine covers a side it should have skipped, attached " + side.getKey());
+			}
+		}
+
+		helper.assertValueEqual(vines.getOrDefault(Direction.SOUTH, Set.of()).size(), logs.size(), "vines on north faces");
+		helper.assertTrue(all < 4 * logs.size(), "no side was skipped");
 		helper.succeed();
 	}
 
 	@GameTest
-	public void generatedTrunkMossFavoursNorthFacesOfLogs(GameTestHelper helper) {
-		walls(helper, Blocks.OAK_LOG);
-		Faces faces = generate(helper, lichen(NorthMoss.TRUNK_MOSS));
-		helper.assertTrue(faces.south() > 0 && faces.north() >= 2 * faces.south(), "trunk moss on north faces vs south faces: " + faces);
+	public void generatedGlowLichenFavoursNorthFaces(GameTestHelper helper) {
+		MultifaceGrowthFeature feature = new MultifaceGrowthFeature(
+			Blocks.GLOW_LICHEN, 20, false, true, true, 0.5F, HolderSet.direct(Block::builtInRegistryHolder, Blocks.STONE)
+		);
+		Sides sides = grow(helper, Blocks.STONE, Blocks.GLOW_LICHEN, feature::place);
+		helper.assertTrue(sides.south() > 0 && sides.north() > 1.5 * sides.south(), "lichen on each side of the pillars: " + sides);
 		helper.succeed();
+	}
+
+	/** The feature the game registers, not a copy: a forest should show which way is north. */
+	@GameTest
+	public void trunkMossMostlyCoversNorthFaces(GameTestHelper helper) {
+		Sides sides = grow(helper, Blocks.OAK_LOG, NorthMoss.TRUNK_MOSS, trunkMoss(helper)::place);
+		int others = Math.max(sides.south(), Math.max(sides.east(), sides.west()));
+		helper.assertTrue(sides.south() > 0 && sides.north() >= 2 * others && sides.north() > 40, "trunk moss on each side of the trunks: " + sides);
+		helper.succeed();
+	}
+
+	private static Feature trunkMoss(GameTestHelper helper) {
+		return helper.getLevel().registryAccess().lookupOrThrow(Registries.FEATURE)
+			.getValueOrThrow(ResourceKey.create(Registries.FEATURE, NorthMoss.PLACED_TRUNK_MOSS.identifier()));
 	}
 
 	@GameTest(environment = "sunfast-test:no_north_moss")
@@ -126,6 +215,14 @@ public class NorthGameTests {
 		Faces lichenFaces = generate(helper, lichen(Blocks.GLOW_LICHEN));
 		int total = lichenFaces.north() + lichenFaces.south();
 		helper.assertTrue(lichenFaces.north() < 0.65 * total, "with the rule off lichen should pick either wall about evenly: " + lichenFaces);
+		helper.succeed();
+	}
+
+	@GameTest(environment = "sunfast-test:no_north_moss")
+	public void theGameRuleStopsTrunkMossGenerating(GameTestHelper helper) {
+		walls(helper, Blocks.OAK_LOG);
+		Faces faces = generate(helper, lichen(NorthMoss.TRUNK_MOSS));
+		helper.assertValueEqual(faces.north() + faces.south(), 0, "trunk moss generated with sunfast:north_moss off");
 		helper.succeed();
 	}
 
@@ -185,13 +282,15 @@ public class NorthGameTests {
 		});
 	}
 
-	@GameTest(environment = "sunfast-test:no_north_moss", skyAccess = true)
+	@GameTest(environment = "sunfast-test:no_north_moss", skyAccess = true, maxTicks = Sky.MAX_WAIT + 50)
 	public void theGameRuleKeepsSouthFacingSnow(GameTestHelper helper) {
 		helper.setTime(6000); // test environments set weather and rules; the clock is set here
 		snowyPlains(helper);
 		BlockPos southFacing = new BlockPos(1, 1, 2);
 		snowAgainstWall(helper, southFacing, Direction.NORTH);
-		helper.runAfterDelay(10, () -> {
+		// In rain left over from another test snow stays anyway, which would hide a broken rule.
+		Sky.weather(helper, "clear");
+		Sky.after(helper, 10, Sky.CLEAR_DAY, "a clear day", () -> {
 			for (int i = 0; i < 300; i++) {
 				helper.randomTick(southFacing);
 			}
@@ -218,22 +317,13 @@ public class NorthGameTests {
 	@GameTest
 	public void theTrunkMossFeatureFindsANearbyLog(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
-		Feature feature = level.registryAccess().lookupOrThrow(Registries.FEATURE)
-			.getValueOrThrow(ResourceKey.create(Registries.FEATURE, NorthMoss.PLACED_TRUNK_MOSS.identifier()));
 		BlockPos log = new BlockPos(4, 1, 2);
 		helper.setBlock(log, Blocks.OAK_LOG);
 		helper.setBlock(log.above(), Blocks.OAK_LOG);
-		// Next to the trunk, on its south side, where the moss is kept only a third of the time.
-		// North faces win most of the time but not always, so give it a few tries.
-		boolean placed = false;
-		for (long seed = 0; seed < 30 && !placed; seed++) {
-			placed = feature.place(level, level.getChunkSource().getGenerator(), RandomSource.create(seed), helper.absolutePos(log.south()));
-		}
-
-		helper.assertTrue(placed, "the trunk moss feature placed nothing in 30 tries");
-		helper.assertTrue(helper.getBlockState(log.south()).is(NorthMoss.TRUNK_MOSS) || helper.getBlockState(log.north()).is(NorthMoss.TRUNK_MOSS)
-			|| helper.getBlockState(log.east()).is(NorthMoss.TRUNK_MOSS) || helper.getBlockState(log.west()).is(NorthMoss.TRUNK_MOSS),
-			"no trunk moss next to the log");
+		// North of the trunk, where moss is always kept.
+		boolean placed = trunkMoss(helper).place(level, level.getChunkSource().getGenerator(), RandomSource.create(1L), helper.absolutePos(log.north()));
+		helper.assertTrue(placed, "the trunk moss feature placed nothing");
+		helper.assertBlockPresent(NorthMoss.TRUNK_MOSS, log.north());
 		helper.succeed();
 	}
 }

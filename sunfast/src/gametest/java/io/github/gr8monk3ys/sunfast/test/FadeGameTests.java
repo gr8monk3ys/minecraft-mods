@@ -49,6 +49,22 @@ public class FadeGameTests {
 		helper.assertTrue(helper.getBlockState(pos) == before, why + ": " + before + " became " + helper.getBlockState(pos));
 	}
 
+	/** The game only ever ticks a block by itself if its state says so, and asks that once, when the block is registered. */
+	@GameTest
+	public void everyBlockThatCanStillFadeTicksByItself(GameTestHelper helper) {
+		for (DyeColor colour : DyeColor.values()) {
+			for (boolean carpet : new boolean[] {false, true}) {
+				for (int stage = 0; stage <= FadeBlocks.LAST_STAGE; stage++) {
+					for (BlockState state : FadeBlocks.stage(colour, carpet, stage).getStateDefinition().getPossibleStates()) {
+						helper.assertValueEqual(state.isRandomlyTicking(), Fading.canStillFade(state), "whether " + state + " ticks");
+					}
+				}
+			}
+		}
+
+		helper.succeed();
+	}
+
 	@GameTest(environment = "sunfast-test:sunny", skyAccess = true, maxTicks = Sky.MAX_WAIT + 50)
 	public void woolFadesStageByStageInTheSunAndStopsAtPale(GameTestHelper helper) {
 		helper.setTime(6000); // test environments set weather and rules; the clock is set here
@@ -94,6 +110,17 @@ public class FadeGameTests {
 		});
 	}
 
+	@GameTest(environment = "sunfast-test:no_fade_speed", skyAccess = true, maxTicks = Sky.MAX_WAIT + 50)
+	public void aFadeSpeedOfZeroStopsFading(GameTestHelper helper) {
+		helper.setTime(6000); // test environments set weather and rules; the clock is set here
+		helper.setBlock(BLOCK, wool(0));
+		Sky.weather(helper, "clear");
+		Sky.after(helper, SETTLE, Sky.CLEAR_DAY, "a clear day", () -> {
+			assertStaysAfterTicks(helper, BLOCK, "wool at fade speed 0");
+			helper.succeed();
+		});
+	}
+
 	@GameTest(environment = "sunfast-test:night", skyAccess = true, maxTicks = Sky.MAX_WAIT + 50)
 	public void nothingFadesAtNight(GameTestHelper helper) {
 		helper.setTime(18000); // test environments set weather and rules; the clock is set here
@@ -115,12 +142,14 @@ public class FadeGameTests {
 		});
 	}
 
-	@GameTest(environment = "sunfast-test:no_fading", skyAccess = true)
+	@GameTest(environment = "sunfast-test:no_fading", skyAccess = true, maxTicks = Sky.MAX_WAIT + 50)
 	public void theGameRuleTurnsFadingOff(GameTestHelper helper) {
 		helper.setTime(6000); // test environments set weather and rules; the clock is set here
 		helper.setBlock(BLOCK, wool(0));
 		helper.setBlock(BLOCK.east(2), wool(2));
-		helper.runAfterDelay(SETTLE, () -> {
+		// Rain left over from another test would keep the colour too, and hide a broken rule.
+		Sky.weather(helper, "clear");
+		Sky.after(helper, SETTLE, Sky.CLEAR_DAY, "a clear day", () -> {
 			assertStaysAfterTicks(helper, BLOCK, "vanilla wool with fading off");
 			assertStaysAfterTicks(helper, BLOCK.east(2), "bleached wool with fading off");
 			helper.succeed();
@@ -220,6 +249,23 @@ public class FadeGameTests {
 			helper.assertItemEntityPresent(FadeBlocks.stage(DyeColor.LIME, true, 3).asItem(), BLOCK.east(2), 1.5);
 			helper.assertItemEntityPresent(FadeBlocks.waxedFresh(DyeColor.CYAN, false).asItem(), BLOCK.east(4), 1.5);
 		});
+	}
+
+	@GameTest
+	public void twoFadedWoolMakeThreeCarpetsOfTheSameStage(GameTestHelper helper) {
+		var level = helper.getLevel();
+		for (DyeColor colour : DyeColor.values()) {
+			for (int stage = 1; stage <= FadeBlocks.LAST_STAGE; stage++) {
+				ItemStack wool = new ItemStack(FadeBlocks.stage(colour, false, stage));
+				var input = net.minecraft.world.item.crafting.CraftingInput.of(2, 1, java.util.List.of(wool.copy(), wool.copy()));
+				var recipe = level.recipeAccess().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, input, level);
+				helper.assertTrue(recipe.isPresent(), "no carpet recipe for " + wool);
+				ItemStack result = recipe.get().value().assemble(input);
+				helper.assertTrue(result.is(FadeBlocks.stage(colour, true, stage).asItem()) && result.getCount() == 3, wool + " made " + result);
+			}
+		}
+
+		helper.succeed();
 	}
 
 	@GameTest

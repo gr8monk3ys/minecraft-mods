@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -38,6 +39,9 @@ public final class NorthMoss {
 	/** Trunk moss in forests and taigas: data/sunfast/worldgen. Only chunks generated after the mod is added get it. */
 	public static final ResourceKey<PlacedFeature> PLACED_TRUNK_MOSS = ResourceKey.create(Registries.PLACED_FEATURE, Sunfast.id("trunk_moss"));
 
+	/** Keeps vines' rolls apart from those of lichen and moss at height 0. */
+	private static final int VINE_ROLL = 6;
+
 	private NorthMoss() {
 	}
 
@@ -60,6 +64,26 @@ public final class NorthMoss {
 	 */
 	public static boolean keep(ServerLevel level, RandomSource random, Direction attachment) {
 		return !active(level) || random.nextDouble() < FacingWeights.keepChance(attachment.getOpposite().getSerializedName());
+	}
+
+	/**
+	 * Whether glow lichen or trunk moss at {@code pos} may cover the face it attaches to. The answer for one face is
+	 * always the same, however often the features try it.
+	 */
+	public static boolean keepFace(ServerLevel level, BlockPos pos, Direction attachment, boolean trunkMoss) {
+		if (!active(level)) {
+			return true;
+		}
+
+		String covered = attachment.getOpposite().getSerializedName();
+		double chance = trunkMoss ? FacingWeights.mossKeepChance(covered) : FacingWeights.keepChance(covered);
+		return FacingWeights.faceRoll(level.getSeed(), pos.getX(), pos.getY(), pos.getZ(), attachment.ordinal()) < chance;
+	}
+
+	/** The same for a vine that comes with its tree. A whole column shares one answer, so hanging vines have no gaps. */
+	public static boolean keepVine(ServerLevel level, BlockPos pos, Direction attachment) {
+		double chance = FacingWeights.keepChance(attachment.getOpposite().getSerializedName());
+		return !active(level) || FacingWeights.faceRoll(level.getSeed(), pos.getX(), 0, pos.getZ(), VINE_ROLL + attachment.ordinal()) < chance;
 	}
 
 	private static Item registerItem() {

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:game_rules",
+  "rules": {
+    "sunfast:fade_speed": 0
+  }
+}

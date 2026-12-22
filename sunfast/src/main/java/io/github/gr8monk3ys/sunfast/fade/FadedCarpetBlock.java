@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 
-/** Carpet at one of the faded stages. It is still wool carpet of its colour, so llamas can wear it. */
+/** Carpet at one of the faded stages. It is still wool carpet of its colour to the game. */
 public class FadedCarpetBlock extends WoolCarpetBlock {
 	public FadedCarpetBlock(DyeColor colour, BlockBehaviour.Properties properties) {
 		super(colour, properties);
