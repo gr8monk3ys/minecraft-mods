@@ -42,6 +42,8 @@ jobs:
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
+      - name: repo checks
+        run: make -C .. repo-check
       - name: validate gradle wrapper
         uses: gradle/actions/wrapper-validation@v6
       - name: setup jdk
