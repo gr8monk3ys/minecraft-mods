@@ -105,7 +105,7 @@ public class NetworkGameTests {
 		helper.succeed();
 	}
 
-	@GameTest(structure = Grove.STRUCTURE, maxTicks = 40)
+	@GameTest(structure = Grove.STRUCTURE, maxTicks = 400)
 	public void linkedSaplingsGrowFasterOnRandomTicks(GameTestHelper helper) {
 		Grove.motherTree(helper, A);
 		Grove.mushroom(helper, A);
@@ -113,18 +113,32 @@ public class NetworkGameTests {
 		BlockPos far = A.east(25);
 		Grove.sapling(helper, linked);
 		Grove.sapling(helper, far);
-		helper.runAfterDelay(5, () -> {
-			int linkedSteps = countSteps(helper, linked);
-			int farSteps = countSteps(helper, far);
+		int[] rounds = {0};
+		int[] steps = {0, 0};
+		// The grove's light settles on another thread, so the ticks are spread out and only count while both have enough.
+		helper.onEachTick(() -> {
+			if (helper.getTick() < 5 || rounds[0] == 20 || !brightEnough(helper, linked) || !brightEnough(helper, far)) {
+				return;
+			}
+
+			steps[0] += countSteps(helper, linked, 35);
+			steps[1] += countSteps(helper, far, 35);
+			rounds[0]++;
+		});
+		helper.succeedWhen(() -> {
+			helper.assertValueEqual(rounds[0], 20, "rounds of 35 random ticks in enough light");
 			// Expected about 3 in 7 against 1 in 7 of 700 ticks: some 300 against 100.
-			helper.assertTrue(linkedSteps > 1.8 * farSteps && farSteps > 40, "growth steps near a mother tree " + linkedSteps + ", alone " + farSteps);
-			helper.succeed();
+			helper.assertTrue(steps[0] > 1.8 * steps[1] && steps[1] > 40, "growth steps near a mother tree " + steps[0] + ", alone " + steps[1]);
 		});
 	}
 
-	private static int countSteps(GameTestHelper helper, BlockPos sapling) {
+	private static boolean brightEnough(GameTestHelper helper, BlockPos sapling) {
+		return helper.getLevel().getMaxLocalRawBrightness(abs(helper, sapling.above())) >= SaplingBlock.BRIGHTNESS_FOR_SAPLING_GROWTH;
+	}
+
+	private static int countSteps(GameTestHelper helper, BlockPos sapling, int ticks) {
 		int steps = 0;
-		for (int i = 0; i < 700; i++) {
+		for (int i = 0; i < ticks; i++) {
 			helper.randomTick(sapling);
 			if (helper.getBlockState(sapling).getValue(SaplingBlock.STAGE) != 0) {
 				steps++;
