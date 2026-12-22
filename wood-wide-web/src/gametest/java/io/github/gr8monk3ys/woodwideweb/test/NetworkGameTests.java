@@ -1,15 +1,24 @@
 package io.github.gr8monk3ys.woodwideweb.test;
 
+import com.mojang.authlib.GameProfile;
 import io.github.gr8monk3ys.woodwideweb.logic.Growth;
 import io.github.gr8monk3ys.woodwideweb.web.Network;
 import io.github.gr8monk3ys.woodwideweb.web.WebGrowth;
+import io.netty.channel.ChannelFutureListener;
+import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.List;
+import java.util.UUID;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -20,6 +29,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /** Design spec rules 1 to 8. */
 public class NetworkGameTests {
@@ -214,15 +224,37 @@ public class NetworkGameTests {
 		ServerLevel level = helper.getLevel();
 		Network.Tree tree = Network.treeAt(level, abs(helper, A));
 		helper.assertValueEqual(WebGrowth.showThreads(level, tree), 2, "threads from the first tree");
-		ServerPlayer player = (ServerPlayer) helper.makeMockServerPlayer(GameType.SURVIVAL);
-		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BRUSH));
+		int[] specks = {0};
+		ServerPlayer player = watcher(helper, specks);
 		BlockPos mushroom = abs(helper, A.north());
+		player.setPos(Vec3.atBottomCenterOf(mushroom.north(2)));
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BRUSH));
+		specks[0] = 0;
 		InteractionResult result = player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND,
 			new BlockHitResult(Vec3.atCenterOf(mushroom), Direction.UP, mushroom, false));
+		level.getServer().getPlayerList().remove(player);
 		helper.assertTrue(result.consumesAction(), "brushing the mushroom should be handled, got " + result);
+		helper.assertTrue(specks[0] > 40, "specks of thread the player was sent: " + specks[0]);
 		helper.assertBlockPresent(Blocks.BROWN_MUSHROOM, A.north());
 		helper.assertBlockPresent(Blocks.OAK_LOG, A);
 		helper.succeed();
+	}
+
+	/** A player in the world who counts the particles the server sends them. */
+	private static ServerPlayer watcher(GameTestHelper helper, int[] specks) {
+		ServerLevel level = helper.getLevel();
+		CommonListenerCookie cookie = CommonListenerCookie.createInitial(new GameProfile(UUID.randomUUID(), "watcher"), false);
+		ServerPlayer player = new ServerPlayer(level.getServer(), level, cookie.gameProfile(), cookie.clientInformation());
+		Connection connection = new Connection(PacketFlow.SERVERBOUND) {
+			@Override
+			public void send(Packet<?> packet, @Nullable ChannelFutureListener listener, boolean flush) {
+				specks[0] += packet instanceof ClientboundLevelParticlesPacket ? 1 : 0;
+				super.send(packet, listener, flush);
+			}
+		};
+		new EmbeddedChannel(connection);
+		level.getServer().getPlayerList().placeNewPlayer(connection, player, cookie);
+		return player;
 	}
 
 	@GameTest(structure = Grove.STRUCTURE, environment = "woodwideweb-test:network_off")
