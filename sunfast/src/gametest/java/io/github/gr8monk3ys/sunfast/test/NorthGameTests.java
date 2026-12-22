@@ -128,7 +128,10 @@ public class NorthGameTests {
 				int side = 0;
 				// Attached southward, it covers the north face of the pillar to its south, and so on round.
 				for (Direction attachment : new Direction[] {Direction.SOUTH, Direction.NORTH, Direction.WEST, Direction.EAST}) {
-					sides[side++] += covers(state, attachment) ? 1 : 0;
+					boolean covered = covers(state, attachment);
+					sides[side++] += covered ? 1 : 0;
+					helper.assertTrue(!covered || NorthMoss.keepFace(level, helper.absolutePos(pos), attachment, growth == NorthMoss.TRUNK_MOSS),
+						"a growth reached a face it should have skipped, attached " + attachment + " at " + pos);
 				}
 			}
 		}
