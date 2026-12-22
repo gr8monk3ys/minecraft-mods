@@ -11,9 +11,6 @@ Each mod is its own Gradle build in its own folder (`patina-and-chime/`, `season
    step: the wrapper fetches Gradle, Minecraft and Fabric on first run (a few
    minutes and network access; later runs take about two minutes).
 
-   `gradlew` is committed without the executable bit, so call it through `sh`
-   as the Makefile does.
-
 2. Start the test server, run every GameTest and let it shut down:
 
    ```bash
@@ -37,7 +34,7 @@ Nothing to stop: the server exits when the tests finish. Never run
 ## What this does not cover
 
 Client GameTests (`sh ./gradlew runClientGameTest`) open a game window and need
-a display and a sound device; on a headless box use
-`ALSOFT_DRIVERS=null xvfb-run --auto-servernum sh ./gradlew runClientGameTest`
-as CI does. Anything visual (textures, tooltips) needs that run and its
+a display and a sound device. On a headless box CI sets `ALSOFT_DRIVERS=null`, and runs Patina & Chime (26.2)
+under `xvfb-run --auto-servernum` and the 26.4 mods without a virtual screen on a software Vulkan driver (see
+`.github/workflows/build.yml`). Anything visual (textures, tooltips) needs that run and its
 screenshots in `build/run/clientGameTest/screenshots/`.
