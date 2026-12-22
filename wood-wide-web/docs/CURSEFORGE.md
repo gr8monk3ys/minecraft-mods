@@ -37,7 +37,6 @@ Real forests share food through fungus at their roots. In Wood Wide Web, a brown
 ### Good to know
 
 - Your client and any server you join both need the mod, along with Fabric API.
-- Mushrooms are as fussy as ever: they need shade (light 12 or lower) or podzol or mycelium under them. For a lone tree in the open, put a block of podzol or mycelium beside the trunk first.
 - Links are worked out from the blocks each time, so nothing is saved and nothing goes stale.
 - Mods that replace vanilla trees, like Dynamic Trees, aren't supported.
 - Tested alongside Lithium, C2ME and Jade.
