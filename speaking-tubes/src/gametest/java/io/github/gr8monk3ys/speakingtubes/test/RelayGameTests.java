@@ -7,23 +7,33 @@ import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.SectionPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.gameevent.BlockPositionSource;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.gameevent.GameEventListener;
 import net.minecraft.world.level.gameevent.PositionSource;
 import net.minecraft.world.level.gamerules.GameRule;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class RelayGameTests {
@@ -128,12 +138,14 @@ public class RelayGameTests {
 	}
 
 	@GameTest(structure = LONG)
-	public void eachMouthRelaysOneVibrationATick(GameTestHelper helper) {
+	public void eachMouthRelaysAtMostEightVibrationsATick(GameTestHelper helper) {
 		line(helper, waxed(WeatherState.UNAFFECTED), 10);
 		Relays relays = Relays.watch(helper);
-		vibrateAtStart(helper, GameEvent.STEP);
-		vibrateAtStart(helper, GameEvent.STEP);
-		helper.assertValueEqual(relays.events(), 1, "relays from one mouth in one tick");
+		for (int i = 0; i < RelayFeature.MAX_PER_TICK + 5; i++) {
+			vibrateAtStart(helper, GameEvent.STEP);
+		}
+
+		helper.assertValueEqual(relays.events(), RelayFeature.MAX_PER_TICK, "relays from one mouth in one tick");
 		helper.succeed();
 	}
 
@@ -193,6 +205,102 @@ public class RelayGameTests {
 			helper.assertValueEqual(relays.sounds(), 1, "note block sounds relayed by oxidized tubes");
 			helper.succeed();
 		});
+	}
+
+	@GameTest(structure = LONG)
+	public void aChordAtOneMouthComesOutWhole(GameTestHelper helper) {
+		line(helper, waxed(WeatherState.UNAFFECTED), 20);
+		Relays relays = Relays.watch(helper);
+		Vec3 at = helper.absoluteVec(Vec3.atCenterOf(new BlockPos(0, Y, Z)));
+		for (float pitch : new float[] {0.5F, 1.0F, 1.5F}) {
+			helper.getLevel().playSound(null, at.x, at.y, at.z, SoundEvents.NOTE_BLOCK_HARP.value(), SoundSource.RECORDS, 3.0F, pitch);
+		}
+
+		helper.assertValueEqual(relays.sounds(), 3, "notes of a three-note chord heard at the far mouth");
+		helper.succeed();
+	}
+
+	@GameTest(structure = LONG)
+	public void aFootstepDoesNotSwallowABellInTheSameTick(GameTestHelper helper) {
+		line(helper, waxed(WeatherState.WEATHERED), 12);
+		Relays relays = Relays.watch(helper);
+		Vec3 at = helper.absoluteVec(Vec3.atCenterOf(new BlockPos(0, Y, Z)));
+		playSoundAtStart(helper);
+		helper.getLevel().playSound(null, at.x, at.y, at.z, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 2.0F, 1.0F);
+		vibrateAtStart(helper, GameEvent.STEP);
+		vibrateAtStart(helper, GameEvent.NOTE_BLOCK_PLAY);
+		helper.assertValueEqual(relays.sounds(), 1, "bell sounds relayed after a door the weathered tube drops");
+		helper.assertValueEqual(relays.events(), 1, "note block vibrations relayed after a step the weathered tube drops");
+		helper.succeed();
+	}
+
+	/** Two sensors on one tube would otherwise set each other off forever. */
+	@GameTest(structure = LONG)
+	public void sculkClicksAndShrieksAreNotRelayed(GameTestHelper helper) {
+		line(helper, waxed(WeatherState.UNAFFECTED), 12);
+		Relays relays = Relays.watch(helper);
+		vibrateAtStart(helper, GameEvent.SCULK_SENSOR_TENDRILS_CLICKING);
+		vibrateAtStart(helper, GameEvent.SHRIEK);
+		helper.assertValueEqual(relays.events(), 0, "sculk clicks and shrieks relayed");
+		helper.succeed();
+	}
+
+	@GameTest(structure = LONG)
+	public void sneakingPastAMouthIsQuiet(GameTestHelper helper) {
+		line(helper, waxed(WeatherState.UNAFFECTED), 12);
+		Relays relays = Relays.watch(helper);
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		Vec3 at = helper.absoluteVec(Vec3.atCenterOf(new BlockPos(0, Y, Z)));
+		player.setShiftKeyDown(true);
+		helper.getLevel().gameEvent(GameEvent.STEP, at, GameEvent.Context.of(player));
+		helper.assertValueEqual(relays.events(), 0, "sneaking steps relayed");
+		player.setShiftKeyDown(false);
+		helper.getLevel().gameEvent(GameEvent.STEP, at, GameEvent.Context.of(player));
+		helper.assertValueEqual(relays.events(), 1, "ordinary steps relayed");
+		helper.succeed();
+	}
+
+	/** Tubes a player has lived with: aged where they stand, then waxed with honeycomb and scraped back with an axe. */
+	@GameTest(structure = LONG)
+	public void tubesStillCarryAfterAgingWaxingAndScrapingInPlace(GameTestHelper helper) {
+		line(helper, weathering(WeatherState.UNAFFECTED), 12);
+		ServerLevel level = helper.getLevel();
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		for (int x = 1; x <= 12; x++) {
+			BlockPos pos = helper.absolutePos(new BlockPos(x, Y, Z));
+			level.setBlockAndUpdate(pos, WeatheringCopper.getNext(level.getBlockState(pos).getBlock()).orElseThrow()
+				.withPropertiesOf(level.getBlockState(pos)));
+			use(helper, player, Items.HONEYCOMB, pos);
+			helper.assertTrue(level.getBlockState(pos).is(waxed(WeatherState.EXPOSED)), "honeycomb should wax the aged tube at " + x);
+		}
+
+		// Using a tool makes a sound and a vibration of its own, so each check waits for the next tick.
+		helper.startSequence()
+			.thenExecuteAfter(1, () -> assertCarries(helper, "aged and was waxed in place"))
+			.thenExecute(() -> {
+				for (int x = 1; x <= 12; x++) {
+					BlockPos pos = helper.absolutePos(new BlockPos(x, Y, Z));
+					use(helper, player, Items.IRON_AXE, pos);
+					use(helper, player, Items.IRON_AXE, pos);
+					helper.assertTrue(level.getBlockState(pos).is(weathering(WeatherState.UNAFFECTED)), "an axe should take off the wax, then the age, of the tube at " + x);
+				}
+			})
+			.thenExecuteAfter(1, () -> assertCarries(helper, "was scraped back in place"))
+			.thenSucceed();
+	}
+
+	private static void assertCarries(GameTestHelper helper, String line) {
+		Relays relays = Relays.watch(helper);
+		vibrateAtStart(helper, GameEvent.STEP);
+		playSoundAtStart(helper);
+		helper.assertValueEqual(relays.events(), 1, "vibrations relayed by a line that " + line);
+		helper.assertValueEqual(relays.sounds(), 1, "sounds relayed by a line that " + line);
+	}
+
+	private static void use(GameTestHelper helper, Player player, Item item, BlockPos pos) {
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item));
+		BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+		player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
 	}
 
 	private static void playSoundAtStart(GameTestHelper helper) {

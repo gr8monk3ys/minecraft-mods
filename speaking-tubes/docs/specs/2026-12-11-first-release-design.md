@@ -25,7 +25,8 @@ Numbers marked *tune* wait on the owner's playtest.
 7. **Plugs.** Anything that isn't a tube breaks the line. Wool needs no special rule: vanilla wool already blocks
    vibrations reaching a sensor through it, and a wool block in the line is simply not a tube.
 8. **No loops.** While a relay is being replayed, mouths ignore what they hear, so a relayed event or sound is never
-   relayed again. Each mouth relays at most one game event and one sound per tick.
+   relayed again. Each mouth relays at most eight game events and eight sounds per tick, which leaves room for
+   a chord; what the tubes don't carry doesn't count.
 9. **Wardens.** By default a relayed vibration carries no source entity, so a sculk shrieker can't tie it to a player
    and summon a warden, and a warden can't get angry at the player who made it. The game rule
    `speakingtubes:relay_wakes_wardens` (off) keeps the source entity.

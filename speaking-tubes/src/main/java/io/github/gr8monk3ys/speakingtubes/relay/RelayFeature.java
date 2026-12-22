@@ -3,8 +3,7 @@ package io.github.gr8monk3ys.speakingtubes.relay;
 import io.github.gr8monk3ys.speakingtubes.SpeakingTubes;
 import io.github.gr8monk3ys.speakingtubes.network.Loudness;
 import io.github.gr8monk3ys.speakingtubes.tube.TubeBlock;
-import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
-import it.unimi.dsi.fastutil.longs.LongSet;
+import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -36,6 +35,8 @@ public final class RelayFeature {
 	/** How close to a mouth a vibration or sound must start, in blocks. */
 	public static final int MOUTH_RADIUS = 2;
 	public static final float RELAYED_VOLUME = 0.5F;
+	/** The most vibrations, and the most sounds, one mouth relays in a tick: room for a chord, but a cap on noisy machines. */
+	public static final int MAX_PER_TICK = 8;
 
 	public static final GameRule<Boolean> RELAY = GameRuleBuilder.forBoolean(true).category(GameRuleCategory.MISC)
 		.buildAndRegister(SpeakingTubes.id("relay"));
@@ -60,11 +61,11 @@ public final class RelayFeature {
 		TubeIndex.init();
 	}
 
-	/** Mouths that relayed this tick, so each relays at most one vibration and one sound per tick. */
+	/** How much each mouth has relayed this tick, for the {@link #MAX_PER_TICK} cap. */
 	private static final class TickMemory {
 		long tick = Long.MIN_VALUE;
-		final LongSet events = new LongOpenHashSet();
-		final LongSet sounds = new LongOpenHashSet();
+		final Long2IntOpenHashMap events = new Long2IntOpenHashMap();
+		final Long2IntOpenHashMap sounds = new Long2IntOpenHashMap();
 
 		TickMemory now(long gameTime) {
 			if (gameTime != this.tick) {
@@ -171,12 +172,15 @@ public final class RelayFeature {
 	}
 
 	/** Every mouth the hearing mouths reach, minus the hearing mouths themselves, which heard it already. */
-	private static Set<BlockPos> destinations(ServerLevel level, List<BlockPos> hearing, Loudness loudness, LongSet relayedThisTick) {
+	private static Set<BlockPos> destinations(ServerLevel level, List<BlockPos> hearing, Loudness loudness, Long2IntOpenHashMap relayedThisTick) {
 		int maxSize = level.getGameRules().get(MAX_NETWORK_SIZE);
 		Set<BlockPos> destinations = new LinkedHashSet<>();
 		for (BlockPos mouth : hearing) {
-			if (relayedThisTick.add(mouth.asLong())) {
-				destinations.addAll(RouteCache.mouthsReachable(level, mouth, loudness, maxSize));
+			// Only what the tubes really carry counts toward the cap, so a footstep that a weathered tube drops can't use up
+			// the place of a bell in the same tick.
+			Set<BlockPos> reachable = RouteCache.mouthsReachable(level, mouth, loudness, maxSize);
+			if (!reachable.isEmpty() && relayedThisTick.addTo(mouth.asLong(), 1) < MAX_PER_TICK) {
+				destinations.addAll(reachable);
 			}
 		}
 
