@@ -133,8 +133,8 @@ public final class SeasoningFeature {
 		}
 	}
 
-	/** Spec rule 8: 0 for unseasoned up to 3 for master, from the best group. */
+	/** Spec rule 8: 0 for unseasoned up to 3 for master, from the best group. Always 0 with the mod's rule off (rule 9). */
 	public static int comparatorSignal(BlockEntity cooker) {
-		return scores(cooker).bestTier().level();
+		return isEnabled(cooker.getLevel()) ? scores(cooker).bestTier().level() : 0;
 	}
 }

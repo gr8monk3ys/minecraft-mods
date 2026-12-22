@@ -167,6 +167,15 @@ public class CampfireGameTests {
 		});
 	}
 
+	@GameTest(environment = "seasoned-test:seasoning_off")
+	public void aComparatorReadsNothingWithTheGameRuleOff(GameTestHelper helper) {
+		CampfireBlockEntity campfire = campfire(helper);
+		SeasoningFeature.setScores(campfire, new SeasoningScores(SeasoningScores.CAP, 0, 0, 0));
+		int signal = helper.getBlockState(CAMPFIRE).getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(CAMPFIRE), Direction.NORTH);
+		helper.assertValueEqual(signal, 0, "comparator signal with seasoned:seasoning off");
+		helper.succeed();
+	}
+
 	@GameTest
 	public void breakingACampfireLosesItsSeasoning(GameTestHelper helper) {
 		CampfireBlockEntity campfire = campfire(helper);
