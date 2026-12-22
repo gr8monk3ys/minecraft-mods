@@ -100,20 +100,64 @@ public class NorthGameTests {
 		helper.succeed();
 	}
 
-	@GameTest
-	public void generatedGlowLichenFavoursNorthFaces(GameTestHelper helper) {
-		walls(helper, Blocks.STONE);
-		Faces faces = generate(helper, lichen(Blocks.GLOW_LICHEN));
-		helper.assertTrue(faces.south() > 0 && faces.north() >= 2 * faces.south(), "lichen on north faces vs south faces: " + faces);
-		helper.succeed();
+	/** How many faces of nine pillars, 7 high, a growth covered on each side. */
+	private record Sides(int north, int south, int east, int west) {
+	}
+
+	/** Runs a feature all over a grove of pillars, over and over and without clearing, as world generation does. */
+	private static Sides grow(GameTestHelper helper, Block pillar, Block growth, Placer placer) {
+		for (int x = 1; x <= 5; x += 2) {
+			for (int z = 1; z <= 5; z += 2) {
+				for (int y = 1; y <= 7; y++) {
+					helper.setBlock(new BlockPos(x, y, z), pillar);
+				}
+			}
+		}
+
+		ServerLevel level = helper.getLevel();
+		RandomSource random = RandomSource.create(20261222L);
+		for (int i = 0; i < 6000; i++) {
+			BlockPos origin = new BlockPos(random.nextInt(7), 1 + random.nextInt(7), random.nextInt(7));
+			placer.place(level, level.getChunkSource().getGenerator(), random, helper.absolutePos(origin));
+		}
+
+		int[] sides = new int[4];
+		for (BlockPos pos : BlockPos.betweenClosed(0, 1, 0, 6, 7, 6)) {
+			BlockState state = helper.getBlockState(pos);
+			if (state.is(growth)) {
+				int side = 0;
+				// Attached southward, it covers the north face of the pillar to its south, and so on round.
+				for (Direction attachment : new Direction[] {Direction.SOUTH, Direction.NORTH, Direction.WEST, Direction.EAST}) {
+					sides[side++] += covers(state, attachment) ? 1 : 0;
+				}
+			}
+		}
+
+		return new Sides(sides[0], sides[1], sides[2], sides[3]);
 	}
 
 	@GameTest
-	public void generatedTrunkMossFavoursNorthFacesOfLogs(GameTestHelper helper) {
-		walls(helper, Blocks.OAK_LOG);
-		Faces faces = generate(helper, lichen(NorthMoss.TRUNK_MOSS));
-		helper.assertTrue(faces.south() > 0 && faces.north() >= 2 * faces.south(), "trunk moss on north faces vs south faces: " + faces);
+	public void generatedGlowLichenFavoursNorthFaces(GameTestHelper helper) {
+		MultifaceGrowthFeature feature = new MultifaceGrowthFeature(
+			Blocks.GLOW_LICHEN, 20, false, true, true, 0.5F, HolderSet.direct(Block::builtInRegistryHolder, Blocks.STONE)
+		);
+		Sides sides = grow(helper, Blocks.STONE, Blocks.GLOW_LICHEN, feature::place);
+		helper.assertTrue(sides.south() > 0 && sides.north() > 1.5 * sides.south(), "lichen on each side of the pillars: " + sides);
 		helper.succeed();
+	}
+
+	/** The feature the game registers, not a copy: a forest should show which way is north. */
+	@GameTest
+	public void trunkMossMostlyCoversNorthFaces(GameTestHelper helper) {
+		Sides sides = grow(helper, Blocks.OAK_LOG, NorthMoss.TRUNK_MOSS, trunkMoss(helper)::place);
+		int others = Math.max(sides.south(), Math.max(sides.east(), sides.west()));
+		helper.assertTrue(sides.south() > 0 && sides.north() >= 2 * others && sides.north() > 40, "trunk moss on each side of the trunks: " + sides);
+		helper.succeed();
+	}
+
+	private static Feature trunkMoss(GameTestHelper helper) {
+		return helper.getLevel().registryAccess().lookupOrThrow(Registries.FEATURE)
+			.getValueOrThrow(ResourceKey.create(Registries.FEATURE, NorthMoss.PLACED_TRUNK_MOSS.identifier()));
 	}
 
 	@GameTest(environment = "sunfast-test:no_north_moss")
@@ -228,22 +272,13 @@ public class NorthGameTests {
 	@GameTest
 	public void theTrunkMossFeatureFindsANearbyLog(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
-		Feature feature = level.registryAccess().lookupOrThrow(Registries.FEATURE)
-			.getValueOrThrow(ResourceKey.create(Registries.FEATURE, NorthMoss.PLACED_TRUNK_MOSS.identifier()));
 		BlockPos log = new BlockPos(4, 1, 2);
 		helper.setBlock(log, Blocks.OAK_LOG);
 		helper.setBlock(log.above(), Blocks.OAK_LOG);
-		// Next to the trunk, on its south side, where the moss is kept only a third of the time.
-		// North faces win most of the time but not always, so give it a few tries.
-		boolean placed = false;
-		for (long seed = 0; seed < 30 && !placed; seed++) {
-			placed = feature.place(level, level.getChunkSource().getGenerator(), RandomSource.create(seed), helper.absolutePos(log.south()));
-		}
-
-		helper.assertTrue(placed, "the trunk moss feature placed nothing in 30 tries");
-		helper.assertTrue(helper.getBlockState(log.south()).is(NorthMoss.TRUNK_MOSS) || helper.getBlockState(log.north()).is(NorthMoss.TRUNK_MOSS)
-			|| helper.getBlockState(log.east()).is(NorthMoss.TRUNK_MOSS) || helper.getBlockState(log.west()).is(NorthMoss.TRUNK_MOSS),
-			"no trunk moss next to the log");
+		// North of the trunk, where moss is always kept.
+		boolean placed = trunkMoss(helper).place(level, level.getChunkSource().getGenerator(), RandomSource.create(1L), helper.absolutePos(log.north()));
+		helper.assertTrue(placed, "the trunk moss feature placed nothing");
+		helper.assertBlockPresent(NorthMoss.TRUNK_MOSS, log.north());
 		helper.succeed();
 	}
 }

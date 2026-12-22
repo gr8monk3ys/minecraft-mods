@@ -26,4 +26,30 @@ public final class FacingWeights {
 			default -> VERTICAL / NORTH;
 		};
 	}
+
+	/** The same for trunk moss, which is there to point north, so it is stricter: about 9 to 2 to 1. */
+	public static double mossKeepChance(String direction) {
+		double chance = keepChance(direction);
+		return chance * chance;
+	}
+
+	/**
+	 * A number from 0 to 1 that belongs to one side of one block in one world. World generation tries the same spot
+	 * many times, so a new roll for each try would let nearly every south face through in the end.
+	 */
+	public static double faceRoll(long seed, int x, int y, int z, int side) {
+		long bits = seed;
+		for (int part : new int[] {x, y, z, side}) {
+			bits = mix(bits + part + 0x9E3779B97F4A7C15L);
+		}
+
+		return (bits >>> 11) * 0x1.0p-53;
+	}
+
+	/** SplitMix64's finisher: neighbouring inputs give unrelated outputs. */
+	private static long mix(long bits) {
+		bits = (bits ^ (bits >>> 30)) * 0xBF58476D1CE4E5B9L;
+		bits = (bits ^ (bits >>> 27)) * 0x94D049BB133111EBL;
+		return bits ^ (bits >>> 31);
+	}
 }

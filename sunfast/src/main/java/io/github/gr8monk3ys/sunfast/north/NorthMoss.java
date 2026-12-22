@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -60,6 +61,20 @@ public final class NorthMoss {
 	 */
 	public static boolean keep(ServerLevel level, RandomSource random, Direction attachment) {
 		return !active(level) || random.nextDouble() < FacingWeights.keepChance(attachment.getOpposite().getSerializedName());
+	}
+
+	/**
+	 * Whether glow lichen or trunk moss at {@code pos} may cover the face it attaches to. The answer for one face is
+	 * always the same, however often the features try it.
+	 */
+	public static boolean keepFace(ServerLevel level, BlockPos pos, Direction attachment, boolean trunkMoss) {
+		if (!active(level)) {
+			return true;
+		}
+
+		String covered = attachment.getOpposite().getSerializedName();
+		double chance = trunkMoss ? FacingWeights.mossKeepChance(covered) : FacingWeights.keepChance(covered);
+		return FacingWeights.faceRoll(level.getSeed(), pos.getX(), pos.getY(), pos.getZ(), attachment.ordinal()) < chance;
 	}
 
 	private static Item registerItem() {

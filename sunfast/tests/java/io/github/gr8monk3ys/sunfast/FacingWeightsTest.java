@@ -27,4 +27,26 @@ class FacingWeightsTest {
 			assertTrue(chance > 0 && chance <= 1, direction);
 		}
 	}
+
+	@Test
+	void trunkMossIsStricterThanLichenAndVines() {
+		assertEquals(1.0, FacingWeights.mossKeepChance("north"));
+		assertEquals(0.25, FacingWeights.mossKeepChance("west"), 1e-9);
+		assertEquals(1.0 / 9.0, FacingWeights.mossKeepChance("south"), 1e-9);
+	}
+
+	@Test
+	void aFaceAlwaysGetsTheSameRollAndNeighboursDiffer() {
+		assertEquals(FacingWeights.faceRoll(7L, 10, 64, -3, 2), FacingWeights.faceRoll(7L, 10, 64, -3, 2));
+		int kept = 0;
+		for (int x = 0; x < 100; x++) {
+			for (int y = 0; y < 100; y++) {
+				double roll = FacingWeights.faceRoll(7L, x, y, -3, 2);
+				assertTrue(roll >= 0.0 && roll < 1.0);
+				kept += roll < 0.25 ? 1 : 0;
+			}
+		}
+
+		assertEquals(2500, kept, 200);
+	}
 }
