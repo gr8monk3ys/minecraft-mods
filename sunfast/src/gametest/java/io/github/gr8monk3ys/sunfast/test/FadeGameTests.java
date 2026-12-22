@@ -142,12 +142,14 @@ public class FadeGameTests {
 		});
 	}
 
-	@GameTest(environment = "sunfast-test:no_fading", skyAccess = true)
+	@GameTest(environment = "sunfast-test:no_fading", skyAccess = true, maxTicks = Sky.MAX_WAIT + 50)
 	public void theGameRuleTurnsFadingOff(GameTestHelper helper) {
 		helper.setTime(6000); // test environments set weather and rules; the clock is set here
 		helper.setBlock(BLOCK, wool(0));
 		helper.setBlock(BLOCK.east(2), wool(2));
-		helper.runAfterDelay(SETTLE, () -> {
+		// Rain left over from another test would keep the colour too, and hide a broken rule.
+		Sky.weather(helper, "clear");
+		Sky.after(helper, SETTLE, Sky.CLEAR_DAY, "a clear day", () -> {
 			assertStaysAfterTicks(helper, BLOCK, "vanilla wool with fading off");
 			assertStaysAfterTicks(helper, BLOCK.east(2), "bleached wool with fading off");
 			helper.succeed();

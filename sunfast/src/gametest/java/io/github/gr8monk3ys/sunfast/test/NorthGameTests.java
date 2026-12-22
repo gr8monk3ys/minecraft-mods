@@ -193,13 +193,15 @@ public class NorthGameTests {
 		});
 	}
 
-	@GameTest(environment = "sunfast-test:no_north_moss", skyAccess = true)
+	@GameTest(environment = "sunfast-test:no_north_moss", skyAccess = true, maxTicks = Sky.MAX_WAIT + 50)
 	public void theGameRuleKeepsSouthFacingSnow(GameTestHelper helper) {
 		helper.setTime(6000); // test environments set weather and rules; the clock is set here
 		snowyPlains(helper);
 		BlockPos southFacing = new BlockPos(1, 1, 2);
 		snowAgainstWall(helper, southFacing, Direction.NORTH);
-		helper.runAfterDelay(10, () -> {
+		// In rain left over from another test snow stays anyway, which would hide a broken rule.
+		Sky.weather(helper, "clear");
+		Sky.after(helper, 10, Sky.CLEAR_DAY, "a clear day", () -> {
 			for (int i = 0; i < 300; i++) {
 				helper.randomTick(southFacing);
 			}
