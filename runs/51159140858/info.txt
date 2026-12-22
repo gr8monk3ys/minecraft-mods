@@ -1,0 +1,3 @@
+commit=96a7962b6a2f0d75ee2610bb7757e84af0270c9d
+ref=claude/seasoned-rule-off-comparator
+run=51159140858

@@ -1,0 +1,6 @@
+compat: sodium -> sodium mc26.4-0.9.4-fabric (maven.modrinth:sodium:Q5eO2uNw)
+compat: iris -> iris 1.12.4+26.4-fabric (maven.modrinth:iris:ZPKMScvh, maven.modrinth:sodium:Q5eO2uNw)
+compat: lithium -> lithium mc26.4-0.27.0-fabric (maven.modrinth:lithium:TeGISspc)
+compat: c2me -> c2me-fabric 0.4.2-alpha.0.159+26.4 (maven.modrinth:c2me-fabric:2OBXCS1e)
+compat: continuity has no Fabric build for 26.4, skipping continuity
+compat: jade -> jade 26.4.1+fabric (maven.modrinth:jade:b5M4b86v)

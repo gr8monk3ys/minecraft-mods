@@ -1,0 +1,3 @@
+commit=5a3cb4cfff98ebbe670262d9db45dee8285fb2f8
+ref=curseforge-publish
+run=49179597501

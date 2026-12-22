@@ -1,0 +1,124 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
+..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%..............100%
+
+Welcome to Gradle 9.8.2!
+
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
+
+For more details see https://docs.gradle.org/9.8.2/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: build
+
+> Configure project :
+Fabric Loom: 1.19.7
+
+> Task :processClientResources NO-SOURCE
+> Task :processIncludeJars
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :processGametestResources
+> Task :processTestResources NO-SOURCE
+> Task :validateAccessWidener NO-SOURCE
+> Task :sourcesJar
+> Task :processResources
+
+> Task :compileJava
+/home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/src/main/java/io/github/gr8monk3ys/speakingtubes/tube/TubeFeature.java:19: error: cannot find symbol
+import net.minecraft.world.level.block.SoundType;
+                                      ^
+  symbol:   class SoundType
+  location: package net.minecraft.world.level.block
+/home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/src/main/java/io/github/gr8monk3ys/speakingtubes/tube/TubeBlock.java:35: error: cannot find symbol
+		instance -> instance.group(WeatherState.CODEC.fieldOf("weathering_state").forGetter(TubeBlock::weatherState), propertiesCodec())
+		                                                                                                              ^
+  symbol:   method propertiesCodec()
+  location: class TubeBlock
+/home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/src/main/java/io/github/gr8monk3ys/speakingtubes/tube/TubeBlock.java:67: error: method does not override or implement a method from a supertype
+	@Override
+	^
+/home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/src/main/java/io/github/gr8monk3ys/speakingtubes/tube/WeatheringTubeBlock.java:14: error: cannot find symbol
+		instance -> instance.group(WeatherState.CODEC.fieldOf("weathering_state").forGetter(TubeBlock::weatherState), propertiesCodec())
+		                                                                                                              ^
+  symbol:   method propertiesCodec()
+  location: class WeatheringTubeBlock
+/home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/src/main/java/io/github/gr8monk3ys/speakingtubes/tube/TubeFeature.java:40: error: cannot find symbol
+		Registry.register(BuiltInRegistries.BLOCK_TYPE, SpeakingTubes.id("copper_tube"), TubeBlock.CODEC);
+		                                   ^
+  symbol:   variable BLOCK_TYPE
+  location: class BuiltInRegistries
+/home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/src/main/java/io/github/gr8monk3ys/speakingtubes/tube/TubeFeature.java:41: error: cannot find symbol
+		Registry.register(BuiltInRegistries.BLOCK_TYPE, SpeakingTubes.id("weathering_copper_tube"), WeatheringTubeBlock.CODEC);
+		                                   ^
+  symbol:   variable BLOCK_TYPE
+  location: class BuiltInRegistries
+/home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/src/main/java/io/github/gr8monk3ys/speakingtubes/tube/TubeFeature.java:52: error: cannot find symbol
+			.sound(SoundType.COPPER)
+			       ^
+  symbol:   variable SoundType
+  location: class TubeFeature
+Note: /home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/src/main/java/io/github/gr8monk3ys/speakingtubes/relay/RelayFeature.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+7 errors
+
+> Task :compileJava FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797019101779.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/src/main/java/io/github/gr8monk3ys/speakingtubes/tube/TubeFeature.java:19: error: cannot find symbol
+  import net.minecraft.world.level.block.SoundType;
+                                        ^
+    symbol:   class SoundType
+    location: package net.minecraft.world.level.block
+  /home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/src/main/java/io/github/gr8monk3ys/speakingtubes/tube/TubeFeature.java:40: error: cannot find symbol
+  		Registry.register(BuiltInRegistries.BLOCK_TYPE, SpeakingTubes.id("copper_tube"), TubeBlock.CODEC);
+  		                                   ^
+    symbol:   variable BLOCK_TYPE
+    location: class BuiltInRegistries
+  /home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/src/main/java/io/github/gr8monk3ys/speakingtubes/tube/TubeFeature.java:41: error: cannot find symbol
+  		Registry.register(BuiltInRegistries.BLOCK_TYPE, SpeakingTubes.id("weathering_copper_tube"), WeatheringTubeBlock.CODEC);
+  		                                   ^
+    symbol:   variable BLOCK_TYPE
+    location: class BuiltInRegistries
+  /home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/src/main/java/io/github/gr8monk3ys/speakingtubes/tube/TubeFeature.java:52: error: cannot find symbol
+  			.sound(SoundType.COPPER)
+  			       ^
+    symbol:   variable SoundType
+    location: class TubeFeature
+  /home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/src/main/java/io/github/gr8monk3ys/speakingtubes/tube/TubeBlock.java:35: error: cannot find symbol
+  		instance -> instance.group(WeatherState.CODEC.fieldOf("weathering_state").forGetter(TubeBlock::weatherState), propertiesCodec())
+  		                                                                                                              ^
+    symbol:   method propertiesCodec()
+    location: class TubeBlock
+  /home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/src/main/java/io/github/gr8monk3ys/speakingtubes/tube/WeatheringTubeBlock.java:14: error: cannot find symbol
+  		instance -> instance.group(WeatherState.CODEC.fieldOf("weathering_state").forGetter(TubeBlock::weatherState), propertiesCodec())
+  		                                                                                                              ^
+    symbol:   method propertiesCodec()
+    location: class WeatheringTubeBlock
+  /home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/src/main/java/io/github/gr8monk3ys/speakingtubes/tube/TubeBlock.java:67: error: method does not override or implement a method from a supertype
+  	@Override
+  	^
+  Note: /home/runner/work/minecraft-mods/minecraft-mods/speaking-tubes/src/main/java/io/github/gr8monk3ys/speakingtubes/relay/RelayFeature.java uses or overrides a deprecated API.
+  Note: Recompile with -Xlint:deprecation for details.
+  7 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 42s
+9 actionable tasks: 8 executed, 1 up-to-date
+Configuration cache entry stored.

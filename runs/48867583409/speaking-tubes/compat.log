@@ -1,0 +1,4 @@
+compat: lithium -> lithium mc26.4-0.27.0-fabric (maven.modrinth:lithium:TeGISspc)
+compat: jade -> jade 26.4.1+fabric (maven.modrinth:jade:b5M4b86v)
+compat: c2me -> c2me-fabric 0.4.2-alpha.0.159+26.4 (maven.modrinth:c2me-fabric:2OBXCS1e)
+compat: ferrite-core has no Fabric build for 26.4, skipping ferritecore
