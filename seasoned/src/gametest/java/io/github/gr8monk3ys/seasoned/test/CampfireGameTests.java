@@ -156,14 +156,29 @@ public class CampfireGameTests {
 	@GameTest(environment = "seasoned-test:seasoning_off", maxTicks = VANILLA_COD_TICKS + DROP_GRACE + 20)
 	public void theGameRuleTurnsItAllOff(GameTestHelper helper) {
 		CampfireBlockEntity campfire = campfire(helper);
-		SeasoningFeature.setScores(campfire, new SeasoningScores(0, SeasoningScores.CAP, 0, 0));
+		SeasoningFeature.setScores(campfire, new SeasoningScores(0, 100, 0, 0));
 		put(helper, campfire, Items.COD);
 
 		whenCooked(helper, campfire, VANILLA_COD_TICKS, Items.COOKED_COD, cooked -> {
 			helper.assertValueEqual(cooked.size(), 1, "cooked cod dropped");
 			helper.assertValueEqual(SeasoningFeature.tierOf(cooked.getFirst()), SeasoningTier.NONE, "tier on the cod");
-			helper.assertValueEqual(SeasoningFeature.scores(campfire).fish(), SeasoningScores.CAP, "fish score doesn't move");
+			helper.assertValueEqual(SeasoningFeature.scores(campfire).fish(), 100.0F, "fish score doesn't move");
 			helper.succeed();
+		});
+	}
+
+	@GameTest(environment = "seasoned-test:harmless_rain", skyAccess = true, maxTicks = 260)
+	public void theRainRuleKeepsSeasoningInTheRain(GameTestHelper helper) {
+		plains(helper);
+		CampfireBlockEntity campfire = campfire(helper);
+		SeasoningFeature.setScores(campfire, new SeasoningScores(100, 0, 0, 0));
+		int[] wet = {0};
+		helper.onEachTick(() -> {
+			helper.assertValueEqual(SeasoningFeature.scores(campfire).meat(), 100.0F, "meat seasoning in rain that shouldn't strip it");
+			// Longer than the 100 ticks between two rain checks.
+			if (helper.getLevel().isRainingAt(helper.absolutePos(CAMPFIRE).above()) && ++wet[0] > 110) {
+				helper.succeed();
+			}
 		});
 	}
 
