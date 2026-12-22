@@ -34,8 +34,8 @@ Fabric. Numbers marked *tune* wait on the owner's playtest.
 11. **Facing bias.** When vines, glow lichen and trunk moss generate, each candidate face is kept with a weight: north 3,
     east and west 1.5, south 1 (*tune*). Trunk moss, there to point north, uses those weights squared. For lichen and
     moss the answer belongs to the face and never changes, because generation tries a spot many times, and spreading
-    while generating obeys it too. Vines, which vanilla tries in a fixed order, roll each time and end up north about 2
-    times as often as south. Bone meal spreading is left as vanilla has it.
+    while generating obeys it too. Vines that come with a jungle or swamp tree, which is most of them, get one
+    answer per column so hanging vines have no gaps. Loose vines, which vanilla tries in a fixed order, roll each time. Bone meal spreading is left as vanilla has it.
 12. **Snow.** In a cold biome on a clear day, a snow layer on a south-facing slope (solid block to its north, open sky
     to its south) sometimes loses a layer on a random tick. North-facing snow keeps its layers.
 13. Generation changes only show in chunks generated after the mod is added; the store page has to say so.

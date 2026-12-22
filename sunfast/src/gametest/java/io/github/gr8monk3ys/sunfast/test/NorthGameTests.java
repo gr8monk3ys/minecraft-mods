@@ -2,6 +2,11 @@ package io.github.gr8monk3ys.sunfast.test;
 
 import io.github.gr8monk3ys.sunfast.north.NorthMoss;
 import io.github.gr8monk3ys.sunfast.north.SunnySnow;
+import java.util.EnumMap;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,6 +29,8 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.VinesFeature;
+import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
+import net.minecraft.world.level.levelgen.feature.treedecorators.TrunkVineDecorator;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 /** Design spec rules 10 to 12: growths favour north faces, sunny south-facing snow thins, and the rule turns it off. */
@@ -137,6 +144,41 @@ public class NorthGameTests {
 		}
 
 		return new Sides(sides[0], sides[1], sides[2], sides[3]);
+	}
+
+	/** Jungle and swamp trees grow their own vines, which is most of the vines in a real world. */
+	@GameTest
+	public void vinesThatComeWithATreeFavourNorthFaces(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		Set<BlockPos> logs = new LinkedHashSet<>();
+		for (BlockPos pos : BlockPos.betweenClosed(1, 1, 1, 5, 7, 5)) {
+			if (pos.getX() % 2 == 1 && pos.getZ() % 2 == 1) {
+				logs.add(helper.absolutePos(pos));
+			}
+		}
+
+		// Only noted down, not placed, so twenty tries offer every side of every log.
+		Map<Direction, Set<BlockPos>> vines = new EnumMap<>(Direction.class);
+		TreeDecorator.Context tree = new TreeDecorator.Context(level, (pos, state) -> Direction.Plane.HORIZONTAL.forEach(attachment -> {
+			if (covers(state, attachment)) {
+				vines.computeIfAbsent(attachment, a -> new HashSet<>()).add(pos.immutable());
+			}
+		}), RandomSource.create(20261222L), logs, Set.of(), Set.of());
+		for (int i = 0; i < 20; i++) {
+			TrunkVineDecorator.INSTANCE.place(tree);
+		}
+
+		int all = 0;
+		for (Map.Entry<Direction, Set<BlockPos>> side : vines.entrySet()) {
+			all += side.getValue().size();
+			for (BlockPos pos : side.getValue()) {
+				helper.assertTrue(NorthMoss.keepVine(level, pos, side.getKey()), "a tree's vine covers a side it should have skipped, attached " + side.getKey());
+			}
+		}
+
+		helper.assertValueEqual(vines.getOrDefault(Direction.SOUTH, Set.of()).size(), logs.size(), "vines on north faces");
+		helper.assertTrue(all < 4 * logs.size(), "no side was skipped");
+		helper.succeed();
 	}
 
 	@GameTest

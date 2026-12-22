@@ -39,6 +39,9 @@ public final class NorthMoss {
 	/** Trunk moss in forests and taigas: data/sunfast/worldgen. Only chunks generated after the mod is added get it. */
 	public static final ResourceKey<PlacedFeature> PLACED_TRUNK_MOSS = ResourceKey.create(Registries.PLACED_FEATURE, Sunfast.id("trunk_moss"));
 
+	/** Keeps vines' rolls apart from those of lichen and moss at height 0. */
+	private static final int VINE_ROLL = 6;
+
 	private NorthMoss() {
 	}
 
@@ -75,6 +78,12 @@ public final class NorthMoss {
 		String covered = attachment.getOpposite().getSerializedName();
 		double chance = trunkMoss ? FacingWeights.mossKeepChance(covered) : FacingWeights.keepChance(covered);
 		return FacingWeights.faceRoll(level.getSeed(), pos.getX(), pos.getY(), pos.getZ(), attachment.ordinal()) < chance;
+	}
+
+	/** The same for a vine that comes with its tree. A whole column shares one answer, so hanging vines have no gaps. */
+	public static boolean keepVine(ServerLevel level, BlockPos pos, Direction attachment) {
+		double chance = FacingWeights.keepChance(attachment.getOpposite().getSerializedName());
+		return !active(level) || FacingWeights.faceRoll(level.getSeed(), pos.getX(), 0, pos.getZ(), VINE_ROLL + attachment.ordinal()) < chance;
 	}
 
 	private static Item registerItem() {

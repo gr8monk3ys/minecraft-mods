@@ -5,6 +5,7 @@
 	"mixins": [
 		"MultifaceGrowthFeatureMixin",
 		"SnowLayerBlockMixin",
+		"TreeDecoratorContextMixin",
 		"VinesFeatureMixin"
 	],
 	"injectors": {
