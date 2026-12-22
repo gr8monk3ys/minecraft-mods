@@ -128,12 +128,14 @@ public class RelayGameTests {
 	}
 
 	@GameTest(structure = LONG)
-	public void eachMouthRelaysOneVibrationATick(GameTestHelper helper) {
+	public void eachMouthRelaysAtMostEightVibrationsATick(GameTestHelper helper) {
 		line(helper, waxed(WeatherState.UNAFFECTED), 10);
 		Relays relays = Relays.watch(helper);
-		vibrateAtStart(helper, GameEvent.STEP);
-		vibrateAtStart(helper, GameEvent.STEP);
-		helper.assertValueEqual(relays.events(), 1, "relays from one mouth in one tick");
+		for (int i = 0; i < RelayFeature.MAX_PER_TICK + 5; i++) {
+			vibrateAtStart(helper, GameEvent.STEP);
+		}
+
+		helper.assertValueEqual(relays.events(), RelayFeature.MAX_PER_TICK, "relays from one mouth in one tick");
 		helper.succeed();
 	}
 
@@ -193,6 +195,53 @@ public class RelayGameTests {
 			helper.assertValueEqual(relays.sounds(), 1, "note block sounds relayed by oxidized tubes");
 			helper.succeed();
 		});
+	}
+
+	@GameTest(structure = LONG)
+	public void aChordAtOneMouthComesOutWhole(GameTestHelper helper) {
+		line(helper, waxed(WeatherState.UNAFFECTED), 20);
+		Relays relays = Relays.watch(helper);
+		Vec3 at = helper.absoluteVec(Vec3.atCenterOf(new BlockPos(0, Y, Z)));
+		for (float pitch : new float[] {0.5F, 1.0F, 1.5F}) {
+			helper.getLevel().playSound(null, at.x, at.y, at.z, SoundEvents.NOTE_BLOCK_HARP.value(), SoundSource.RECORDS, 3.0F, pitch);
+		}
+
+		helper.assertValueEqual(relays.sounds(), 3, "notes of a three-note chord heard at the far mouth");
+		helper.succeed();
+	}
+
+	@GameTest(structure = LONG)
+	public void aFootstepDoesNotSwallowABellInTheSameTick(GameTestHelper helper) {
+		line(helper, waxed(WeatherState.WEATHERED), 12);
+		Relays relays = Relays.watch(helper);
+		Vec3 at = helper.absoluteVec(Vec3.atCenterOf(new BlockPos(0, Y, Z)));
+		playSoundAtStart(helper);
+		helper.getLevel().playSound(null, at.x, at.y, at.z, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 2.0F, 1.0F);
+		vibrateAtStart(helper, GameEvent.STEP);
+		vibrateAtStart(helper, GameEvent.NOTE_BLOCK_PLAY);
+		helper.assertValueEqual(relays.sounds(), 1, "bell sounds relayed after a door the weathered tube drops");
+		helper.assertValueEqual(relays.events(), 1, "note block vibrations relayed after a step the weathered tube drops");
+		helper.succeed();
+	}
+
+	/** Tubes a player has lived with: each one aged, waxed and scraped where it stands, not placed at that age. */
+	@GameTest(structure = LONG)
+	public void tubesStillCarryAfterAgingWaxingAndScrapingInPlace(GameTestHelper helper) {
+		line(helper, weathering(WeatherState.UNAFFECTED), 12);
+		ServerLevel level = helper.getLevel();
+		Relays relays = Relays.watch(helper);
+		for (int x = 1; x <= 12; x++) {
+			BlockPos pos = helper.absolutePos(new BlockPos(x, Y, Z));
+			level.setBlockAndUpdate(pos, net.minecraft.world.level.block.WeatheringCopper.getNext(level.getBlockState(pos).getBlock()).orElseThrow()
+				.withPropertiesOf(level.getBlockState(pos)));
+			level.setBlock(pos, net.minecraft.world.item.HoneycombItem.getWaxed(level.getBlockState(pos)).orElseThrow(), 11);
+		}
+
+		vibrateAtStart(helper, GameEvent.STEP);
+		playSoundAtStart(helper);
+		helper.assertValueEqual(relays.events(), 1, "vibrations relayed by a line that aged and was waxed in place");
+		helper.assertValueEqual(relays.sounds(), 1, "sounds relayed by a line that aged and was waxed in place");
+		helper.succeed();
 	}
 
 	private static void playSoundAtStart(GameTestHelper helper) {
