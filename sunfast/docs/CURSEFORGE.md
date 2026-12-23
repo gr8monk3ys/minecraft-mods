@@ -4,9 +4,9 @@ Draft, not submitted. Nothing is on CurseForge yet: creating the project and upl
 
 Name: Sunfast. Slug: `sunfast`. Type: Mods. Loader: Fabric. Game version: 26.4. Java: 25. Client and server: both. Release type: Beta (first public version; the numbers marked *tune* in the design wait on a playtest). Licence: MIT. Required dependency: Fabric API 0.169.3 or newer. Source: <https://github.com/gr8monk3ys/minecraft-mods/tree/main/sunfast>. Issues: <https://github.com/gr8monk3ys/minecraft-mods/issues>. Categories: Cosmetic, and World Generation (check the names on the form). Note on the page that the moss changes need new chunks.
 
-File: `sunfast-0.1.0+26.4.jar`, built by CI on `main` at 10432a5 (Actions run 49163136656, artifact `jars-sunfast`). Build it again from a `v0.1.0` tag before uploading, and note its sha256 here. Changelog: the 0.1.0 entry in [CHANGELOG.md](../CHANGELOG.md).
+File: `sunfast-0.1.0+26.4.jar`. The "Publish to CurseForge" workflow builds it from `main` (84e1ccc or later, which has the Dec 22 fixes), runs the tests and uploads it. Changelog: the 0.1.0 entry in [CHANGELOG.md](../CHANGELOG.md).
 
-Avatar: [store/avatar.png](store/avatar.png) (416x416, drawn by `tools/gen_icons.py`). Gallery, from `./gradlew runClientGameTest` (CI copies on the `ci-output` branch under `runs/49163136656/sunfast/screenshots/`): `0000_wool-and-carpet`, `0001_trunk-moss`.
+Avatar: [store/avatar.png](store/avatar.png) (416x416, drawn by `tools/gen_icons.py`). Gallery, from `./gradlew runClientGameTest` (CI copies on the `ci-output` branch under `runs/51166581055/sunfast/screenshots/`): `0000_wool-and-carpet`, `0001_trunk-moss`.
 
 ## Summary
 

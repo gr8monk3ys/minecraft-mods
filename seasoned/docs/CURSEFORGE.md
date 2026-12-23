@@ -4,9 +4,9 @@ Draft, not submitted. Nothing is on CurseForge yet: creating the project and upl
 
 Name: Seasoned. Slug: `seasoned`. Type: Mods. Loader: Fabric. Game version: 26.4. Java: 25. Client and server: both. Release type: Beta (first public version; the numbers marked *tune* in the design wait on a playtest). Licence: MIT. Required dependency: Fabric API 0.169.3 or newer. Source: <https://github.com/gr8monk3ys/minecraft-mods/tree/main/seasoned>. Issues: <https://github.com/gr8monk3ys/minecraft-mods/issues>. Categories: Food, and Utility & QoL (check the names on the form).
 
-File: `seasoned-0.1.0+26.4.jar`, built by CI on `main` at 10432a5 (Actions run 49163136656, artifact `jars-seasoned`). Build it again from a `v0.1.0` tag before uploading, and note its sha256 here. Changelog: the 0.1.0 entry in [CHANGELOG.md](../CHANGELOG.md).
+File: `seasoned-0.1.0+26.4.jar`. The "Publish to CurseForge" workflow builds it from `main` (84e1ccc or later, which has the Dec 22 fixes), runs the tests and uploads it. Changelog: the 0.1.0 entry in [CHANGELOG.md](../CHANGELOG.md).
 
-Avatar: [store/avatar.png](store/avatar.png) (416x416, drawn by `tools/gen_icons.py`). Gallery, from `./gradlew runClientGameTest` (CI copies on the `ci-output` branch under `runs/49163136656/seasoned/screenshots/`): `0000_cookers`, `0001_master-cod-tooltip`, `0002_plain-cod-tooltip`.
+Avatar: [store/avatar.png](store/avatar.png) (416x416, drawn by `tools/gen_icons.py`). Gallery, from `./gradlew runClientGameTest` (CI copies on the `ci-output` branch under `runs/51166581055/seasoned/screenshots/`): `0000_cookers`, `0001_master-cod-tooltip`, `0002_plain-cod-tooltip`.
 
 ## Summary
 
@@ -32,7 +32,7 @@ Nutrition never changes, only saturation. Seasoned food says so in its tooltip a
 
 - Rain on a lit campfire washes a little seasoning off every few seconds. Smokers have a roof and keep theirs.
 - Breaking the block loses its seasoning, silk touch included, so a master smoker is worth protecting.
-- A comparator next to a campfire reads 0 to 3 for its best tier. Smokers keep vanilla's comparator reading.
+- A comparator next to a campfire reads 0 to 3 for its best tier, and 0 while `seasoned:seasoning` is off. Smokers keep vanilla's comparator reading.
 - A smoker never jams: if its output already holds the same food at another tier, the new food joins that stack.
 
 ### Game rules

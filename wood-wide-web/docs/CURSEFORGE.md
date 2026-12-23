@@ -4,9 +4,9 @@ Draft, not submitted. Nothing is on CurseForge yet: creating the project and upl
 
 Name: Wood Wide Web. Slug: `wood-wide-web`. Type: Mods. Loader: Fabric. Game version: 26.4. Java: 25. Client and server: both. Release type: Beta (first public version; the numbers marked *tune* in the design wait on a playtest). Licence: MIT. Required dependency: Fabric API 0.169.3 or newer. Source: <https://github.com/gr8monk3ys/minecraft-mods/tree/main/wood-wide-web>. Issues: <https://github.com/gr8monk3ys/minecraft-mods/issues>. Categories: Farming, and World Generation (or Miscellaneous) (check the names on the form).
 
-File: `wood-wide-web-0.1.0+26.4.jar`, built by CI on `main` at 10432a5 (Actions run 49163136656, artifact `jars-wood-wide-web`). Build it again from a `v0.1.0` tag before uploading, and note its sha256 here. Changelog: the 0.1.0 entry in [CHANGELOG.md](../CHANGELOG.md).
+File: `wood-wide-web-0.1.0+26.4.jar`. The "Publish to CurseForge" workflow builds it from `main` (84e1ccc or later, which has the Dec 22 fixes), runs the tests and uploads it. Changelog: the 0.1.0 entry in [CHANGELOG.md](../CHANGELOG.md).
 
-Avatar: [store/avatar.png](store/avatar.png) (416x416, drawn by `tools/gen_icons.py`). Gallery, from `./gradlew runClientGameTest` (CI copies on the `ci-output` branch under `runs/49163136656/wood-wide-web/screenshots/`): `0000_threads`.
+Avatar: [store/avatar.png](store/avatar.png) (416x416, drawn by `tools/gen_icons.py`). Gallery, from `./gradlew runClientGameTest` (CI copies on the `ci-output` branch under `runs/51166581055/wood-wide-web/screenshots/`): `0000_threads`.
 
 ## Summary
 
@@ -18,7 +18,7 @@ Real forests share food through fungus at their roots. In Wood Wide Web, a brown
 
 ### Links
 
-- A tree is at least 3 logs with leaves touching them. A tree with a mushroom on the ground beside its bottom log is networked.
+- A tree is at least 3 logs with leaves touching them, standing on any natural soil, podzol, moss and mud included. A tree with a mushroom on the ground beside its bottom log is networked.
 - Networked trees within 12 blocks of each other link, and the links chain on through the forest (up to 32 trees).
 - A sapling within 12 blocks of a networked tree is linked.
 
