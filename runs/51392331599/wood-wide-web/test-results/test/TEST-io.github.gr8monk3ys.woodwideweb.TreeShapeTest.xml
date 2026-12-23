@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gr8monk3ys.woodwideweb.TreeShapeTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:18:25.205Z" hostname="runnervmdxvd2" time="0.055">
+  <properties/>
+  <testcase name="aTwoByTwoTrunkIsAMother()" classname="io.github.gr8monk3ys.woodwideweb.TreeShapeTest" time="0.008"/>
+  <testcase name="diagonalBranchesCountAndTheSearchIsCapped()" classname="io.github.gr8monk3ys.woodwideweb.TreeShapeTest" time="0.03"/>
+  <testcase name="notALogIsNothing()" classname="io.github.gr8monk3ys.woodwideweb.TreeShapeTest" time="0.002"/>
+  <testcase name="twentyLogsMakeAMotherAndNineteenDoNot()" classname="io.github.gr8monk3ys.woodwideweb.TreeShapeTest" time="0.001"/>
+  <testcase name="aSmallOakIsATreeButNotAMother()" classname="io.github.gr8monk3ys.woodwideweb.TreeShapeTest" time="0.001"/>
+  <testcase name="aPillarWithoutLeavesIsNotATree()" classname="io.github.gr8monk3ys.woodwideweb.TreeShapeTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
