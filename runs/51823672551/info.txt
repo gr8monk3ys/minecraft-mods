@@ -1,0 +1,3 @@
+commit=c28610992cb081cdbca804d485b14282ab3af2cc
+ref=claude/curseforge-ids
+run=51823672551
