@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gr8monk3ys.sunfast.FacingWeightsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-25T17:49:30.171Z" hostname="ip-10-0-138-183" time="0.067">
+  <properties/>
+  <testcase name="aFaceAlwaysGetsTheSameRollAndNeighboursDiffer()" classname="io.github.gr8monk3ys.sunfast.FacingWeightsTest" time="0.035"/>
+  <testcase name="everyChanceIsAProbability()" classname="io.github.gr8monk3ys.sunfast.FacingWeightsTest" time="0.0"/>
+  <testcase name="northIsAlwaysKeptAndSouthAThirdOfTheTime()" classname="io.github.gr8monk3ys.sunfast.FacingWeightsTest" time="0.001"/>
+  <testcase name="trunkMossIsStricterThanLichenAndVines()" classname="io.github.gr8monk3ys.sunfast.FacingWeightsTest" time="0.0"/>
+  <testcase name="northBeatsSouthAtLeastTwoToOne()" classname="io.github.gr8monk3ys.sunfast.FacingWeightsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

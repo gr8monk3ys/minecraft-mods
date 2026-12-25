@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gr8monk3ys.speakingtubes.network.TubeSearchTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-25T17:49:27.466Z" hostname="runnervmdxvd2" time="0.087">
+  <properties/>
+  <testcase name="aLoneTubeReachesNothing()" classname="io.github.gr8monk3ys.speakingtubes.network.TubeSearchTest" time="0.019"/>
+  <testcase name="eachAgeHasItsRange()" classname="io.github.gr8monk3ys.speakingtubes.network.TubeSearchTest" time="0.009"/>
+  <testcase name="theSizeCapStopsTheSearch()" classname="io.github.gr8monk3ys.speakingtubes.network.TubeSearchTest" time="0.004"/>
+  <testcase name="theOldestTubeSetsThePathsAge()" classname="io.github.gr8monk3ys.speakingtubes.network.TubeSearchTest" time="0.002"/>
+  <testcase name="aBranchReachesEveryMouth()" classname="io.github.gr8monk3ys.speakingtubes.network.TubeSearchTest" time="0.004"/>
+  <testcase name="filtersFollowAge()" classname="io.github.gr8monk3ys.speakingtubes.network.TubeSearchTest" time="0.002"/>
+  <testcase name="aLoopDoesNotRunForever()" classname="io.github.gr8monk3ys.speakingtubes.network.TubeSearchTest" time="0.001"/>
+  <testcase name="aLongerYoungerDetourWinsOverAShortOldPath()" classname="io.github.gr8monk3ys.speakingtubes.network.TubeSearchTest" time="0.004"/>
+  <testcase name="freshCopperCarriesSixtyFourTubesAndNotSixtyFive()" classname="io.github.gr8monk3ys.speakingtubes.network.TubeSearchTest" time="0.002"/>
+  <testcase name="anOldMouthCantSendWhatItCantCarry()" classname="io.github.gr8monk3ys.speakingtubes.network.TubeSearchTest" time="0.0"/>
+  <testcase name="anOldTubeBlocksWhatItCantCarry()" classname="io.github.gr8monk3ys.speakingtubes.network.TubeSearchTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
