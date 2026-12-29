@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "io.github.gr8monk3ys.weatherwise.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"SkyRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

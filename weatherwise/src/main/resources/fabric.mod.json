@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "weatherwise",
+	"version": "${version}",
+	"name": "Weatherwise",
+	"description": "Read the weather the old way. A red sunset means a clear day, a red dawn or a ring round the moon means rain, and before it starts the bees go home and the frogs speak up.",
+	"authors": [
+		"gr8monk3ys"
+	],
+	"contact": {
+		"sources": "https://github.com/gr8monk3ys/minecraft-mods/tree/main/weatherwise",
+		"issues": "https://github.com/gr8monk3ys/minecraft-mods/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/weatherwise/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.gr8monk3ys.weatherwise.Weatherwise"
+		],
+		"client": [
+			"io.github.gr8monk3ys.weatherwise.client.WeatherwiseClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": ">=0.169.3"
+	},
+	"mixins": [
+		"weatherwise.mixins.json",
+		{
+			"config": "weatherwise.client.mixins.json",
+			"environment": "client"
+		}
+	]
+}

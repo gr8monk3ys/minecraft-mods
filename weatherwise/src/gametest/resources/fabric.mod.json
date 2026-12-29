@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "weatherwise-test",
+	"version": "1.0.0",
+	"name": "Weatherwise tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"io.github.gr8monk3ys.weatherwise.test.SmokeGameTests",
+			"io.github.gr8monk3ys.weatherwise.test.SignGameTests"
+		],
+		"fabric-client-gametest": [
+			"io.github.gr8monk3ys.weatherwise.test.VisualClientGameTest"
+		]
+	},
+	"depends": {
+		"weatherwise": "*"
+	}
+}

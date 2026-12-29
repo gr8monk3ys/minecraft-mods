@@ -8,6 +8,7 @@ One repo for all of gr8monk3ys's Fabric mods. Each mod lives in its own folder a
 - `fresh-pour/`: footprints and paw prints left for good in wet concrete, Minecraft 26.4.
 - `sunfast/`: wool and carpet that fade in the sun, and moss that grows north, Minecraft 26.4.
 - `wood-wide-web/`: trees linked by mushrooms at their roots share growth, Minecraft 26.4.
+- `weatherwise/`: red skies, a ring round the moon, bees and frogs tell what weather is coming, Minecraft 26.4.
 - `earworms/`: villagers learn, hum and spread tunes played on note blocks, Minecraft 26.4.
 
 Work inside one mod's folder at a time and read its `AGENTS.md` first, where it has one. Run Gradle from that folder, never from the repo root. `make check` at the root runs the repo-wide checks and then every mod's `make check`.
