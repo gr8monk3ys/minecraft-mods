@@ -15,6 +15,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - mod: in-unison
+            display: headless
+            compat: lithium=lithium c2me=c2me-fabric jade=jade
           # Minecraft 26.2 opens a GLFW window, so its client tests need a virtual X screen.
           - mod: patina-and-chime
             display: xvfb

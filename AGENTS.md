@@ -2,6 +2,7 @@
 
 One repo for all of gr8monk3ys's Fabric mods. Each mod lives in its own folder as a separate Gradle build, with design specs in `docs/specs/`, changelog and version:
 
+- `in-unison/`: firefly bushes fall into step and flash as one, Minecraft 26.4.
 - `patina-and-chime/`: copper and amethyst, Minecraft 26.2.
 - `living-root-bridges/`: mangrove roots grow along bamboo into a bridge that mends itself, Minecraft 26.4.
 - `seasoned/`: campfires and smokers that improve with use, Minecraft 26.4.

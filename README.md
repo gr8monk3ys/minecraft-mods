@@ -4,6 +4,7 @@ Vanilla+ Fabric mods by gr8monk3ys. Each mod is its own Gradle build in its own 
 
 | Mod | Minecraft | Status |
 |---|---|---|
+| [In Unison](in-unison/README.md) | 26.4 | In development |
 | [Patina & Chime](patina-and-chime/README.md) | 26.2 | 0.2.1 on GitHub releases; CurseForge and Modrinth submissions in review |
 | [Living Root Bridges](living-root-bridges/README.md) | 26.4 | In development |
 | [Seasoned](seasoned/README.md) | 26.4 | In development |
