@@ -16,6 +16,7 @@ Vanilla+ Fabric mods by gr8monk3ys. Each mod is its own Gradle build in its own 
 | [Wood Wide Web](wood-wide-web/README.md) | 26.4 | In development |
 | [Weatherwise](weatherwise/README.md) | 26.4 | In development |
 | [Earworms](earworms/README.md) | 26.4 | In development |
+| [Hitchhikers](hitchhikers/README.md) | 26.4 | In development |
 
 ## Building
 

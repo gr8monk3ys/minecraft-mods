@@ -14,6 +14,7 @@ One repo for all of gr8monk3ys's Fabric mods. Each mod lives in its own folder a
 - `wood-wide-web/`: trees linked by mushrooms at their roots share growth, Minecraft 26.4.
 - `weatherwise/`: red skies, a ring round the moon, bees and frogs tell what weather is coming, Minecraft 26.4.
 - `earworms/`: villagers learn, hum and spread tunes played on note blocks, Minecraft 26.4.
+- `hitchhikers/`: seeds cling to animals' coats and come up along their paths, Minecraft 26.4.
 
 Work inside one mod's folder at a time and read its `AGENTS.md` first, where it has one. Run Gradle from that folder, never from the repo root. `make check` at the root runs the repo-wide checks and then every mod's `make check`.
 
