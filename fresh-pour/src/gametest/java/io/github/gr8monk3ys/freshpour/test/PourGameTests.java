@@ -123,7 +123,8 @@ public class PourGameTests {
 			pour(helper, new BlockPos(x, 0, 4), DyeColor.GRAY);
 		}
 
-		var chicken = helper.spawn(EntityTypes.CHICKEN, new BlockPos(2, 1, 4));
+		// Its own ideas about where to go are taken out, or it sometimes wandered off before it had crossed.
+		var chicken = helper.spawnWithNoFreeWill(EntityTypes.CHICKEN, new BlockPos(2, 1, 4));
 		helper.walkTo(chicken, new BlockPos(9, 1, 4), 1.0F);
 		helper.succeedWhen(() -> {
 			for (int x = 4; x <= 7; x++) {
