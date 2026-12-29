@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gr8monk3ys.freshpour.HeadingTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-29T10:07:38.959Z" hostname="runnervmdxvd2" time="0.821">
+  <properties/>
+  <testcase name="eachDirectionHasItsHeading()" classname="io.github.gr8monk3ys.freshpour.HeadingTest" time="0.201"/>
+  <testcase name="headingsTurnAndNoneStaysNone()" classname="io.github.gr8monk3ys.freshpour.HeadingTest" time="0.602"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

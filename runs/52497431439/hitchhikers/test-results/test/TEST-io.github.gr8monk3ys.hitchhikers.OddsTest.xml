@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gr8monk3ys.hitchhikers.OddsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-29T10:07:28.723Z" hostname="ip-10-0-129-38" time="0.03">
+  <properties/>
+  <testcase name="seedsStickSoonerThanTheyFall()" classname="io.github.gr8monk3ys.hitchhikers.OddsTest" time="0.014"/>
+  <testcase name="aFullFleeceCarriesMostAndBareSkinNothing()" classname="io.github.gr8monk3ys.hitchhikers.OddsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
