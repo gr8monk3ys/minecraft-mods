@@ -32,7 +32,7 @@ public class SignGameTests {
 	}
 
 	/** Rain really does come when the signs say, on the very tick, and the signs stop once it is here. */
-	@GameTest(structure = GARDEN, environment = "weatherwise-test:first", maxTicks = 400)
+	@GameTest(structure = GARDEN, environment = "weatherwise-test:first", maxTicks = 600)
 	public void theRainComesWhenTheSignsSay(GameTestHelper helper) {
 		helper.setTime(6000);
 		ServerLevel level = helper.getLevel();
@@ -42,12 +42,13 @@ public class SignGameTests {
 		helper.assertValueEqual(outlook(helper), Outlook.RAIN_COMING, "outlook half a day ahead");
 		weather(helper, "clear 30000");
 		helper.assertValueEqual(outlook(helper), Outlook.FAIR, "outlook a day and more ahead");
-		// The game works out what bees should do once a tick, so each look waits for the next.
-		helper.runAfterDelay(3, () -> {
+		// Rain left over from another test takes five seconds to fade, and bees mind it until it has. After that, the game
+		// works out what bees should do once a tick, so the second look waits for the next.
+		helper.runAfterDelay(130, () -> {
 			helper.assertFalse(beesStayIn(helper), "bees should be out on a fair noon");
 			weather(helper, "clear 200");
 		});
-		helper.runAfterDelay(6, () -> {
+		helper.runAfterDelay(133, () -> {
 			helper.assertTrue(beesStayIn(helper), "bees should feel rain ten seconds off");
 			int due = Signs.ticksToRain(level);
 			helper.runAfterDelay(due - 2, () -> helper.assertFalse(level.getWeatherData().isRaining(), "rain came early"));
