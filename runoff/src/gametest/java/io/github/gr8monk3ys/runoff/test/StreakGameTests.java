@@ -79,7 +79,8 @@ public class StreakGameTests {
 	@GameTest(structure = FACADE)
 	public void rainDrawsGreenDownFromOldCopperBlockByBlock(GameTestHelper helper) {
 		pillar(helper, block("minecraft:oxidized_copper"));
-		for (int i = 1; i <= 4; i++) {
+		// Two falls always find room, since no streak is shorter than two blocks. A third could pick a side that is full.
+		for (int i = 1; i <= Reach.SHORTEST; i++) {
 			pourOn(helper, TOP, 1, Biome.Precipitation.RAIN);
 			helper.assertValueEqual(total(helper, Kind.COPPER), i, "blocks of streak after " + i + " falls of rain");
 		}
