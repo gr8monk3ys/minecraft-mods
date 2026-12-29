@@ -10,3 +10,4 @@ One row per mod. Each check is run from the repo root and boots a headless GameT
 | Sunfast: wool and carpet fade in the sun and can be waxed | `make -C sunfast check` | `All 23 required tests passed` |
 | Wood Wide Web: trees linked by mushrooms share growth | `make -C wood-wide-web check` | `All 12 required tests passed` |
 | Earworms: villagers learn and hum note block tunes | `make -C earworms check` | `All 11 required tests passed` |
+| Hitchhikers: animals carry seeds in their coats | `make -C hitchhikers check` | `All 10 required tests passed` |

@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "hitchhikers",
+	"version": "${version}",
+	"name": "Hitchhikers",
+	"description": "Animals that walk through flowers and tall grass pick up seeds in their coats and drop them along the way, so the paths they take fill with flowers.",
+	"authors": [
+		"gr8monk3ys"
+	],
+	"contact": {
+		"sources": "https://github.com/gr8monk3ys/minecraft-mods/tree/main/hitchhikers",
+		"issues": "https://github.com/gr8monk3ys/minecraft-mods/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/hitchhikers/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.gr8monk3ys.hitchhikers.Hitchhikers"
+		],
+		"client": [
+			"io.github.gr8monk3ys.hitchhikers.client.HitchhikersClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": ">=0.169.3"
+	}
+}

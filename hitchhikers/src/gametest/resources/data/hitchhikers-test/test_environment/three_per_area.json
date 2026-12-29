@@ -1,0 +1,6 @@
+{
+	"type": "minecraft:game_rules",
+	"rules": {
+		"hitchhikers:plants_per_area": 3
+	}
+}
