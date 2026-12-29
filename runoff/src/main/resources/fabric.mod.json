@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "runoff",
+	"version": "${version}",
+	"name": "Runoff",
+	"description": "Rain running off old copper and iron stains the wall below it, green under copper and orange under iron. Waxed copper stays clean, and a brush takes a streak off.",
+	"authors": [
+		"gr8monk3ys"
+	],
+	"contact": {
+		"sources": "https://github.com/gr8monk3ys/minecraft-mods/tree/main/runoff",
+		"issues": "https://github.com/gr8monk3ys/minecraft-mods/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/runoff/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.gr8monk3ys.runoff.Runoff"
+		],
+		"client": [
+			"io.github.gr8monk3ys.runoff.client.RunoffClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": ">=0.169.3"
+	},
+	"mixins": [
+		"runoff.mixins.json"
+	]
+}

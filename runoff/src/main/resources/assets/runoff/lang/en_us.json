@@ -1,0 +1,6 @@
+{
+	"block.runoff.copper_streaks": "Copper Streaks",
+	"block.runoff.rust_streaks": "Rust Streaks",
+	"gamerule.runoff.copper_streaks": "Rain streaks walls green below old copper",
+	"gamerule.runoff.rust_streaks": "Rain streaks walls orange below iron"
+}

@@ -12,6 +12,7 @@ One row per mod. Each check is run from the repo root and boots a headless GameT
 | Speaking Tubes: copper tubes carry vibrations and sound | `make -C speaking-tubes check` | `All 24 required tests passed` |
 | Fresh Pour: wet concrete keeps the prints of whoever crosses it | `make -C fresh-pour check` | `All 12 required tests passed` |
 | Sunfast: wool and carpet fade in the sun and can be waxed | `make -C sunfast check` | `All 23 required tests passed` |
+| Runoff: rain streaks the walls under copper and iron | `make -C runoff check` | `All 11 required tests passed` |
 | Wood Wide Web: trees linked by mushrooms share growth | `make -C wood-wide-web check` | `All 12 required tests passed` |
 | Weatherwise: the sky, bees and frogs tell of coming rain | `make -C weatherwise check` | `All 5 required tests passed` |
 | Earworms: villagers learn and hum note block tunes | `make -C earworms check` | `All 11 required tests passed` |
