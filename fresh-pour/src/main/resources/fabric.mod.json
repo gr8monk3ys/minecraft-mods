@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "freshpour",
+	"version": "${version}",
+	"name": "Fresh Pour",
+	"description": "Concrete stays wet for a minute after it sets. Whoever crosses it, cat, cow, chicken or you, leaves prints in it for good.",
+	"authors": [
+		"gr8monk3ys"
+	],
+	"contact": {
+		"sources": "https://github.com/gr8monk3ys/minecraft-mods/tree/main/fresh-pour",
+		"issues": "https://github.com/gr8monk3ys/minecraft-mods/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/freshpour/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.gr8monk3ys.freshpour.FreshPour"
+		],
+		"client": [
+			"io.github.gr8monk3ys.freshpour.client.FreshPourClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": ">=0.169.3"
+	},
+	"mixins": [
+		"freshpour.mixins.json"
+	]
+}

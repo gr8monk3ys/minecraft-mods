@@ -1,6 +1,7 @@
 .PHONY: check repo-check
 
-MODS = patina-and-chime seasoned speaking-tubes sunfast wood-wide-web earworms
+# Every folder that is a Gradle build is a mod.
+MODS = $(patsubst %/gradlew,%,$(sort $(wildcard */gradlew)))
 
 # The checks that cover the whole repo, then each mod's own `make check`.
 check: repo-check

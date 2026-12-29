@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "freshpour-test",
+	"version": "1.0.0",
+	"name": "Fresh Pour tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"io.github.gr8monk3ys.freshpour.test.SmokeGameTests",
+			"io.github.gr8monk3ys.freshpour.test.PourGameTests"
+		],
+		"fabric-client-gametest": [
+			"io.github.gr8monk3ys.freshpour.test.VisualClientGameTest"
+		]
+	},
+	"depends": {
+		"freshpour": "*"
+	}
+}
