@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "rootbridges",
+	"version": "${version}",
+	"name": "Living Root Bridges",
+	"description": "Lay bamboo out from a mangrove's roots and the roots creep along it. In a few days they knit into a living bridge that mends itself for as long as its tree stands.",
+	"authors": [
+		"gr8monk3ys"
+	],
+	"contact": {
+		"sources": "https://github.com/gr8monk3ys/minecraft-mods/tree/main/living-root-bridges",
+		"issues": "https://github.com/gr8monk3ys/minecraft-mods/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/rootbridges/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.gr8monk3ys.rootbridges.RootBridges"
+		],
+		"client": [
+			"io.github.gr8monk3ys.rootbridges.client.RootBridgesClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": ">=0.169.3"
+	},
+	"mixins": [
+		"rootbridges.mixins.json"
+	]
+}

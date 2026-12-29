@@ -1,0 +1,6 @@
+{
+	"type": "minecraft:game_rules",
+	"rules": {
+		"rootbridges:growth_speed": 0
+	}
+}

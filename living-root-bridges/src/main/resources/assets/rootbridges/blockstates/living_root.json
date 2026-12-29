@@ -1,0 +1,34 @@
+{
+	"variants": {
+		"age=0,axis=z": {
+			"model": "rootbridges:block/living_root_thin"
+		},
+		"age=0,axis=x": {
+			"model": "rootbridges:block/living_root_thin",
+			"y": 90
+		},
+		"age=0,axis=y": {
+			"model": "rootbridges:block/living_root_thin_post"
+		},
+		"age=1,axis=z": {
+			"model": "rootbridges:block/living_root_knitted"
+		},
+		"age=1,axis=x": {
+			"model": "rootbridges:block/living_root_knitted",
+			"y": 90
+		},
+		"age=1,axis=y": {
+			"model": "rootbridges:block/living_root_knitted_post"
+		},
+		"age=2,axis=z": {
+			"model": "rootbridges:block/living_root_thick"
+		},
+		"age=2,axis=x": {
+			"model": "rootbridges:block/living_root_thick",
+			"y": 90
+		},
+		"age=2,axis=y": {
+			"model": "rootbridges:block/living_root_thick_post"
+		}
+	}
+}
