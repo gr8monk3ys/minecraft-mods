@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gr8monk3ys.stalacpipe.BeatTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-29T07:40:29.814Z" hostname="runnervmdxvd2" time="0.062">
+  <properties/>
+  <testcase name="everyStoneDripsOnceAnInterval()" classname="io.github.gr8monk3ys.stalacpipe.BeatTest" time="0.042"/>
+  <testcase name="neighboursAndRoundsFallAtDifferentMoments()" classname="io.github.gr8monk3ys.stalacpipe.BeatTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
