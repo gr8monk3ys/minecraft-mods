@@ -4,6 +4,7 @@ One row per mod. Each check is run from the repo root and boots a headless GameT
 
 | Feature | Check | Expect |
 |---|---|---|
+| In Unison: firefly bushes learn to flash together | `make -C in-unison check` | `All 9 required tests passed` |
 | Patina & Chime: copper hoppers age, wax and scrape | `make -C patina-and-chime check` | `All 171 required tests passed`, `BUILD SUCCESSFUL` |
 | Seasoned: campfires and smokers learn what they cook | `make -C seasoned check` | `All 15 required tests passed` |
 | Speaking Tubes: copper tubes carry vibrations and sound | `make -C speaking-tubes check` | `All 24 required tests passed` |

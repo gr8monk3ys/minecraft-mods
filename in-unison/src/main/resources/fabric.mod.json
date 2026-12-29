@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "inunison",
+	"version": "${version}",
+	"name": "In Unison",
+	"description": "Firefly bushes near each other fall into step over a few nights, until the whole bank flashes as one. A bush that has settled gives a redstone pulse with every flash.",
+	"authors": [
+		"gr8monk3ys"
+	],
+	"contact": {
+		"sources": "https://github.com/gr8monk3ys/minecraft-mods/tree/main/in-unison",
+		"issues": "https://github.com/gr8monk3ys/minecraft-mods/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/inunison/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.gr8monk3ys.inunison.InUnison"
+		],
+		"client": [
+			"io.github.gr8monk3ys.inunison.client.InUnisonClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": ">=0.169.3"
+	},
+	"mixins": [
+		"inunison.mixins.json"
+	]
+}
