@@ -13,7 +13,8 @@ through hollow betel nut trunks. A bridge takes years to carry anyone, and then 
    solid ground, an upright post and stripped bamboo are left alone. An upright block of bamboo guides roots only up or
    down from a living root, so posts and hangers work inside a bridge and nowhere else.
 2. **Creeping.** A guide next to a mangrove's roots, or to a living root that has knitted, along the guide's own
-   direction, turns into a thin living root: about 3.5 minutes a block (*tune*).
+   direction, turns into a thin living root about 3.5 minutes later (*tune*). It has to knit before it leads on, so a bridge
+   grows about 11 minutes a block from each end, and only one step of it is ever too thin for a person.
 3. **The tree feeds it.** Roots only creep, thicken and mend while they lead back to a mangrove log with leaves on it,
    followed root by root through at most 1,024 blocks. Cut the tree and the bridge stays, but it stops growing and mending.
 4. **Age.** Thin roots knit in about 8 minutes and thicken in about 11 more (*tune*).

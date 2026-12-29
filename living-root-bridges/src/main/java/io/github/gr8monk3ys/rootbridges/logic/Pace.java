@@ -2,7 +2,7 @@ package io.github.gr8monk3ys.rootbridges.logic;
 
 /** How often a random tick does something, at growth speed 100 (design spec rules 2, 4 and 6; all *tune*). */
 public final class Pace {
-	/** One bamboo block taken over: about 3.5 minutes each, once the roots have reached it. */
+	/** One bamboo block taken over: about 3.5 minutes, once the root beside it has knitted. */
 	public static final double CREEP = 0.33;
 	/** Thin to knitted: about 8 minutes. */
 	public static final double KNIT = 0.14;

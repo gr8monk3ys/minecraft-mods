@@ -22,6 +22,13 @@ class PaceAndFootingTest {
 		assertFalse(Footing.thinRootsHold(1.4, 0.9), "spider");
 	}
 
+	/** The store page tells players about eleven minutes a block: creeping over it, then knitting before the next. */
+	@Test
+	void aBlockOfBridgeTakesAboutElevenMinutes() {
+		double minutesBetweenRandomTicks = 4096.0 / 3 / 20 / 60;
+		assertEquals(11.5, minutesBetweenRandomTicks / Pace.CREEP + minutesBetweenRandomTicks / Pace.KNIT, 0.5);
+	}
+
 	@Test
 	void theGameRuleScalesEveryChance() {
 		assertEquals(Pace.CREEP, Pace.chance(Pace.CREEP, 100), 1e-9);

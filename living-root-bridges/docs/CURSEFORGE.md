@@ -20,7 +20,7 @@ In Meghalaya in India, people lead the roots of living trees across rivers. The 
 
 1. Find a mangrove with its roots showing, or plant one on your side of the gap.
 2. Lay blocks of bamboo on their side, end to end, from the roots across open air or water.
-3. Wait. The roots creep along the bamboo, one block about every three and a half minutes, then knit together and thicken.
+3. Wait. The roots take the bamboo one block at a time, about eleven minutes each: they creep over it, knit together, and only then reach for the next. Ten blocks take around two hours of play, or half that with a mangrove at each end. Bone meal hurries it along.
 
 ### What a living root does
 
