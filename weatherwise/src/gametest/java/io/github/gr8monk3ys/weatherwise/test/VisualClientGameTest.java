@@ -1,10 +1,12 @@
 package io.github.gr8monk3ys.weatherwise.test;
 
 import io.github.gr8monk3ys.weatherwise.client.SkySigns;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import javax.imageio.ImageIO;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection;
@@ -45,7 +47,8 @@ public class VisualClientGameTest implements FabricClientGameTest {
 			picture(context, server, "sunrise-plain", 23400, 60_000, "-90 -5");
 			picture(context, server, "sunrise-red", 23400, 10_000, "-90 -5");
 			picture(context, server, "moon-plain", 15500, 60_000, "-90 -35");
-			picture(context, server, "moon-ring", 15500, 10_000, "-90 -35");
+			assertRing(picture(context, server, "moon-ring", 15500, 10_000, "-90 -35"));
+			assertRing(picture(context, server, "moon-ring-overhead", 18000, 10_000, "90 -80"));
 			context.runOnClient(client -> {
 				if (SkySigns.ring() < 0.5F) {
 					throw new AssertionError("the ring round the moon is only at " + SkySigns.ring());
@@ -55,12 +58,40 @@ public class VisualClientGameTest implements FabricClientGameTest {
 	}
 
 	/** One look at the sky with the rain {@code clearFor} ticks away, once the signs have had time to show. */
-	private static void picture(ClientGameTestContext context, TestServerContext server, String name, int time, int clearFor, String look) {
+	private static Path picture(ClientGameTestContext context, TestServerContext server, String name, int time, int clearFor, String look) {
 		server.runCommand("time set " + time);
 		server.runCommand("weather clear " + clearFor);
 		server.runCommand("tp @a 0 %d 0 %s".formatted(Y + 3, look));
 		context.waitTicks(220);
-		context.takeScreenshot(name);
+		return context.takeScreenshot(name);
+	}
+
+	/** Looks at the picture itself: beside the moon there is a dark gap and then a pale band. */
+	private static void assertRing(Path picture) {
+		try {
+			BufferedImage image = ImageIO.read(picture.toFile());
+			double gap = brightness(image, 740, 760);
+			double band = brightness(image, 785, 815);
+			if (band - gap < 15.0) {
+				throw new AssertionError("no ring round the moon in " + picture + ": brightness " + band + " in the ring and " + gap + " inside it");
+			}
+		} catch (IOException e) {
+			throw new AssertionError(e);
+		}
+	}
+
+	private static double brightness(BufferedImage image, int fromX, int toX) {
+		double sum = 0.0;
+		int pixels = 0;
+		for (int x = fromX; x < toX; x++) {
+			for (int y = 265; y < 285; y++) {
+				int rgb = image.getRGB(x, y);
+				sum += ((rgb >> 16 & 255) + (rgb >> 8 & 255) + (rgb & 255)) / 3.0;
+				pixels++;
+			}
+		}
+
+		return sum / pixels;
 	}
 
 	private static void assertResourcesResolve(ClientGameTestContext context) {

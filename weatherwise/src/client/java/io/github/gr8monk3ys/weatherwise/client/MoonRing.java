@@ -12,6 +12,8 @@ import net.minecraft.util.Mth;
 /** The pale ring round the moon before rain (design spec rule 3): two soft bands of light, drawn as a flat wheel. */
 final class MoonRing {
 	private static final int SPOKES = 64;
+	/** Vanilla's fog begins at nine tenths of the view. The ring's rim reaches a little past its middle, so this is less. */
+	private static final float SHORT_OF_THE_FOG = 0.8F;
 	/** The ring's inner edge, brightest line and outer edge, as a share of its distance. The moon itself reaches about 0.1. */
 	private static final float INNER = 0.27F;
 	private static final float BRIGHT = 0.31F;
@@ -28,8 +30,9 @@ final class MoonRing {
 			return;
 		}
 
-		// Behind everything the player can see, and in front of nothing but the sky.
-		float far = Minecraft.getInstance().options.getEffectiveRenderDistance() * 16.0F;
+		// Behind nearly everything the player can see, but short of the fog at the edge of the view, which hid a ring
+		// that was straight overhead or right on the horizon.
+		float far = Minecraft.getInstance().options.getEffectiveRenderDistance() * 16.0F * SHORT_OF_THE_FOG;
 		int bright = ARGB.color(Math.round(255 * STRONGEST * strength), LIGHT);
 		int none = ARGB.color(0, LIGHT);
 		PoseStack poses = context.poseStack();
