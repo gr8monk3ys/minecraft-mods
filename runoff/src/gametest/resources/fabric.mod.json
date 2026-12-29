@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "runoff-test",
+	"version": "1.0.0",
+	"name": "Runoff tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"io.github.gr8monk3ys.runoff.test.SmokeGameTests",
+			"io.github.gr8monk3ys.runoff.test.StreakGameTests"
+		],
+		"fabric-client-gametest": [
+			"io.github.gr8monk3ys.runoff.test.VisualClientGameTest"
+		]
+	},
+	"depends": {
+		"runoff": "*"
+	}
+}

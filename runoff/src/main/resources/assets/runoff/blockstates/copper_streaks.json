@@ -1,0 +1,74 @@
+{
+	"multipart": [
+		{
+			"when": {
+				"north": "run"
+			},
+			"apply": {
+				"model": "runoff:block/copper_streak_run"
+			}
+		},
+		{
+			"when": {
+				"east": "run"
+			},
+			"apply": {
+				"model": "runoff:block/copper_streak_run",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"south": "run"
+			},
+			"apply": {
+				"model": "runoff:block/copper_streak_run",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"west": "run"
+			},
+			"apply": {
+				"model": "runoff:block/copper_streak_run",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"north": "tip"
+			},
+			"apply": {
+				"model": "runoff:block/copper_streak_tip"
+			}
+		},
+		{
+			"when": {
+				"east": "tip"
+			},
+			"apply": {
+				"model": "runoff:block/copper_streak_tip",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"south": "tip"
+			},
+			"apply": {
+				"model": "runoff:block/copper_streak_tip",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"west": "tip"
+			},
+			"apply": {
+				"model": "runoff:block/copper_streak_tip",
+				"y": 270
+			}
+		}
+	]
+}
