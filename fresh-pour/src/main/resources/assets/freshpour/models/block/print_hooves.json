@@ -1,0 +1,33 @@
+{
+	"ambientocclusion": false,
+	"textures": {
+		"print": "freshpour:block/print_hooves",
+		"particle": "freshpour:block/print_hooves"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0.2,
+				0
+			],
+			"to": [
+				16,
+				0.2,
+				16
+			],
+			"shade": false,
+			"faces": {
+				"up": {
+					"texture": "#print",
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					]
+				}
+			}
+		}
+	]
+}

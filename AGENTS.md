@@ -5,6 +5,7 @@ One repo for all of gr8monk3ys's Fabric mods. Each mod lives in its own folder a
 - `patina-and-chime/`: copper and amethyst, Minecraft 26.2.
 - `seasoned/`: campfires and smokers that improve with use, Minecraft 26.4.
 - `speaking-tubes/`: copper tubes that carry vibrations and sound, Minecraft 26.4.
+- `fresh-pour/`: footprints and paw prints left for good in wet concrete, Minecraft 26.4.
 - `sunfast/`: wool and carpet that fade in the sun, and moss that grows north, Minecraft 26.4.
 - `wood-wide-web/`: trees linked by mushrooms at their roots share growth, Minecraft 26.4.
 - `earworms/`: villagers learn, hum and spread tunes played on note blocks, Minecraft 26.4.

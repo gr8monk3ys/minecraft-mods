@@ -1,0 +1,179 @@
+{
+	"multipart": [
+		{
+			"when": {
+				"boots": "north"
+			},
+			"apply": {
+				"model": "freshpour:block/print_boots"
+			}
+		},
+		{
+			"when": {
+				"boots": "east"
+			},
+			"apply": {
+				"model": "freshpour:block/print_boots",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"boots": "south"
+			},
+			"apply": {
+				"model": "freshpour:block/print_boots",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"boots": "west"
+			},
+			"apply": {
+				"model": "freshpour:block/print_boots",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"paws": "north"
+			},
+			"apply": {
+				"model": "freshpour:block/print_paws"
+			}
+		},
+		{
+			"when": {
+				"paws": "east"
+			},
+			"apply": {
+				"model": "freshpour:block/print_paws",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"paws": "south"
+			},
+			"apply": {
+				"model": "freshpour:block/print_paws",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"paws": "west"
+			},
+			"apply": {
+				"model": "freshpour:block/print_paws",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"hooves": "north"
+			},
+			"apply": {
+				"model": "freshpour:block/print_hooves"
+			}
+		},
+		{
+			"when": {
+				"hooves": "east"
+			},
+			"apply": {
+				"model": "freshpour:block/print_hooves",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"hooves": "south"
+			},
+			"apply": {
+				"model": "freshpour:block/print_hooves",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"hooves": "west"
+			},
+			"apply": {
+				"model": "freshpour:block/print_hooves",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"claws": "north"
+			},
+			"apply": {
+				"model": "freshpour:block/print_claws"
+			}
+		},
+		{
+			"when": {
+				"claws": "east"
+			},
+			"apply": {
+				"model": "freshpour:block/print_claws",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"claws": "south"
+			},
+			"apply": {
+				"model": "freshpour:block/print_claws",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"claws": "west"
+			},
+			"apply": {
+				"model": "freshpour:block/print_claws",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"hand": "north"
+			},
+			"apply": {
+				"model": "freshpour:block/print_hand"
+			}
+		},
+		{
+			"when": {
+				"hand": "east"
+			},
+			"apply": {
+				"model": "freshpour:block/print_hand",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"hand": "south"
+			},
+			"apply": {
+				"model": "freshpour:block/print_hand",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"hand": "west"
+			},
+			"apply": {
+				"model": "freshpour:block/print_hand",
+				"y": 270
+			}
+		}
+	]
+}

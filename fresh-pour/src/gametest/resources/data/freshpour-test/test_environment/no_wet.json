@@ -1,0 +1,6 @@
+{
+	"type": "minecraft:game_rules",
+	"rules": {
+		"freshpour:wet_seconds": 0
+	}
+}

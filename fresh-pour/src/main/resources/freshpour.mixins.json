@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "io.github.gr8monk3ys.freshpour.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"BlockMixin",
+		"ConcretePowderBlockMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
