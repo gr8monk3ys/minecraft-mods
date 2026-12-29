@@ -20,6 +20,9 @@ jobs:
             display: xvfb
           # From 26.4 the client renders through SDL and runs its client tests without one, as Fabric API's own CI
           # does, on Mesa's software Vulkan driver.
+          - mod: living-root-bridges
+            display: headless
+            compat: lithium=lithium sodium=sodium jade=jade
           - mod: seasoned
             display: headless
             # Popular mods to run the game and client tests alongside, as name=modrinth-slug.

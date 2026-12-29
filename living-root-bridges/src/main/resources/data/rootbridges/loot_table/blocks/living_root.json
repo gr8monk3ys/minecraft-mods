@@ -1,0 +1,35 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:match_block",
+				"blocks": "rootbridges:living_root",
+				"state": {
+					"age": "2"
+				}
+			},
+			"entries": [
+				{
+					"type": "minecraft:alternatives",
+					"children": [
+						{
+							"type": "minecraft:item",
+							"name": "rootbridges:living_root",
+							"condition": "minecraft:tool/can_silk_touch"
+						},
+						{
+							"type": "minecraft:item",
+							"name": "minecraft:mangrove_roots",
+							"condition": {
+								"type": "minecraft:survives_explosion"
+							}
+						}
+					]
+				}
+			]
+		}
+	],
+	"random_sequence": "rootbridges:blocks/living_root"
+}

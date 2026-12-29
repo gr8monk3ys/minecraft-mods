@@ -1,0 +1,83 @@
+{
+	"parent": "minecraft:block/block",
+	"ambientocclusion": false,
+	"textures": {
+		"particle": "rootbridges:block/living_root_thick",
+		"mat": "rootbridges:block/living_root_thin",
+		"side": "rootbridges:block/living_root_thin_side",
+		"end": "rootbridges:block/living_root_thin_end",
+		"hang": "rootbridges:block/living_root_hanging"
+	},
+	"elements": [
+		{
+			"from": [
+				6,
+				0,
+				6
+			],
+			"to": [
+				10,
+				16,
+				10
+			],
+			"faces": {
+				"north": {
+					"texture": "#mat",
+					"uv": [
+						6,
+						0,
+						10,
+						16
+					]
+				},
+				"south": {
+					"texture": "#mat",
+					"uv": [
+						6,
+						0,
+						10,
+						16
+					]
+				},
+				"east": {
+					"texture": "#mat",
+					"uv": [
+						6,
+						0,
+						10,
+						16
+					]
+				},
+				"west": {
+					"texture": "#mat",
+					"uv": [
+						6,
+						0,
+						10,
+						16
+					]
+				},
+				"up": {
+					"texture": "#end",
+					"uv": [
+						6,
+						6,
+						10,
+						10
+					],
+					"cullface": "up"
+				},
+				"down": {
+					"texture": "#end",
+					"uv": [
+						6,
+						6,
+						10,
+						10
+					],
+					"cullface": "down"
+				}
+			}
+		}
+	]
+}
