@@ -17,6 +17,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.MultifaceBlock;
@@ -324,6 +326,20 @@ public class NorthGameTests {
 		boolean placed = trunkMoss(helper).place(level, level.getChunkSource().getGenerator(), RandomSource.create(1L), helper.absolutePos(log.north()));
 		helper.assertTrue(placed, "the trunk moss feature placed nothing");
 		helper.assertBlockPresent(NorthMoss.TRUNK_MOSS, log.north());
+		helper.succeed();
+	}
+
+	private static int mossDropped(GameTestHelper helper, BlockState moss, ItemStack tool) {
+		return Block.getDrops(moss, helper.getLevel(), helper.absolutePos(CELL), null, null, tool).stream()
+			.filter(stack -> stack.is(NorthMoss.TRUNK_MOSS.asItem())).mapToInt(ItemStack::getCount).sum();
+	}
+
+	@GameTest
+	public void onlyShearsTakeTrunkMossOneForEachFace(GameTestHelper helper) {
+		BlockState moss = NorthMoss.TRUNK_MOSS.defaultBlockState()
+			.setValue(MultifaceBlock.getFaceProperty(Direction.NORTH), true).setValue(MultifaceBlock.getFaceProperty(Direction.EAST), true);
+		helper.assertValueEqual(mossDropped(helper, moss, new ItemStack(Items.SHEARS)), 2, "moss from two faces with shears");
+		helper.assertValueEqual(mossDropped(helper, moss, ItemStack.EMPTY), 0, "moss taken by hand");
 		helper.succeed();
 	}
 }

@@ -8,5 +8,6 @@ check: repo-check
 
 repo-check:
 	python3 scripts/agent_ratchet.py
+	python3 scripts/check_loot_tables.py
 	@files=$$(git ls-files --cached --others --exclude-standard -- '*.ogg' '*.wav' '*.mp3'); \
 		test -z "$$files" || { echo "audio files must not ship: play a vanilla sound by id instead of adding $$files"; exit 1; }

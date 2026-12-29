@@ -66,30 +66,20 @@ def main():
     write_json(ASSETS / "blockstates/trunk_moss.json", {"multipart": parts})
     item_model = {"type": "minecraft:model", "model": f"{NS}:item/trunk_moss"}
     write_json(ASSETS / "items/trunk_moss.json", {"model": item_model})
-    # Like glow lichen: only shears take it, one item per face, fewer from explosions.
-    face_counts = [{
-        "function": "minecraft:set_count",
-        "add": True,
-        "count": 1.0,
-        "conditions": [{
-            "condition": "minecraft:block_state_property", "block": f"{NS}:trunk_moss", "properties": {face: "true"},
-        }],
-    } for face in FACES]
+    # Like glow lichen: only shears take it, one item per face.
     write_json(DATA / "loot_table/blocks/trunk_moss.json", {
         "type": "minecraft:block",
         "pools": [{
-            "bonus_rolls": 0.0,
-            "conditions": [{"condition": "minecraft:match_tool", "predicate": {"items": "minecraft:shears"}}],
-            "entries": [{
-                "type": "minecraft:item",
-                "name": f"{NS}:trunk_moss",
-                "functions": face_counts + [
-                    {"function": "minecraft:set_count", "add": True, "count": -1.0},
-                    {"function": "minecraft:explosion_decay"},
-                ],
-            }],
             "rolls": 1.0,
-        }],
+            "condition": {
+                "type": "minecraft:all_of",
+                "terms": [
+                    {"type": "minecraft:match_tool", "predicate": {"items": "minecraft:shears"}},
+                    {"type": "minecraft:match_block", "blocks": f"{NS}:trunk_moss", "state": {face: "true"}},
+                ],
+            },
+            "entries": [{"type": "minecraft:item", "name": f"{NS}:trunk_moss"}],
+        } for face in FACES],
         "random_sequence": f"{NS}:blocks/trunk_moss",
     })
     lang_path = ASSETS / "lang/en_us.json"
