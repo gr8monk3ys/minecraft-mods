@@ -6,23 +6,23 @@ Fabric Loom: 1.19.7
 > Task :processClientResources NO-SOURCE
 > Task :deleteGameTestRunDir
 > Task :generateLog4jConfig UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :compileJava UP-TO-DATE
 > Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
 > Task :processGametestResources UP-TO-DATE
 > Task :acceptGameTestEula
-> Task :compileJava UP-TO-DATE
-> Task :generateDLIConfig UP-TO-DATE
 > Task :configureLaunch
-> Task :classes UP-TO-DATE
 > Task :compileClientJava UP-TO-DATE
 > Task :clientClasses UP-TO-DATE
 > Task :compileGametestJava UP-TO-DATE
 > Task :gametestClasses UP-TO-DATE
 
 > Task :runGameTest
-[08:05:25] [main/WARN] (FabricLoader/Knot) Class path entries reference missing files: /home/runner/work/minecraft-mods/minecraft-mods/earworms/build/resources/client - the game may not load properly!
-[08:05:25] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 26.4 with Fabric Loader 0.20.1
-[08:05:25] [main/INFO] (FabricLoader/Mappings) Mappings not present!
-[08:05:25] [main/INFO] (FabricLoader) Loading 46 mods:
+[08:11:29] [main/WARN] (FabricLoader/Knot) Class path entries reference missing files: /home/runner/work/minecraft-mods/minecraft-mods/earworms/build/resources/client - the game may not load properly!
+[08:11:29] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 26.4 with Fabric Loader 0.20.1
+[08:11:29] [main/INFO] (FabricLoader/Mappings) Mappings not present!
+[08:11:29] [main/INFO] (FabricLoader) Loading 46 mods:
 	- earworms 0.1.0+26.4
 	- earworms-test 1.0.0
 	- fabric-advancement-api-v1 1.0.11+766e951b72
@@ -69,181 +69,116 @@ Fabric Loom: 1.19.7
 	- java 25
 	- minecraft 26.4
 	- mixinextras 0.5.5
-[08:05:25] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
-[08:05:25] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
-[08:05:30] [main/INFO] (Minecraft) Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
-[08:05:30] [main/INFO] (FabricGameTestRunner) Starting test server
-[08:05:32] [Worker-Main-2/INFO] (Minecraft) Loaded 1919 advancements
-[08:05:32] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 68 new biomes in 1.094 ms
-[08:05:32] [Server thread/INFO] (Minecraft) Selecting global world spawn...
-[08:05:32] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
-[08:05:32] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
-[08:05:32] [Server thread/INFO] (Minecraft) Time elapsed: 125 ms
-[08:05:32] [Server thread/INFO] (Minecraft) Started game test server
-[08:05:32] [Server thread/INFO] (Minecraft) 13 tests are now running at position 2342097, 4, 3463431!
-[08:05:34] [Server thread/INFO] (Minecraft) Running test environment 'earworms-test:alone_far' batch 0 (1 tests)...
-[08:05:34] [Server thread/INFO] (Minecraft) [             ]
-[08:05:34] [Server thread/INFO] (Minecraft) [             ]
-[08:05:34] [Server thread/INFO] (Minecraft) [             ]
-[08:05:34] [Server thread/INFO] (Minecraft) [             ]
-[08:05:34] [Server thread/INFO] (Minecraft) [             ]
-[08:05:34] [Server thread/INFO] (Minecraft) [             ]
-[08:05:34] [Server thread/INFO] (Minecraft) [             ]
-[08:05:34] [Server thread/INFO] (Minecraft) [             ]
-[08:05:34] [Server thread/INFO] (Minecraft) [             ]
-[08:05:34] [Server thread/INFO] (Minecraft) [             ]
-[08:05:34] [Server thread/INFO] (Minecraft) [_            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [_            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [_            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [_            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [_            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [_            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [_            ]
-[08:05:34] [Server thread/INFO] (Minecraft) Running test environment 'earworms-test:learning_off' batch 0 (1 tests)...
-[08:05:34] [Server thread/INFO] (Minecraft) [+            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+            ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+_           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+_           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+_           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+_           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+_           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [+_           ]
-[08:05:34] [Server thread/INFO] (Minecraft) Running test environment 'earworms-test:alone_learning' batch 0 (1 tests)...
-[08:05:34] [Server thread/INFO] (Minecraft) [++           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [++           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [++           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [++           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [++           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [++           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [++           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [++           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [++           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [++           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [++           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [++           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [++           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [++           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [++           ]
-[08:05:34] [Server thread/INFO] (Minecraft) [++           ]
-[08:05:34] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 4 at (0.0, 0.0, 0.0)
-[08:05:34] [Server thread/INFO] (Minecraft) System chat: test-mock-player joined the game
-[08:05:34] [Server thread/INFO] (Minecraft) [++_          ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++_          ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++_          ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++_          ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++_          ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++_          ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++_          ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++_          ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++_          ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++_          ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++_          ]
-[08:05:35] [Server thread/INFO] (Minecraft) Running test environment 'minecraft:default' batch 0 (8 tests)...
-[08:05:35] [Server thread/INFO] (Minecraft) [+++          ]
-[08:05:35] [Server thread/INFO] (Minecraft) [+++++_       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [+++++_       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [+++++_       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [+++++_       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++       ]
-[08:05:35] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 13 at (0.0, 0.0, 0.0)
-[08:05:35] [Server thread/INFO] (Minecraft) System chat: test-mock-player joined the game
-[08:05:35] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 14 at (0.0, 0.0, 0.0)
-[08:05:35] [Server thread/INFO] (Minecraft) System chat: test-mock-player joined the game
-[08:05:35] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 23 at (0.0, 0.0, 0.0)
-[08:05:35] [Server thread/INFO] (Minecraft) System chat: test-mock-player joined the game
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++__+++  ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++__+++  ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++__+++  ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++__+++  ]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++__+++  ]
-[08:05:35] [Server thread/INFO] (Minecraft) [+++++++_+++  ]
-[08:05:35] [Server thread/INFO] (Minecraft) [+++++++_+++  ]
-[08:05:35] [Server thread/INFO] (Minecraft) [+++++++_+++  ]
-[08:05:35] [Server thread/INFO] (Minecraft) Running test environment 'earworms-test:alone_two_plays' batch 0 (1 tests)...
-[08:05:35] [Server thread/INFO] (Minecraft) [+++++++++++  ]
-[08:05:35] [Server thread/INFO] (Minecraft) [+++++++++++  ]
-[08:05:35] [Server thread/INFO] (Minecraft) [+++++++++++  ]
-[08:05:35] [Server thread/INFO] (Minecraft) [+++++++++++  ]
-[08:05:35] [Server thread/INFO] (Minecraft) [+++++++++++_ ]
-[08:05:35] [Server thread/INFO] (Minecraft) [+++++++++++_ ]
-[08:05:35] [Server thread/INFO] (Minecraft) [+++++++++++_ ]
-[08:05:35] [Server thread/INFO] (Minecraft) [+++++++++++_ ]
-[08:05:35] [Server thread/INFO] (Minecraft) Running test environment 'earworms-test:alone_by_hand' batch 0 (1 tests)...
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++++++++ ]
-[08:05:35] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 29 at (0.0, 0.0, 0.0)
-[08:05:35] [Server thread/INFO] (Minecraft) System chat: test-mock-player joined the game
-[08:05:35] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 30 at (0.0, 0.0, 0.0)
-[08:05:35] [Server thread/INFO] (Minecraft) System chat: test-mock-player joined the game
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++++++++_]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++++++++_]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++++++++_]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++++++++_]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++++++++_]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++++++++_]
-[08:05:35] [Server thread/INFO] (Minecraft) [++++++++++++_]
-[08:05:35] [Server thread/INFO] (Minecraft) [+++++++++++++]
-[08:05:35] [Server thread/INFO] (Minecraft) ========= 13 GAME TESTS COMPLETE IN 2.965 s ======================
-[08:05:35] [Server thread/INFO] (Minecraft) All 13 required tests passed :)
-[08:05:35] [Server thread/INFO] (Minecraft) ====================================================
-[08:05:35] [Server thread/INFO] (Minecraft) Stopping server
-[08:05:35] [Server thread/INFO] (Minecraft) Saving players
-[08:05:35] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
-[08:05:35] [Server thread/INFO] (Minecraft) System chat: test-mock-player left the game
-[08:05:35] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
-[08:05:35] [Server thread/INFO] (Minecraft) System chat: test-mock-player left the game
-[08:05:35] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
-[08:05:35] [Server thread/INFO] (Minecraft) System chat: test-mock-player left the game
-[08:05:35] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
-[08:05:35] [Server thread/INFO] (Minecraft) System chat: test-mock-player left the game
-[08:05:35] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
-[08:05:35] [Server thread/INFO] (Minecraft) System chat: test-mock-player left the game
-[08:05:35] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
-[08:05:35] [Server thread/INFO] (Minecraft) System chat: test-mock-player left the game
-[08:05:35] [Server thread/INFO] (Minecraft) Saving worlds
-[08:05:36] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
-[08:05:36] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
-[08:05:36] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
-[08:05:36] [Server thread/INFO] (Minecraft) Game test server shutting down
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1798531524114.json
+[08:11:29] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[08:11:30] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[08:11:35] [main/INFO] (Minecraft) Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[08:11:35] [main/INFO] (FabricGameTestRunner) Starting test server
+[08:11:37] [Worker-Main-2/INFO] (Minecraft) Loaded 1919 advancements
+[08:11:37] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 68 new biomes in 1.689 ms
+[08:11:37] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[08:11:37] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[08:11:37] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[08:11:37] [Server thread/INFO] (Minecraft) Time elapsed: 190 ms
+[08:11:37] [Server thread/INFO] (Minecraft) Started game test server
+[08:11:37] [Server thread/INFO] (Minecraft) 13 tests are now running at position 3360127, 4, 6513823!
+[08:11:39] [Server thread/INFO] (Minecraft) Running test environment 'minecraft:default' batch 0 (8 tests)...
+[08:11:39] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 8 at (0.0, 0.0, 0.0)
+[08:11:39] [Server thread/INFO] (Minecraft) System chat: test-mock-player joined the game
+[08:11:39] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 10 at (0.0, 0.0, 0.0)
+[08:11:39] [Server thread/INFO] (Minecraft) System chat: test-mock-player joined the game
+[08:11:39] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 11 at (0.0, 0.0, 0.0)
+[08:11:39] [Server thread/INFO] (Minecraft) System chat: test-mock-player joined the game
+[08:11:39] [Server thread/INFO] (Minecraft) [++___+++     ]
+[08:11:39] [Server thread/INFO] (Minecraft) [++___+++     ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++___+++     ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++___+++     ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++__+++     ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++_+++     ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++_+++     ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++_+++     ]
+[08:11:40] [Server thread/INFO] (Minecraft) Running test environment 'earworms-test:learning_off' batch 0 (1 tests)...
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++     ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++     ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++     ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++     ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++     ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++_    ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++_    ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++_    ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++_    ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++_    ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++_    ]
+[08:11:40] [Server thread/INFO] (Minecraft) Running test environment 'earworms-test:alone_by_hand' batch 0 (1 tests)...
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++    ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++    ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++    ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++    ]
+[08:11:40] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 22 at (0.0, 0.0, 0.0)
+[08:11:40] [Server thread/INFO] (Minecraft) System chat: test-mock-player joined the game
+[08:11:40] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 23 at (0.0, 0.0, 0.0)
+[08:11:40] [Server thread/INFO] (Minecraft) System chat: test-mock-player joined the game
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++_   ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++_   ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++_   ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++_   ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++_   ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++_   ]
+[08:11:40] [Server thread/INFO] (Minecraft) Running test environment 'earworms-test:alone_far' batch 0 (1 tests)...
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++++   ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++++_  ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++++_  ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++++_  ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++++_  ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++++_  ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++++_  ]
+[08:11:40] [Server thread/INFO] (Minecraft) Running test environment 'earworms-test:alone_learning' batch 0 (1 tests)...
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++++  ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++++  ]
+[08:11:40] [Server thread/INFO] (Minecraft) test-mock-player[embedded] logged in with entity id 29 at (0.0, 0.0, 0.0)
+[08:11:40] [Server thread/INFO] (Minecraft) System chat: test-mock-player joined the game
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++++_ ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++++_ ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++++_ ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++++_ ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++++_ ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++++_ ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++++_ ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++++_ ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++++_ ]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++++_ ]
+[08:11:40] [Server thread/INFO] (Minecraft) Running test environment 'earworms-test:alone_two_plays' batch 0 (1 tests)...
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++++++ ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++++++ ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++++++ ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++++++ ]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++++++_]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++++++_]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++++++_]
+[08:11:40] [Server thread/INFO] (Minecraft) [++++++++++++_]
+[08:11:40] [Server thread/INFO] (Minecraft) [+++++++++++++]
+[08:11:40] [Server thread/INFO] (Minecraft) ========= 13 GAME TESTS COMPLETE IN 3.111 s ======================
+[08:11:40] [Server thread/INFO] (Minecraft) All 13 required tests passed :)
+[08:11:40] [Server thread/INFO] (Minecraft) ====================================================
+[08:11:40] [Server thread/INFO] (Minecraft) Stopping server
+[08:11:40] [Server thread/INFO] (Minecraft) Saving players
+[08:11:40] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:11:40] [Server thread/INFO] (Minecraft) System chat: test-mock-player left the game
+[08:11:40] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:11:40] [Server thread/INFO] (Minecraft) System chat: test-mock-player left the game
+[08:11:40] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:11:40] [Server thread/INFO] (Minecraft) System chat: test-mock-player left the game
+[08:11:40] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:11:40] [Server thread/INFO] (Minecraft) System chat: test-mock-player left the game
+[08:11:40] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:11:40] [Server thread/INFO] (Minecraft) System chat: test-mock-player left the game
+[08:11:40] [Server thread/INFO] (Minecraft) test-mock-player lost connection: Server closed
+[08:11:40] [Server thread/INFO] (Minecraft) System chat: test-mock-player left the game
+[08:11:40] [Server thread/INFO] (Minecraft) Saving worlds
+[08:11:41] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[08:11:41] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[08:11:41] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[08:11:41] [Server thread/INFO] (Minecraft) Game test server shutting down
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1798531888467.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/minecraft-mods/minecraft-mods/earworms/build/reports/problems/problems-report.html
 
@@ -253,6 +188,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 12s
+BUILD SUCCESSFUL in 13s
 10 actionable tasks: 3 executed, 7 up-to-date
 Configuration cache entry stored.
