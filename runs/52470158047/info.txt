@@ -1,0 +1,3 @@
+commit=89d2163c66130f397ab0fa4bcb3e62222ea0f212
+ref=claude/loot-tables-26-4
+run=52470158047
