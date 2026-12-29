@@ -119,7 +119,7 @@ def loot(block_id):
         "type": "minecraft:block",
         "pools": [{
             "bonus_rolls": 0.0,
-            "conditions": [{"condition": "minecraft:survives_explosion"}],
+            "condition": {"type": "minecraft:survives_explosion"},
             "entries": [{"type": "minecraft:item", "name": f"{NS}:{block_id}"}],
             "rolls": 1.0,
         }],

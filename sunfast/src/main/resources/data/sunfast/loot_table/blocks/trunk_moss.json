@@ -2,88 +2,112 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:match_tool",
-          "predicate": {
-            "items": "minecraft:shears"
+      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:match_tool",
+            "predicate": {
+              "items": "minecraft:shears"
+            }
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "sunfast:trunk_moss",
+            "state": {
+              "north": "true"
+            }
           }
-        }
-      ],
+        ]
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "sunfast:trunk_moss",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "add": true,
-              "count": 1.0,
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "sunfast:trunk_moss",
-                  "properties": {
-                    "north": "true"
-                  }
-                }
-              ]
-            },
-            {
-              "function": "minecraft:set_count",
-              "add": true,
-              "count": 1.0,
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "sunfast:trunk_moss",
-                  "properties": {
-                    "east": "true"
-                  }
-                }
-              ]
-            },
-            {
-              "function": "minecraft:set_count",
-              "add": true,
-              "count": 1.0,
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "sunfast:trunk_moss",
-                  "properties": {
-                    "south": "true"
-                  }
-                }
-              ]
-            },
-            {
-              "function": "minecraft:set_count",
-              "add": true,
-              "count": 1.0,
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "sunfast:trunk_moss",
-                  "properties": {
-                    "west": "true"
-                  }
-                }
-              ]
-            },
-            {
-              "function": "minecraft:set_count",
-              "add": true,
-              "count": -1.0
-            },
-            {
-              "function": "minecraft:explosion_decay"
-            }
-          ]
+          "name": "sunfast:trunk_moss"
         }
-      ],
-      "rolls": 1.0
+      ]
+    },
+    {
+      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:match_tool",
+            "predicate": {
+              "items": "minecraft:shears"
+            }
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "sunfast:trunk_moss",
+            "state": {
+              "east": "true"
+            }
+          }
+        ]
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sunfast:trunk_moss"
+        }
+      ]
+    },
+    {
+      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:match_tool",
+            "predicate": {
+              "items": "minecraft:shears"
+            }
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "sunfast:trunk_moss",
+            "state": {
+              "south": "true"
+            }
+          }
+        ]
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sunfast:trunk_moss"
+        }
+      ]
+    },
+    {
+      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:match_tool",
+            "predicate": {
+              "items": "minecraft:shears"
+            }
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "sunfast:trunk_moss",
+            "state": {
+              "west": "true"
+            }
+          }
+        ]
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sunfast:trunk_moss"
+        }
+      ]
     }
   ],
   "random_sequence": "sunfast:blocks/trunk_moss"
