@@ -21,6 +21,7 @@ bees in several mods; none has animals carry the seeds in their coats.
 ## Choices made for 0.1
 
 - The limit counts what already grows there, so a flower forest gets nothing new and a bare pasture fills in slowly.
+- The game itself keeps animals from wandering unless a player is within 32 blocks, so seeds travel where people are.
 - Seeds are saved with the animal and with the ground, so nothing is lost when a chunk unloads.
 - `#hitchhikers:clings`, `takes_seeds`, `has_fleece` and `has_coat` decide what takes part.
 

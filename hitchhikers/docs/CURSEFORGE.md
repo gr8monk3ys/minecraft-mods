@@ -21,6 +21,7 @@ Walk a dog through long grass and you'll be picking seeds out of its coat all ev
 - An animal that walks through flowers, ferns or grass may get a seed in its coat. A woolly sheep holds four, most other animals two, a shorn sheep one. Pigs and chickens have nothing for a seed to hold on to.
 - As it walks on, the seeds fall. Five to ten minutes later each comes up as the plant it came from.
 - So the paths animals take slowly come into flower. Lead a sheep home through a meadow and it brings some of the meadow with it.
+- Animals only wander while someone is near them, so it happens around the places you spend time.
 - **Brush** an animal to comb the seeds out as flowers you can plant.
 
 ### It stays tidy
