@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "stalacpipe",
+	"version": "${version}",
+	"name": "Stalacpipe",
+	"description": "Tune hanging dripstone with a flint and it rings when you strike it, longer for lower. Give it water and its drips play the stalagmites below.",
+	"authors": [
+		"gr8monk3ys"
+	],
+	"contact": {
+		"sources": "https://github.com/gr8monk3ys/minecraft-mods/tree/main/stalacpipe",
+		"issues": "https://github.com/gr8monk3ys/minecraft-mods/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/stalacpipe/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.gr8monk3ys.stalacpipe.Stalacpipe"
+		],
+		"client": [
+			"io.github.gr8monk3ys.stalacpipe.client.StalacpipeClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": ">=0.169.3"
+	},
+	"mixins": [
+		"stalacpipe.mixins.json"
+	]
+}

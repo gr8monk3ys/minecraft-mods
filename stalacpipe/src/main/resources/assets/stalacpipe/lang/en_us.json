@@ -1,0 +1,4 @@
+{
+	"gamerule.stalacpipe.drips": "Tuned dripstone plays the stalagmites under it",
+	"gamerule.stalacpipe.drip_interval": "Average ticks between the ringing drips of one stone"
+}
