@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gr8monk3ys.stalacpipe.PitchTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-30T19:59:52.389Z" hostname="runnervmdxvd2" time="0.011">
+  <properties/>
+  <testcase name="aLongerFallTakesLonger()" classname="io.github.gr8monk3ys.stalacpipe.PitchTest" time="0.003"/>
+  <testcase name="everyNoteIsOneLengthAndOneShave()" classname="io.github.gr8monk3ys.stalacpipe.PitchTest" time="0.004"/>
+  <testcase name="speedsMatchNoteBlocks()" classname="io.github.gr8monk3ys.stalacpipe.PitchTest" time="0.002"/>
+  <testcase name="longerIsLowerAndShavingIsHigher()" classname="io.github.gr8monk3ys.stalacpipe.PitchTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

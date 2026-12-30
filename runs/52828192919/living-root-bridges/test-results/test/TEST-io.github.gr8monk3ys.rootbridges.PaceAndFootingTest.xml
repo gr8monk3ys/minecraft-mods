@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gr8monk3ys.rootbridges.PaceAndFootingTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-30T19:56:51.201Z" hostname="ip-10-0-131-144" time="0.057">
+  <properties/>
+  <testcase name="aBlockOfBridgeTakesAboutElevenMinutes()" classname="io.github.gr8monk3ys.rootbridges.PaceAndFootingTest" time="0.027"/>
+  <testcase name="theGameRuleScalesEveryChance()" classname="io.github.gr8monk3ys.rootbridges.PaceAndFootingTest" time="0.002"/>
+  <testcase name="thinRootsHoldSmallAnimalsOnly()" classname="io.github.gr8monk3ys.rootbridges.PaceAndFootingTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
