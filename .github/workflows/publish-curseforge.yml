@@ -17,6 +17,13 @@ on:
           - sunfast
           - wood-wide-web
           - earworms
+          - living-root-bridges
+          - stalacpipe
+          - fresh-pour
+          - runoff
+          - weatherwise
+          - hitchhikers
+          - in-unison
       release_type:
         description: CurseForge release type
         required: true
