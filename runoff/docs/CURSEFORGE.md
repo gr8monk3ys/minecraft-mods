@@ -1,8 +1,8 @@
 # CurseForge listing
 
-No CurseForge project yet. Creating one and uploading the file each wait for the owner.
+CurseForge project 1920493 (created Dec 30, 2026; status New, no file yet, not visible to others). Uploading the file waits for the owner.
 
-Name: Runoff. Slug: `runoff`. Type: Mods. Loader: Fabric. Game version: 26.4. Java: 25. Client and server: both. Release type: Beta (first public version; the numbers marked *tune* in the design wait on a playtest). Licence: MIT. Required dependency: Fabric API 0.169.3 or newer. Source: <https://github.com/gr8monk3ys/minecraft-mods/tree/main/runoff>. Issues: <https://github.com/gr8monk3ys/minecraft-mods/issues>. Categories: Cosmetic, and Miscellaneous if a second fits (check the names on the form).
+Name: Runoff. Slug: `runoff`. Type: Mods. Loader: Fabric. Game version: 26.4. Java: 25. Client and server: both. Release type: Beta (first public version; the numbers marked *tune* in the design wait on a playtest). Licence: MIT. Required dependency: Fabric API 0.169.3 or newer. Source: <https://github.com/gr8monk3ys/minecraft-mods/tree/main/runoff>. Issues: <https://github.com/gr8monk3ys/minecraft-mods/issues>. Categories: Cosmetic.
 
 File: `runoff-0.1.0+26.4.jar`. The "Publish to CurseForge" workflow builds it from `main`, runs the tests and uploads it. Changelog: the 0.1.0 entry in [CHANGELOG.md](../CHANGELOG.md).
 

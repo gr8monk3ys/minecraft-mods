@@ -1,6 +1,6 @@
 # CurseForge listing
 
-CurseForge project 1903592 (created Dec 25, 2026; status New, no file yet, not visible to others). Uploading the file waits for the owner.
+CurseForge project 1903592 (created Dec 25, 2026; approved and public). Newest file: 0.1.0+26.4, beta. Uploading another file waits for the owner.
 
 Name: Seasoned. Slug: `seasoned`. Type: Mods. Loader: Fabric. Game version: 26.4. Java: 25. Client and server: both. Release type: Beta (first public version; the numbers marked *tune* in the design wait on a playtest). Licence: MIT. Required dependency: Fabric API 0.169.3 or newer. Source: <https://github.com/gr8monk3ys/minecraft-mods/tree/main/seasoned>. Issues: <https://github.com/gr8monk3ys/minecraft-mods/issues>. Categories: Food, and Utility & QoL (check the names on the form).
 
