@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.github.gr8monk3ys.inunison.RhythmTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-30T17:34:00.627Z" hostname="runnervmdxvd2" time="0.114">
+  <properties/>
+  <testcase name="oneBushAloneIsNeverSettled()" classname="io.github.gr8monk3ys.inunison.RhythmTest" time="0.024"/>
+  <testcase name="theShortWayRoundIsTheWayRound()" classname="io.github.gr8monk3ys.inunison.RhythmTest" time="0.014"/>
+  <testcase name="aBushFlashesOncePerPeriod()" classname="io.github.gr8monk3ys.inunison.RhythmTest" time="0.001"/>
+  <testcase name="evenlySpreadBushesStillSettle()" classname="io.github.gr8monk3ys.inunison.RhythmTest" time="0.006"/>
+  <testcase name="aBankOfBushesSettlesInAFewNights()" classname="io.github.gr8monk3ys.inunison.RhythmTest" time="0.043"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
